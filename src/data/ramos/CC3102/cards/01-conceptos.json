@@ -685,7 +685,7 @@
       "chapter": "1",
       "section": "Lenguajes y cardinalidad",
       "ontology": {
-        "who": "Sea $\\Sigma$ un alfabeto fijo, $w\\in\\Sigma^*$ y $L$ un conjunto.",
+        "who": "Sea $\\Sigma$ un alfabeto fijo, $w\\in\\Sigma^*$ y $L$ un conjunto. Para comparar lenguajes, sean también $L_1,L_2\\subseteq\\Sigma^*$.",
         "how": "Para todo conjunto $L$:\n$$\\boxed{L\\text{ es lenguaje sobre }\\Sigma\\iff L\\subseteq\\Sigma^*}$$\nEquivalentemente,\n$$L\\in\\mathcal P(\\Sigma^*)\\iff\\forall w\\in L:\\ w\\in\\Sigma^*.$$\nEn particular:\n$$\\varnothing,\\ \\{\\varepsilon\\},\\ \\Sigma^*\\in\\mathcal P(\\Sigma^*).$$",
         "mean": "Un lenguaje es una colección de cadenas, no una secuencia de símbolos. Su definición extensional no exige que sea finito, que posea una descripción finita ni que la pertenencia sea decidible.\n\nSe debe distinguir $w\\in L$ de $L\\subseteq\\Sigma^*$. La cadena vacía $\\varepsilon$ no es el lenguaje vacío $\\varnothing$; el lenguaje $\\{\\varepsilon\\}$ posee exactamente un elemento. La elección de $\\Sigma$ fija el universo y, en particular, el complemento de un lenguaje.\n\nPor extensionalidad, dos lenguajes sobre el mismo alfabeto son iguales si y solo si toda cadena pertenece a ambos o a ninguno:\n$$L_1=L_2\\iff\\forall w\\in\\Sigma^*:\\ (w\\in L_1\\iff w\\in L_2).$$",
         "when": "Al representar un problema de decisión como un conjunto de instancias positivas.",
@@ -1166,7 +1166,7 @@
       "section": "Álgebra de lenguajes",
       "ontology": {
         "who": "Sean $L,A,B\\subseteq\\Sigma^*$.",
-        "how": "Para $c\\in\\{*,+\\}$ (índice de operación):\n$$\\boxed{\\begin{aligned}L&\\subseteq L^c,\\\\A\\subseteq B&\\Rightarrow A^c\\subseteq B^c,\\\\(L^c)^c&=L^c.\\end{aligned}}$$\nEn esta caja, c no denota complemento.\n$$\\begin{aligned}(L^+)^*&=L^*,\\\\(L^*)^+&=L^*,\\\\(L\\setminus\\{\\varepsilon\\})^*&=L^*.\\end{aligned}$$",
+        "how": "Sean $C_\\star(L)=L^*$ y $C_+(L)=L^+$. Para cada $C\\in\\{C_\\star,C_+\\}$:\n$$\\boxed{\\begin{aligned}L&\\subseteq C(L),\\\\A\\subseteq B&\\Rightarrow C(A)\\subseteq C(B),\\\\C(C(L))&=C(L).\\end{aligned}}$$\n$$\\begin{aligned}(L^+)^*&=L^*,\\\\(L^*)^+&=L^*,\\\\(L\\setminus\\{\\varepsilon\\})^*&=L^*.\\end{aligned}$$",
         "mean": "Extensividad usa la potencia uno. Monotonía se obtiene de la monotonía de potencias. Idempotencia: concatenar bloques que son a su vez concatenaciones de elementos de L produce una sola concatenación finita de elementos de L; para positiva se conserva al menos un factor. El recíproco de inclusión usa extensividad. Las identidades mixtas resultan de que $L^*=L^+\\cup\\{\\varepsilon\\}$ y de la clausura por producto. Quitar factores ε no altera el producto final, incluido el caso de cero factores.",
         "when": "Al simplificar cierres anidados o probar igualdad mediante inclusión de generadores.",
         "cause": "Complemento §1.4",
@@ -1176,7 +1176,7 @@
         "for": "Probar igualdades mediante generadores.",
         "why": "Los generadores y el cierre determinan el menor conjunto cerrado."
       },
-      "recap": "$L\\subseteq L^*$, $A\\subseteq B\\Rightarrow A^*\\subseteq B^*$, $(L^*)^*=L^*$. Análogamente para $+$. $(L^+)^*=L^*$; $(L^*)^+=L^*$. $(L\\setminus\\{\\varepsilon\\})^*=L^*$.",
+      "recap": "Para cada $C\\in\\{L\\mapsto L^*, L\\mapsto L^+\\}$: $L\\subseteq C(L)$, $A\\subseteq B\\Rightarrow C(A)\\subseteq C(B)$ y $C(C(L))=C(L)$. $(L^+)^*=L^*$; $(L^*)^+=L^*$; $(L\\setminus\\{\\varepsilon\\})^*=L^*$.",
       "edition": "extended"
     },
     {

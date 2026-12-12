@@ -398,7 +398,7 @@
       "section": "Autómatas no determinísticos",
       "ontology": {
         "who": "Sea M un AFND, $q,p\\in K$, $u,v\\in\\Sigma^*$, $n\\in\\mathbb N$.",
-        "how": "$$\\boxed{(q,uv)\\vdash_M^n(p,v)\\iff\\exists q_0,\\ldots,q_n\\in K,\\ z_1,\\ldots,z_n\\in\\Sigma^*:\\ }$$\n$$q_0=q,\\quad q_n=p,\\quad u=z_1\\cdots z_n,$$\n$$\\forall i\\in\\{1,\\ldots,n\\}:\\ (q_{i-1},z_i,q_i)\\in\\Delta.$$\nPara n=0 se usa el producto vacío.\n$$\\vdash_M^*=\\bigcup_{n\\ge0}\\vdash_M^n.$$\n$$(q,u)\\vdash_M^*(p,\\varepsilon)\\iff(q,uv)\\vdash_M^*(p,v).$$",
+        "how": "Para $n\\in\\mathbb N$, $q,p\\in K$ y $u,v\\in\\Sigma^*$, se cumple:\n$$(q,uv)\\vdash_M^n(p,v)$$\nsi y solo si existen estados $q_0,\\ldots,q_n\\in K$ y etiquetas $z_1,\\ldots,z_n\\in\\Sigma^*$ que satisfacen todas estas condiciones:\n$$\\boxed{\\begin{aligned}q_0&=q,\\quad q_n=p,\\\\u&=z_1\\cdots z_n,\\\\(q_{i-1},z_i,q_i)&\\in\\Delta\\quad(1\\le i\\le n).\\end{aligned}}$$\nPara n=0 se usa el producto vacío.\n$$\\vdash_M^*=\\bigcup_{n\\ge0}\\vdash_M^n.$$\n$$(q,u)\\vdash_M^*(p,\\varepsilon)\\iff(q,uv)\\vdash_M^*(p,v).$$",
         "mean": "La equivalencia se prueba por inducción sobre el número de pasos: cada paso consume un prefijo z, y concatenar las etiquetas recupera exactamente u. Esto demuestra invariancia del sufijo restante. Para entrada fija w, las configuraciones alcanzables están en $K\\times\\mathrm{Suf}(w)$, un conjunto con $|K|(|w|+1)$ elementos. Puede haber caminos infinitos por ciclos ε, pero todo camino finito que repite una configuración puede acortarse eliminando ese ciclo. Por eso cualquier alcanzabilidad posee un testigo simple con a lo sumo $|K|(|w|+1)-1$ pasos.",
         "when": "Al demostrar alcanzabilidad, construir pruebas de aceptación o acotar búsquedas sobre configuraciones.",
         "cause": "Def. 2.10; complemento",
@@ -517,13 +517,13 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Sean $q,p\\in K$, $P,Q\\subseteq K$ y $x\\in\\Sigma^*$.",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Sean $q,p\\in K$, $P,Q,A,B\\subseteq K$ y $x\\in\\Sigma^*$.",
         "how": "$$\\boxed{E(q)=\\{p\\in K:(q,\\varepsilon)\\vdash_M^*(p,\\varepsilon)\\}}$$\nExtensión a conjuntos:\n$$\\boxed{E(Q)=\\bigcup_{q\\in Q}E(q)}$$\nPara toda entrada pendiente x:\n$$p\\in E(q)\\iff(q,x)\\vdash_M^*(p,x).$$\nLa extensión es extensiva, monótona e idempotente:\n$$Q\\subseteq E(Q),\\quad Q\\subseteq P\\Rightarrow E(Q)\\subseteq E(P),\\quad E(E(Q))=E(Q).$$",
         "mean": "La clausura considera exactamente los caminos de cero o más transiciones vacías. Cero pasos explica $q\\in E(q)$. Como ninguna transición aumenta la entrada restante, un camino que conserva x debe consumir exclusivamente etiquetas vacías.\n\nIdempotencia: si $p\\in E(E(Q))$, existen $r\\in E(Q)$ y $q\\in Q$ tales que $qR_\\varepsilon^*r$ y $rR_\\varepsilon^*p$. Por transitividad $p\\in E(Q)$. La inclusión inversa es extensividad.\n\nTambién $E(\\varnothing)=\\varnothing$, $E(K)=K$ y $E(A\\cup B)=E(A)\\cup E(B)$. Solo se garantiza $E(A\\cap B)\\subseteq E(A)\\cap E(B)$.\n\nLa clausura es el menor superconjunto de Q cerrado bajo aristas ε. Se calcula mediante recorrido del grafo de aristas vacías registrando estados visitados, incluso ante ciclos. En particular,\n$$\\varepsilon\\in\\mathcal L(M)\\iff E(s)\\cap F\\ne\\varnothing.$$",
         "when": "Al considerar todas las alternativas del autómata que no consumen símbolos; especialmente durante una determinización.",
         "cause": "Navarro, Def. 2.13. Extensión a conjuntos, propiedades y cálculo complementarios.",
         "which": "Lenguajes regulares",
-        "where": "$E:K\\to\\mathcal P(K)$ y su extensión $E:\\mathcal P(K)\\to\\mathcal P(K)$. La relación de aristas vacías es $R_\\varepsilon=\\{(q,p):(q,\\varepsilon,p)\\in\\Delta\\}\\subseteq K\\times K$.",
+        "where": "$E:K\\to\\mathcal P(K)$ y su extensión homónima $E:\\mathcal P(K)\\to\\mathcal P(K)$. La relación de aristas vacías es $R_\\varepsilon=\\{(q,p)\\in K^2:(q,\\varepsilon,p)\\in\\Delta\\}$.",
         "what": "Conjunto de estados alcanzables sin consumir entrada.",
         "for": "Calcular estados activos y construir transiciones entre subconjuntos.",
         "why": "Las transiciones vacías modifican el estado sin cambiar la cadena pendiente."
@@ -600,7 +600,7 @@
         "for": "Demostrar equivalencia entre AFD y AFND y componer conversiones.",
         "why": "El invariante establece una correspondencia exacta entre la memoria del nuevo autómata y las posibilidades originales."
       },
-      "recap": "$\\mathcal L(M')=\\mathcal L(M)$. Invariante fuerte $\\widehat\\delta(s',w)=I_M(w)$.",
+      "recap": "AFND normalizado, $M'=\\det(M)$: invariante $\\widehat\\delta'(s',w)=I_M(w)$ por inducción. Base $s'=E(s)$. Paso $I_M(wa)=E(\\mathrm{Move}(I_M(w),a))$. Aceptación por intersección con F. $\\mathcal L(M')=\\mathcal L(M)$.",
       "edition": "extended"
     },
     {
@@ -614,7 +614,7 @@
       "section": "Conversiones y equivalencias",
       "ontology": {
         "who": "Sea $M=(K,\\Sigma,\\delta,s,F)$ un AFD con $K=\\{0,\\ldots,n-1\\}$, $i,j\\in K$ y $0\\le k\\le n$.",
-        "how": "Para $w=a_1\\cdots a_m$, definimos\n$$\\boxed{w\\in P_{ijk}\\iff\\exists q_0,\\ldots,q_m\\in K:\\ }$$\n$$q_0=i,\\quad q_m=j,$$\n$$\\forall t\\in\\{1,\\ldots,m\\}:\\ \\delta(q_{t-1},a_t)=q_t,$$\n$$\\forall t\\in\\{1,\\ldots,m-1\\}:\\ q_t<k.$$\nCaso base:\n$$P_{ij0}=\\{a\\in\\Sigma:\\delta(i,a)=j\\}\\cup\\begin{cases}\\{\\varepsilon\\}&i=j,\\\\\\varnothing&i\\ne j.\\end{cases}$$\n$R(i,j,0)$ alterna las palabras anteriores; si no hay alternativas, es Φ.",
+        "how": "Para $w=a_1\\cdots a_m$, definimos $w\\in P_{ijk}$ si y solo si existen estados $q_0,\\ldots,q_m\\in K$ que satisfacen:\n$$\\boxed{\\begin{aligned}q_0&=i,\\quad q_m=j,\\\\\\delta(q_{t-1},a_t)&=q_t\\quad(1\\le t\\le m),\\\\q_t&<k\\quad(1\\le t<m).\\end{aligned}}$$\nCaso base:\n$$P_{ij0}=\\{a\\in\\Sigma:\\delta(i,a)=j\\}\\cup\\begin{cases}\\{\\varepsilon\\}&i=j,\\\\\\varnothing&i\\ne j.\\end{cases}$$\n$R(i,j,0)$ alterna las palabras anteriores; si no hay alternativas, es Φ.",
         "mean": "La restricción se aplica solo a estados internos, no a los extremos i,j. Para k=0 no se permiten estados internos, de modo que un camino tiene cero o un paso. Los caminos de cero pasos existen exactamente si i=j. Con k=n se admiten todos los estados internos y $P_{ijn}=\\{w:\\widehat\\delta(i,w)=j\\}$. El lenguaje intermedio depende del orden escogido de los estados, pero el lenguaje final de la máquina no.",
         "when": "Al preparar la conversión de un AFD a ER mediante una recurrencia sobre estados permitidos.",
         "cause": "Def. 2.15; Lema 2.1",

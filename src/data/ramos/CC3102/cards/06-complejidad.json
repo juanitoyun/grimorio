@@ -65,7 +65,7 @@
         "how": "Para una simulación de k cintas fijas en una:\n$$\\boxed{T_{\\mathrm{sim}}(n)\\in O(T(n)^2)}$$\nNavarro también enuncia simulaciones de cinta doblemente infinita en O(T+n), bidimensional en O(T³) y una RAM con costo acotado de acuerdo con las operaciones del modelo.\n$$\\boxed{\\text{Simulación con sobrecosto polinomial preserva tiempo polinomial.}}$$",
         "mean": "En T pasos, cada cabezal visita a lo sumo O(T+n) posiciones distintas. La representación de k cintas fijas ocupa O(T+n) celdas. Para simular un paso basta recorrer y actualizar ese espacio un número constante de veces; T ciclos cuestan O(T(T+n))=O(T²) bajo T≥n. Para otros modelos, la representación y el costo por operación deben fijarse. Una RAM con aritmética de enteros arbitrariamente grandes a costo unitario puede no ser razonablemente equivalente en tiempo polinomial: hay que contabilizar tamaños en bits o restringir operaciones. Si un modelo simula a otro en tiempo polinomial del tiempo original y el tamaño de entrada, componer polinomios preserva P.",
         "when": "Al justificar que un algoritmo polinomial en un modelo razonable también lo es en una MT.",
-        "cause": "Lemas 6.2–6.3; §6.2",
+        "cause": "Lemas 6.2–6.3; §6.2; el comentario de costo por bits es complementario.",
         "which": "Complejidad computacional",
         "where": "Se comparan simulaciones que preservan la función o decisión, no el número exacto de pasos.",
         "what": "Simulación y robustez polinomial",
@@ -120,7 +120,7 @@
         "for": "Probar pertenencia a NP mediante certificado de tamaño polinomial.",
         "why": "Una rama corta equivale a un certificado corto verificable."
       },
-      "recap": "$\\mathrm P=\\bigcup_{k\\ge1}\\mathrm{DTIME}(n^k)$; $\\mathrm{NP}=\\bigcup_{k\\ge1}\\mathrm{NTIME}(n^k)$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{DEC}$.",
+      "recap": "$\\mathrm P=\\bigcup_{k\\ge1}\\mathrm{DTIME}(O(n^k))$, $\\mathrm{NP}=\\bigcup_{k\\ge1}\\mathrm{NTIME}(O(n^k))$. NP: certificado de longitud polinomial, verificador determinístico polinomial. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{DEC}$.",
       "edition": "extended"
     },
     {
@@ -133,7 +133,7 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "Sean $A\\subseteq\\Sigma_0^*$ y $B\\subseteq\\Sigma_1^*$ con codificaciones fijas.",
+        "who": "Sean $A\\subseteq\\Sigma_0^*$ y $B\\subseteq\\Sigma_1^*$ con codificaciones fijas. Sea C otro lenguaje con codificación fija.",
         "how": "$$\\boxed{A\\le_p B\\iff\\exists f:\\Sigma_0^*\\to\\Sigma_1^*\\text{ computable en tiempo polinomial},\\ \\forall x:(x\\in A\\iff f(x)\\in B)}$$\n$$\\begin{aligned}A\\le_p B,\\ B\\in\\mathrm P&\\Rightarrow A\\in\\mathrm P,\\\\A\\le_p B,\\ B\\in\\mathrm{NP}&\\Rightarrow A\\in\\mathrm{NP}.\\end{aligned}$$\n$$A\\le_p B\\land B\\le_p C\\Rightarrow A\\le_p C.$$",
         "mean": "Si f se computa en tiempo p(n), su salida tiene longitud a lo sumo polinomial en n bajo un modelo razonable. Un decisor de B en tiempo q(m) compuesto con f cuesta a lo sumo p(n)+q(p(n)) más sobrecostos polinomiales. Para NP, se calcula f y luego se verifica un certificado de B, cuya longitud también queda acotada polinomialmente en n. Transitividad: componer dos transformaciones totales preserva la equivalencia de pertenencia y la cota polinomial. No basta que un procedimiento produzca una instancia en tiempo exponencial, ni que preserve únicamente respuestas positivas.",
         "when": "Al transferir algoritmos polinomiales o demostrar dureza de un problema.",
@@ -216,7 +216,7 @@
         "for": "Establecer primer NP-completo por reducción universal desde NP.",
         "why": "Un historial de cómputo de tamaño polinomial puede describirse por restricciones locales."
       },
-      "recap": "Construir fórmula $\\varphi_w$ que expresa existencia de cómputo aceptante de $M$ sobre $w$ de longitud $\\le T$. Variables para tiempo $t\\le T$, posición $i\\le O(T+|w|)$, símbolo, estado/cabezal; exactamente uno por posición/estado.",
+      "recap": "Cook–Levin: para M fija y T polinomial, codificar $T+1$ configuraciones. $\\varphi_w=\\mathrm{Unique}\\land\\mathrm{Init}\\land\\mathrm{Steps}\\land\\mathrm{Accept}$. $w\\in L\\iff\\varphi_w\\in\\mathsf{SAT}$ y tamaño polinomial. SAT∈NP.",
       "edition": "extended"
     },
     {
@@ -350,10 +350,10 @@
       "section": "Problemas NP-completos",
       "ontology": {
         "who": "Sea $G=(V,E)$ un grafo dirigido finito, con n vértices. Para la reducción desde VC se usa un grafo simple no dirigido y un umbral k.",
-        "how": "$$\\boxed{G\\in\\mathsf{HC}\\iff\\exists(v_1,\\ldots,v_n)\\text{ permutación de }V:\\ \\forall i<n,\\ (v_i,v_{i+1})\\in E,\\ (v_n,v_1)\\in E}$$\n$$\\mathsf{VC}\\le_p\\mathsf{HC},\\qquad\\boxed{\\mathsf{HC}\\text{ es NP-completo}.}$$\nConstrucción de Navarro: para cada vértice, crear una lista dirigida de incidencias. Para cada arista, colocar en las listas de sus extremos dos pares de vértices, formando el dispositivo de cuatro nodos del §6.5. Agregar k conectores con aristas hacia cada inicio de lista y desde cada final de lista.",
+        "how": "Para n>0:\n$$\\boxed{G\\in\\mathsf{HC}\\iff\\exists(v_1,\\ldots,v_n)\\text{ permutación de }V:\\ \\forall i<n,\\ (v_i,v_{i+1})\\in E,\\ (v_n,v_1)\\in E}$$\n$$\\mathsf{VC}\\le_p\\mathsf{HC},\\qquad\\boxed{\\mathsf{HC}\\text{ es NP-completo}.}$$\nConstrucción de Navarro: para cada vértice, crear una lista dirigida de incidencias. Para cada arista, colocar en las listas de sus extremos dos pares de vértices, formando el dispositivo de cuatro nodos del §6.5. Agregar k conectores con aristas hacia cada inicio de lista y desde cada final de lista.",
         "mean": "El certificado es el orden de visita de todos los vértices; se comprueban unicidad, cobertura y aristas consecutivas, incluido el retorno, en tiempo polinomial.\n\nEsquema de la reducción del Teo. 6.6: en cada dispositivo de una arista, se puede recorrer el par de uno de los lados y regresar a la misma lista, cubriendo también el par del otro lado mediante un desvío. Si se entra por una lista y se sale por la otra, no se puede completar un circuito hamiltoniano que cubra todos los nodos del dispositivo. Por eso un circuito global recorre k listas seleccionadas mediante los k conectores; cada arista debe tener al menos una de sus listas seleccionadas para que su dispositivo quede cubierto. Un vertex cover de tamaño k permite recorrer las listas seleccionadas y desviar el recorrido para visitar los pares de listas no seleccionadas. En sentido inverso, las listas recorridas íntegramente dan un cover. Se pueden tratar por separado los umbrales triviales y vértices aislados. El número de nodos y aristas es polinomial si k se acota por |V|. Esta tarjeta conserva el invariante del dispositivo; la verificación de su dibujo y de todos los recorridos locales se remite a Navarro p. 156.",
         "when": "Al estudiar reducciones que codifican elecciones globales mediante dispositivos locales de un grafo.",
-        "cause": "Def. 6.15; Teo. 6.6",
+        "cause": "Def. 6.15; Teo. 6.6; esquema de prueba, dispositivo detallado en p. 156.",
         "which": "Complejidad computacional",
         "where": "HC es un lenguaje de grafos dirigidos codificados.",
         "what": "Circuito hamiltoniano (HC)",

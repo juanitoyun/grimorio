@@ -26,7 +26,7 @@ const subtitles={who:"Entidades predefinidas",where:"Universo y tipos",how:"Enun
    {layer.keys.map(key=><details class:list={["kc-ont","kc-ont-"+key]} data-kc-tag open={key==="how"}>
     <summary><span class:list={["kc-ont-label","kc-"+key]}>{key.toUpperCase()}</span><span class="kc-ont-subtitle">{subtitles[key]}</span></summary>
     <div class:list={["kc-ont-content","kc-prose",{"kc-formula":key==="how"}]}>
-     {key==="how"&&card.edition!=="extended"&&<div class="kc-hypotheses"><span class="kc-mini-heading">Datos e hipótesis del enunciado</span><MathContent source={ont.who}/></div>}
+     {key==="how"&&<div class="kc-hypotheses"><span class="kc-mini-heading">Datos, tipos e hipótesis de partida</span><MathContent source={ont.who}/></div>}
      {key==="when"&&<p class="kc-mini-heading">El alcance formal lo determina HOW. Este apartado orienta el uso.</p>}
      <MathContent source={ont[key]}/>
     </div>

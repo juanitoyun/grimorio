@@ -302,7 +302,7 @@
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
         "who": "Sea $M=(K,\\Sigma,\\Gamma,\\Delta,s,F)$ un AP simplificado, es decir, toda extracción tiene longitud a lo sumo uno. Sean $p,q,r,r_i\\in K$, $A,B_i\\in\\Gamma$ y $x\\in\\Sigma^*$.",
-        "how": "Definimos $G=(V,\\Sigma,R,S)$.\nInicio y base:\n$$S\\to[s,\\varepsilon,f]\\quad(f\\in F),\\qquad[p,\\varepsilon,p]\\to\\varepsilon.$$\nPara abreviar, si $\\beta=B_1\\cdots B_k$ y $r_0=q,r_k=r$, escribimos\n$$C(q,\\beta,r)=[r_0,B_1,r_1]\\cdots[r_{k-1},B_k,r_k],$$\ncon todas las elecciones de estados intermedios.\nReglas para extracción de A:\n$$((p,x,A),(q,\\varepsilon))\\in\\Delta\\Rightarrow[p,A,r]\\to x[q,\\varepsilon,r],$$\n$$((p,x,A),(q,\\beta))\\in\\Delta,\\ k>0\\Rightarrow[p,A,r]\\to xC(q,\\beta,r).$$\nReglas sin extracción:\n$$((p,x,\\varepsilon),(q,\\varepsilon))\\in\\Delta\\Rightarrow[p,D,r]\\to x[q,D,r]$$\npara todo $D\\in\\Gamma\\cup\\{\\varepsilon\\}$.\nSi $((p,x,\\varepsilon),(q,\\beta))\\in\\Delta$ y $k>0$:\n$$[p,\\varepsilon,r]\\to xC(q,\\beta,r),$$\n$$[p,A,r]\\to xC(q,\\beta,t)[t,A,r]\\quad(t\\in K).$$\n$$\\boxed{\\mathrm{glc}(M)=G.}$$",
+        "how": "Hipótesis: M es un AP simplificado, es decir, toda extracción de pila tiene longitud a lo sumo uno. Definimos $G=(V,\\Sigma,R,S)$.\nInicio y base:\n$$S\\to[s,\\varepsilon,f]\\quad(f\\in F),\\qquad[p,\\varepsilon,p]\\to\\varepsilon.$$\nPara abreviar, si $\\beta=B_1\\cdots B_k$ y $r_0=q,r_k=r$, escribimos\n$$C(q,\\beta,r)=[r_0,B_1,r_1]\\cdots[r_{k-1},B_k,r_k],$$\ncon todas las elecciones de estados intermedios.\nReglas para extracción de A:\n$$((p,x,A),(q,\\varepsilon))\\in\\Delta\\Rightarrow[p,A,r]\\to x[q,\\varepsilon,r],$$\n$$((p,x,A),(q,\\beta))\\in\\Delta,\\ k>0\\Rightarrow[p,A,r]\\to xC(q,\\beta,r).$$\nReglas sin extracción:\n$$((p,x,\\varepsilon),(q,\\varepsilon))\\in\\Delta\\Rightarrow[p,D,r]\\to x[q,D,r]$$\npara todo $D\\in\\Gamma\\cup\\{\\varepsilon\\}$.\nSi $((p,x,\\varepsilon),(q,\\beta))\\in\\Delta$ y $k>0$:\n$$[p,\\varepsilon,r]\\to xC(q,\\beta,r),$$\n$$[p,A,r]\\to xC(q,\\beta,t)[t,A,r]\\quad(t\\in K).$$\n$$\\boxed{\\mathrm{glc}(M)=G.}$$",
         "mean": "Cada regla expresa la primera transición de un objetivo. Si la regla extrae A y apila B₁…Bₖ, antes de llegar a pila vacía deben eliminarse esos bloques en orden; se enumeran todos los estados intermedios posibles. Una transición sin extracción puede conservar el símbolo A debajo de lo apilado, por eso la última familia conserva un objetivo adicional. Con extracción de A y pila resultante vacía, aún pueden ejecutarse pasos con pila vacía, representados por [q,ε,r].\n\nLas familias son finitas porque Δ, K y Γ son finitos y cada β tiene longitud finita. Esta es la Def. 3.15 de Navarro, agrupada con una abreviatura para los productos de objetivos; no se omiten las reglas sin extracción.",
         "when": "Al convertir un AP simplificado en una GLC mediante descomposición de metas de pila.",
         "cause": "Def. 3.15",
@@ -312,7 +312,7 @@
         "for": "Enumerar todas las secuencias de estados intermedios finitas.",
         "why": "Los objetivos de pila se componen según el orden LIFO."
       },
-      "recap": "$V=\\{S\\}\\cup(K\\times(\\Gamma\\cup\\{\\varepsilon\\})\\times K)$. Variable $[p,A,r]$: consumir una cadena llevando de $p$ con pila $A$ a $r$ con pila vacía. Reglas $S\\to[s,\\varepsilon,f]$ ($f\\in F$), $[p,\\varepsilon,p]\\to\\varepsilon$.",
+      "recap": "$V=\\{S\\}\\cup\\{[p,A,r]:p,r\\in K,A\\in\\Gamma\\cup\\{\\varepsilon\\}\\}$. $[p,A,r]$ denota los consumos que llevan de p con pila A a r con pila vacía. Inicio $S\\to[s,\\varepsilon,f]$; base $[p,\\varepsilon,p]\\to\\varepsilon$. Cada regla codifica una transición y una secuencia de objetivos para eliminar el bloque apilado. Si no se extrae A, conservar su objetivo al final. Ver familias del HOW.",
       "edition": "extended"
     },
     {
@@ -326,7 +326,7 @@
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
         "who": "Sea M un AP simplificado y $G=\\mathrm{glc}(M)$, con las variables objetivo de la tarjeta 97.",
-        "how": "Para todos $p,r\\in K$, $D\\in\\Gamma\\cup\\{\\varepsilon\\}$ y $w\\in\\Sigma^*$:\n$$\\boxed{[p,D,r]\\Rightarrow_G^*w\\iff(p,w,D)\\vdash_M^*(r,\\varepsilon,\\varepsilon)}$$\nPor tanto,\n$$\\boxed{\\mathcal L(\\mathrm{glc}(M))=\\mathcal L(M)}$$\ny, por simplificación y la conversión inversa, $\\mathrm{LC}(\\Sigma)=\\{\\mathcal L(M):M\\text{ AP sobre }\\Sigma\\}$.",
+        "how": "Para un AP simplificado M y G=glc(M), con las variables de la construcción anterior:\nPara todos $p,r\\in K$, $D\\in\\Gamma\\cup\\{\\varepsilon\\}$ y $w\\in\\Sigma^*$:\n$$\\boxed{[p,D,r]\\Rightarrow_G^*w\\iff(p,w,D)\\vdash_M^*(r,\\varepsilon,\\varepsilon)}$$\nPor tanto,\n$$\\boxed{\\mathcal L(\\mathrm{glc}(M))=\\mathcal L(M)}$$\ny, por simplificación y la conversión inversa, $\\mathrm{LC}(\\Sigma)=\\{\\mathcal L(M):M\\text{ AP sobre }\\Sigma\\}$.",
         "mean": "Esquema de prueba del invariante: en la dirección GLC→AP, inducción sobre árboles de derivación. La primera producción codifica una transición real, seguida de objetivos que eliminan los bloques apilados. Los recorridos de cada objetivo se pueden ejecutar sobre la pila que permanece debajo, pues no requieren tocar ese resto. Concatenar los recorridos respeta los estados intermedios y el consumo de entrada.\n\nEn la otra dirección, inducción sobre la longitud de un camino que vacía D. Separar su primera transición. Si apila un bloque, la longitud de pila puede disminuir a lo sumo en uno por paso; así se identifican las primeras ocasiones en que desaparece cada símbolo del bloque, dejando intacto el resto. Esas ocasiones determinan los estados intermedios y subcaminos para los objetivos de la regla correspondiente. Los pasos con pila vacía al final se incluyen en el último objetivo. La base de cero pasos exige D=ε, p=r y w=ε. Las reglas de S seleccionan un estado final, reproduciendo exactamente el protocolo de aceptación.",
         "when": "Al demostrar equivalencia de las dos representaciones de lenguajes LC.",
         "cause": "Teos. 3.3–3.4",
@@ -446,7 +446,7 @@
       "section": "Bombeo, clausuras y decisión",
       "ontology": {
         "who": "Sea G una GLC, $w\\in\\Sigma^*$ y V su conjunto de variables.",
-        "how": "Productividad:\n$$P_0=\\varnothing,$$\n$$P_{j+1}=P_j\\cup\\{A:\\exists A\\to z,\\ z\\in(P_j\\cup\\Sigma)^*\\}.$$\n$$\\boxed{\\mathcal L(G)=\\varnothing\\iff S\\notin\\bigcup_j P_j.}$$\nPertenencia: para w≠ε, transformar G a FNC. Si $n=|w|>0$, toda derivación terminal en FNC tiene n reglas terminales y n−1 reglas binarias.\n$$\\boxed{w\\in\\mathcal L(G)\\iff\\text{existe una derivación FNC de }2n-1\\text{ pasos que genera }w.}$$",
+        "how": "Productividad:\n$$P_0=\\varnothing,$$\n$$P_{j+1}=P_j\\cup\\{A:\\exists A\\to z,\\ z\\in(P_j\\cup\\Sigma)^*\\}.$$\n$$\\boxed{\\mathcal L(G)=\\varnothing\\iff S\\notin\\bigcup_j P_j.}$$\nPertenencia: para w≠ε, transformar G a una GLC equivalente G' en FNC. Si $n=|w|>0$, toda derivación terminal en FNC tiene n reglas terminales y n−1 reglas binarias.\n$$\\boxed{w\\in\\mathcal L(G)\\iff\\text{existe una derivación de }G'\\text{ de }2n-1\\text{ pasos que genera }w.}$$",
         "mean": "La productividad se prueba por inducción sobre árboles: una variable es productiva cuando una producción tiene solo terminales y variables ya productivas. El punto fijo termina porque V es finito. Para pertenencia se comprueba ε por anulabilidad. Para entrada no vacía se pueden enumerar todas las derivaciones de la longitud indicada, cantidad finita porque las reglas y cada forma intermedia son finitas. La cuenta 2n−1 deriva de las propiedades de árboles binarios completos. Es una prueba de decidibilidad, no un algoritmo eficiente; CYK proporciona una alternativa polinomial. No confundir vaciedad de una sola GLC con vaciedad de intersección de dos GLC.",
         "when": "Al decidir si una palabra puede generarse o si una gramática genera alguna palabra.",
         "cause": "Lemas 3.5–3.6",
@@ -541,7 +541,7 @@
       "chapter": "3",
       "section": "Formas normales y parsing",
       "ontology": {
-        "who": "Sea G una GLC y $k\\ge1$. Para LL(1), sea $A\\to\\alpha$ una producción y $\\\\$$ un marcador de fin de entrada ajeno a Σ.",
+        "who": "Sea G una GLC y $k\\ge1$. Para LL(1), sea $A\\to\\alpha$ una producción y sea fin un marcador de fin de entrada ajeno a Σ.",
         "how": "LL(k) según Navarro: reconocimiento top-down con derivación izquierda y anticipación de k símbolos que resuelve las colisiones.\nPara LL(1), definimos (criterio estándar complementario)\n$$\\mathrm{FIRST}(\\alpha)=\\{a\\in\\Sigma:\\alpha\\Rightarrow^*a\\gamma\\}\\cup\\{\\varepsilon:\\alpha\\Rightarrow^*\\varepsilon\\},$$\ndonde γ es una forma sentencial. FOLLOW(A) contiene los terminales que pueden seguir a A en una forma alcanzable y el marcador de fin si A puede quedar al final.\n$$\\mathrm{SELECT}(A\\to\\alpha)=(\\mathrm{FIRST}(\\alpha)\\setminus\\{\\varepsilon\\})\\cup\\begin{cases}\\mathrm{FOLLOW}(A)&\\varepsilon\\in\\mathrm{FIRST}(\\alpha),\\\\\\varnothing&\\text{otro caso}.\\end{cases}$$\n$$\\boxed{\\mathrm{SELECT}(A\\to\\alpha)\\cap\\mathrm{SELECT}(A\\to\\beta)=\\varnothing}$$\npara alternativas distintas del mismo A es el criterio predictivo LL(1).",
         "mean": "La primera L significa lectura izquierda a derecha; la segunda, derivación más a la izquierda. El parser decide una producción antes de procesar el subárbol. FIRST informa qué símbolo puede iniciar un rendimiento; FOLLOW resuelve alternativas que pueden desaparecer. Si los conjuntos SELECT son disjuntos, la tabla predictiva no asigna dos reglas a la misma pareja. Se trabaja normalmente con gramáticas reducidas, sin símbolos inútiles. Factorizar prefijos comunes y eliminar recursión izquierda directa puede facilitar el análisis, pero no garantiza obtener LL(k) para cualquier LC.",
         "when": "Al construir un parser predictivo o detectar conflictos entre producciones.",
@@ -552,7 +552,7 @@
         "for": "Diseñar parser determinístico descendente.",
         "why": "La información FIRST/FOLLOW permite construir el árbol desde su raíz."
       },
-      "recap": "Analizar de izquierda a derecha, construir derivación más a la izquierda, elegir producción por hasta $k$ símbolos de anticipación. LL(1): alternativas distinguibles por FIRST y, si anulables, FOLLOW.",
+      "recap": "Top-down, derivación izquierda, anticipación k. LL(1): conjuntos SELECT de alternativas de una misma variable disjuntos. SELECT = FIRST sin ε, más FOLLOW cuando la alternativa es anulable.",
       "edition": "extended"
     },
     {
