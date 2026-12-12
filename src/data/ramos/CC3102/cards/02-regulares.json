@@ -13,18 +13,19 @@
       "chapter": "2",
       "section": "Expresiones regulares",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto; operadores frescos $\\Phi,\\mid,\\cdot,\\star,(,)$.",
-        "how": "$\\mathrm{ER}(\\Sigma)$ es el menor conjunto generado por $a\\in\\Sigma$, $\\Phi$, y, si $E,F$ son ER, $E\\mid F$, $E\\cdot F$, $E^\\star$, $(E)$.",
-        "mean": "La gramática sintáctica usa agrupación o precedencia $\\star>\\cdot>\\mid$ y asociación izquierda para operadores binarios. No toda cadena del alfabeto descriptivo es una ER.",
-        "when": "Al formar una descripción regular bien formada.",
-        "cause": "Def. 2.1",
+        "who": "Sea $\\Sigma$ un alfabeto. Sea $\\Omega$ un alfabeto de seis símbolos auxiliares distintos y ajenos a $\\Sigma$, representados por $\\Phi,\\mid,\\cdot,\\star,(,)$.",
+        "how": "Definimos $\\mathrm{ER}(\\Sigma)$ como el menor subconjunto D de $\\Gamma^*$ que satisface:\n$$\\begin{aligned}a\\in\\Sigma&\\Rightarrow a\\in D,\\\\\\Phi&\\in D,\\\\E,F\\in D&\\Rightarrow E\\mid F\\in D,\\\\E,F\\in D&\\Rightarrow E\\cdot F\\in D,\\\\E\\in D&\\Rightarrow E^\\star\\in D,\\\\E\\in D&\\Rightarrow (E)\\in D.\\end{aligned}$$\n$$\\boxed{\\mathrm{ER}(\\Sigma)=D_{\\min}}$$\nLa interpretación de las reglas usa precedencia $\\star$ antes que $\\cdot$, y $\\cdot$ antes que $\\mid$, con asociación izquierda para los operadores binarios. Se pueden usar árboles sintácticos o paréntesis para fijar el análisis.",
+        "mean": "La definición es inductiva: toda ER surge por una cantidad finita de aplicaciones de las reglas. El conjunto mínimo puede obtenerse como intersección de los conjuntos cerrados bajo ellas.\n\nLos símbolos de operadores se encuentran en el alfabeto descriptivo, no necesariamente en el alfabeto de las palabras descritas. $\\Phi$ es una expresión sintáctica, mientras que $\\varnothing$ es un conjunto. La estrella sintáctica $E^\\star$ no es literalmente una clausura de conjuntos.\n\nPara demostrar una propiedad de todas las ER, basta probar los casos base y demostrar que se preserva al aplicar cada constructor. La semántica recursiva requiere fijar una interpretación no ambigua de la sintaxis; la precedencia y la asociación cumplen ese papel.",
+        "when": "Al construir expresiones bien formadas o justificar una demostración por inducción estructural.",
+        "cause": "Navarro, Def. 2.1; descripción mediante conjunto mínimo, alfabeto auxiliar y análisis sintáctico complementaria.",
         "which": "Lenguajes regulares",
-        "where": "$\\Sigma$ alfabeto; operadores frescos $\\Phi,\\mid,\\cdot,\\star,(,)$.",
-        "what": "Expresión regular: sintaxis",
-        "for": "Construir y probar por inducción estructural.",
-        "why": "La sintaxis es una estructura inductiva de seis constructores."
+        "where": "Sea $\\Gamma=\\Sigma\\cup\\Omega$. Las ER son cadenas sintácticas en $\\Gamma^*$; los lenguajes que denotan son elementos de $\\mathcal P(\\Sigma^*)$.",
+        "what": "Sistema inductivo de descripciones regulares.",
+        "for": "Proporcionar sintaxis finita para denotar lenguajes y traducirlos a autómatas.",
+        "why": "Una gramática de constructores permite separar formación de expresiones y significado."
       },
-      "recap": "$\\mathrm{ER}(\\Sigma)$ es el menor conjunto generado por $a\\in\\Sigma$, $\\Phi$, y, si $E,F$ son ER, $E\\mid F$, $E\\cdot F$, $E^\\star$, $(E)$."
+      "recap": "$\\mathrm{ER}(\\Sigma)$ es el menor conjunto generado por $a\\in\\Sigma$, $\\Phi$, y, si $E,F$ son ER, $E\\mid F$, $E\\cdot F$, $E^\\star$, $(E)$.",
+      "edition": "extended"
     },
     {
       "id": "54",
@@ -36,18 +37,19 @@
       "chapter": "2",
       "section": "Expresiones regulares",
       "ontology": {
-        "who": "$E,F\\in\\mathrm{ER}(\\Sigma)$.",
-        "how": "$\\mathcal L(a)=\\{a\\}$, $\\mathcal L(\\Phi)=\\varnothing$, $\\mathcal L(E\\mid F)=\\mathcal L(E)\\cup\\mathcal L(F)$, $\\mathcal L(EF)=\\mathcal L(E)\\mathcal L(F)$, $\\mathcal L(E^\\star)=\\mathcal L(E)^*$, $\\mathcal L((E))=\\mathcal L(E)$.",
-        "mean": "Recursión bien fundada en la estructura sintáctica; $\\varepsilon$ abrevia $\\Phi^\\star$, cuyo significado es $\\{\\varepsilon\\}$. Para $w$ literal existe ER que denota $\\{w\\}$.",
-        "when": "Al interpretar una expresión regular.",
-        "cause": "Def. 2.2; Obs. 2.1",
+        "who": "Sea $\\Sigma$ un alfabeto, $a\\in\\Sigma$ y $E,F\\in\\mathrm{ER}(\\Sigma)$.",
+        "how": "La función semántica $\\mathcal L$ se define por recursión estructural:\n$$\\boxed{\\begin{aligned}\\mathcal L(a)&=\\{a\\},\\\\\\mathcal L(\\Phi)&=\\varnothing,\\\\\\mathcal L(E\\mid F)&=\\mathcal L(E)\\cup\\mathcal L(F),\\\\\\mathcal L(E\\cdot F)&=\\mathcal L(E)\\circ\\mathcal L(F),\\\\\\mathcal L(E^\\star)&=\\mathcal L(E)^*,\\\\\\mathcal L((E))&=\\mathcal L(E).\\end{aligned}}$$\nLa expresión $\\varepsilon$ se admite como abreviación de $\\Phi^\\star$:\n$$\\mathcal L(\\varepsilon)=\\mathcal L(\\Phi^\\star)=\\{\\varepsilon\\}.$$",
+        "mean": "La semántica es total: las bases son lenguajes y los operadores preservan el universo de lenguajes. Su valor queda determinado de manera única por las reglas y el árbol sintáctico.\n\nEs composicional: el significado de una expresión compuesta depende de los significados de sus operandos. Por ejemplo, si $\\mathcal L(E)=\\mathcal L(F)$, reemplazar E por F dentro de una expresión mayor conserva el lenguaje.\n\nLa función no es inyectiva: $\\Phi$ y $(\\Phi)$ son descripciones distintas con el mismo valor. Tampoco es sobreyectiva sobre todos los lenguajes: las ER son numerables, mientras que $\\mathcal P(\\Sigma^*)$ no lo es. La imagen de esta función será precisamente REG.",
+        "when": "Al interpretar una ER o demostrar que una expresión describe el lenguaje deseado.",
+        "cause": "Navarro, Def. 2.2 y Obs. 2.1. Totalidad, composicionalidad y cardinalidad se explicitan como consecuencias.",
         "which": "Lenguajes regulares",
-        "where": "$E,F\\in\\mathrm{ER}(\\Sigma)$.",
-        "what": "Expresión regular: semántica",
-        "for": "Evaluar y comparar expresiones.",
-        "why": "Cada constructor posee una operación semántica correspondiente."
+        "where": "$\\mathcal L_{\\mathrm{ER}}:\\mathrm{ER}(\\Sigma)\\to\\mathcal P(\\Sigma^*)$. Cada operador sintáctico recibe una interpretación como operación sobre lenguajes.",
+        "what": "Función que asigna a cada expresión regular el conjunto de palabras que denota.",
+        "for": "Relacionar las construcciones sintácticas con operaciones sobre lenguajes.",
+        "why": "Separa rigurosamente representación de objeto representado."
       },
-      "recap": "$\\mathcal L(a)=\\{a\\}$, $\\mathcal L(\\Phi)=\\varnothing$, $\\mathcal L(E\\mid F)=\\mathcal L(E)\\cup\\mathcal L(F)$, $\\mathcal L(EF)=\\mathcal L(E)\\mathcal L(F)$, $\\mathcal L(E^\\star)=\\mathcal L(E)^*$, $\\mathcal L((E))=\\mathcal L(E)$."
+      "recap": "$\\mathcal L(a)=\\{a\\}$, $\\mathcal L(\\Phi)=\\varnothing$, $\\mathcal L(E\\mid F)=\\mathcal L(E)\\cup\\mathcal L(F)$, $\\mathcal L(EF)=\\mathcal L(E)\\mathcal L(F)$, $\\mathcal L(E^\\star)=\\mathcal L(E)^*$, $\\mathcal L((E))=\\mathcal L(E)$.",
+      "edition": "extended"
     },
     {
       "id": "55",
@@ -59,18 +61,19 @@
       "chapter": "2",
       "section": "Expresiones regulares",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "$L\\in\\mathrm{REG}(\\Sigma)\\iff\\exists E\\in\\mathrm{ER}(\\Sigma):L=\\mathcal L(E)$.",
-        "mean": "$\\mathrm{REG}=\\mathrm{im}(\\mathcal L)$ es numerable e infinito (singletons), estrictamente menor que $\\mathcal P(\\Sigma^*)$. Negar regularidad exige descartar todas las ER, no unas pocas.",
-        "when": "Cuando se busca un testigo de regularidad.",
-        "cause": "Def. 2.3; Obs. 2.2",
+        "who": "Sea $\\Sigma$ un alfabeto y $L\\subseteq\\Sigma^*$. Sea $\\mathcal L:\\mathrm{ER}(\\Sigma)\\to\\mathcal P(\\Sigma^*)$ la función semántica.",
+        "how": "$$\\boxed{L\\in\\mathrm{REG}(\\Sigma)\\iff\\exists E\\in\\mathrm{ER}(\\Sigma):\\ \\mathcal L(E)=L}$$\nLa clase se caracteriza como imagen de la función semántica:\n$$\\mathrm{REG}(\\Sigma)=\\mathcal L(\\mathrm{ER}(\\Sigma)).$$\nNegación de la definición:\n$$L\\notin\\mathrm{REG}(\\Sigma)\\iff\\forall E\\in\\mathrm{ER}(\\Sigma):\\ \\mathcal L(E)\\ne L.$$",
+        "mean": "La regularidad es una propiedad semántica del lenguaje: una sola ER testigo basta para probarla. Para verificar un testigo E se suele demostrar $\\mathcal L(E)\\subseteq L$ y $L\\subseteq\\mathcal L(E)$.\n\nQue una expresión candidata falle no demuestra no regularidad. La negación exige que falle toda descripción regular, por eso se desarrollan herramientas como el lema de bombeo.\n\nLa clase REG es numerablemente infinita: a lo sumo numerable por las descripciones finitas y al menos infinita porque contiene los lenguajes unitarios de todas las palabras. Por Cantor, es un subconjunto propio del universo de lenguajes.",
+        "when": "Al decidir qué tipo de descripción puede representar un lenguaje o buscar un testigo de regularidad.",
+        "cause": "Navarro, Def. 2.3; doble inclusión según §2.1. Caracterización de imagen y cardinalidad complementarias.",
         "which": "Lenguajes regulares",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "Lenguaje regular",
-        "for": "Probar regularidad mediante testigo ER.",
-        "why": "Regularidad es pertenencia a la imagen de una función semántica."
+        "where": "$\\mathrm{REG}(\\Sigma)\\subseteq\\mathcal P(\\Sigma^*)$. Sus elementos son lenguajes, no expresiones regulares.",
+        "what": "Lenguaje que admite una expresión regular como descripción exacta.",
+        "for": "Clasificar lenguajes y establecer equivalencias entre mecanismos descriptivos.",
+        "why": "Define una clase semántica independiente de la representación concreta escogida."
       },
-      "recap": "$L\\in\\mathrm{REG}(\\Sigma)\\iff\\exists E\\in\\mathrm{ER}(\\Sigma):L=\\mathcal L(E)$."
+      "recap": "$L\\in\\mathrm{REG}(\\Sigma)\\iff\\exists E\\in\\mathrm{ER}(\\Sigma):L=\\mathcal L(E)$.",
+      "edition": "extended"
     },
     {
       "id": "56",
@@ -82,18 +85,19 @@
       "chapter": "2",
       "section": "Expresiones regulares",
       "ontology": {
-        "who": "$A,B\\in\\mathrm{REG}(\\Sigma)$.",
-        "how": "$A\\cup B,AB,A^*\\in\\mathrm{REG}$. Todo lenguaje finito es regular. REG es la menor clase que contiene $\\varnothing$ y los singletons de símbolos y es cerrada bajo $\\cup,\\circ,*$.",
-        "mean": "Aplicar constructores a ER testigos. La unión arbitraria de regulares no preserva regularidad (todo lenguaje es unión de singletons).",
-        "when": "Si los lenguajes de partida son regulares.",
-        "cause": "Defs. 2.1–2.3; Lema 2.2",
+        "who": "Sea $\\Sigma$ un alfabeto. Sean $A,B\\subseteq\\Sigma^*$ y $E_A,E_B\\in\\mathrm{ER}(\\Sigma)$ cuando existan expresiones testigo.",
+        "how": "Para todo alfabeto $\\Sigma$ y cualesquiera $A,B\\in\\mathrm{REG}(\\Sigma)$:\n$$\\boxed{\\begin{aligned}A\\cup B&\\in\\mathrm{REG}(\\Sigma),\\\\ A\\circ B&\\in\\mathrm{REG}(\\Sigma),\\\\ A^*&\\in\\mathrm{REG}(\\Sigma).\\end{aligned}}$$\nAdemás, todo lenguaje finito sobre $\\Sigma$ es regular. REG es la menor clase que contiene $\\varnothing$ y $\\{a\\}$ para todo $a\\in\\Sigma$, y es cerrada bajo las tres operaciones.",
+        "mean": "Demostración de clausura. Por regularidad, existen $E_A,E_B$ tales que $\\mathcal L(E_A)=A$ y $\\mathcal L(E_B)=B$. Por las reglas semánticas:\n$$\\begin{aligned}\\mathcal L(E_A\\mid E_B)&=A\\cup B,\\\\\\mathcal L(E_A\\cdot E_B)&=AB,\\\\\\mathcal L(E_A^\\star)&=A^*.\\end{aligned}$$\nLas expresiones obtenidas están bien formadas y constituyen testigos de regularidad.\n\nTodo lenguaje unitario $\\{w\\}$ es regular: concatenar las expresiones de los símbolos de w (usar $\\Phi^\\star$ si es vacío). Una unión finita de unitarios es regular, incluida la unión vacía, que se representa por $\\Phi$.\n\nMinimalidad. Toda clase que contiene las bases y es cerrada bajo las operaciones contiene $\\mathcal L(E)$ para toda ER E por inducción estructural. Como REG satisface dichas condiciones, es la menor.\n\nAdvertencia: unión finita no equivale a unión arbitraria. Todo lenguaje es unión de sus lenguajes unitarios; si REG fuera cerrada bajo uniones arbitrarias, todos los lenguajes serían regulares, contradiciendo la cardinalidad.",
+        "when": "Al demostrar regularidad por composición de lenguajes conocidos, siempre que se cumplan las hipótesis del HOW.",
+        "cause": "Navarro, Lema 2.2 y Defs. 2.1–2.3. Minimalidad, finitud y contraargumento cardinal complementarios.",
         "which": "Lenguajes regulares",
-        "where": "$A,B\\in\\mathrm{REG}(\\Sigma)$.",
-        "what": "Clausura por operaciones regulares",
-        "for": "Construir nuevos lenguajes regulares.",
-        "why": "Los constructores combinan sus descripciones finitas."
+        "where": "$\\mathrm{REG}(\\Sigma)\\subseteq\\mathcal P(\\Sigma^*)$. Las operaciones $\\cup,\\circ,(-)^*$ actúan sobre lenguajes.",
+        "what": "Preservación de la pertenencia a la clase REG bajo los operadores regulares.",
+        "for": "Construir testigos de regularidad sin diseñar un autómata desde cero.",
+        "why": "La sintaxis de las ER realiza exactamente las operaciones algebraicas que definen la clase."
       },
-      "recap": "$A\\cup B,AB,A^*\\in\\mathrm{REG}$. Todo lenguaje finito es regular. REG es la menor clase que contiene $\\varnothing$ y los singletons de símbolos y es cerrada bajo $\\cup,\\circ,*$."
+      "recap": "$A\\cup B,AB,A^*\\in\\mathrm{REG}$. Todo lenguaje finito es regular. REG es la menor clase que contiene $\\varnothing$ y los singletons de símbolos y es cerrada bajo $\\cup,\\circ,*$.",
+      "edition": "extended"
     },
     {
       "id": "57",
@@ -151,18 +155,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$K$ finito no vacío, $\\Sigma$ alfabeto, $s\\in K,F\\subseteq K$.",
-        "how": "$M=(K,\\Sigma,\\delta,s,F)$, $\\delta:K\\times\\Sigma\\to K$ total.",
-        "mean": "Cada estado y símbolo tiene un único destino; no hay aristas vacías. Sumidero rechazante $d\\notin F$, $\\delta(d,a)=d$. Para $|K|=n,|\\Sigma|=m$ fijos hay $n^{nm+1}2^n$ estructuras.",
-        "when": "Cuando basta memoria finita y una transición por símbolo.",
-        "cause": "Def. 2.4; complemento",
+        "who": "Sean $K$ un conjunto, $\\Sigma$ un alfabeto, $s\\in K$, $F\\subseteq K$ y $\\delta$ una función.",
+        "how": "Un AFD sobre $\\Sigma$ es una quíntupla\n$$\\boxed{M=(K,\\Sigma,\\delta,s,F)}$$\ncon las siguientes condiciones:\n$$\\begin{aligned}&0<|K|<\\infty,\\qquad 0<|\\Sigma|<\\infty,\\\\&s\\in K,\\qquad F\\subseteq K,\\\\&\\delta:K\\times\\Sigma\\to K\\text{ total}.\\end{aligned}$$\nEn particular,\n$$\\forall q\\in K\\ \\forall a\\in\\Sigma\\ \\exists!p\\in K:\\ \\delta(q,a)=p.$$",
+        "mean": "K es el conjunto de estados internos; s distingue el inicial y F identifica estados finales. El estado inicial puede ser final; F puede ser vacío o igual a K. Los nombres de los estados no son una fuente adicional de memoria.\n\nLa totalidad y la unicidad excluyen tanto transiciones faltantes como múltiples destinos para un mismo par (estado, símbolo). No existen transiciones vacías en este modelo. Cada transición consume un símbolo al ejecutar la máquina; esa semántica se define mediante configuraciones.\n\nUna tabla o diagrama describe la función $\\delta$, pero solo representa un AFD de este tipo si especifica un destino para cada par. Los pares faltantes pueden enviarse a un estado sumidero no final al completar un diagrama parcial.",
+        "when": "Al diseñar un reconocedor cuya información relevante puede resumirse en una cantidad finita de estados.",
+        "cause": "Navarro §2.2, Def. 2.4. Discusión de totalidad, diagramas y memoria complementaria.",
         "which": "Lenguajes regulares",
-        "where": "$K$ finito no vacío, $\\Sigma$ alfabeto, $s\\in K,F\\subseteq K$.",
-        "what": "Autómata finito determinístico (AFD)",
-        "for": "Representar memoria finita y reglas de actualización.",
-        "why": "La función total hace que cada paso sea unívoco."
+        "where": "$\\delta:K\\times\\Sigma\\to K$. La memoria de control pertenece a K y la entrada completa pertenece a $\\Sigma^*$. Las configuraciones se tratarán en la tarjeta 60.",
+        "what": "Máquina de control finito cuya transición está determinada por el estado y el símbolo leído.",
+        "for": "Reconocer lenguajes regulares y construir invariantes para la lectura de entradas.",
+        "why": "La función de transición total expresa matemáticamente la ausencia de ambigüedad en el paso de cómputo."
       },
-      "recap": "$M=(K,\\Sigma,\\delta,s,F)$, $\\delta:K\\times\\Sigma\\to K$ total."
+      "recap": "$M=(K,\\Sigma,\\delta,s,F)$, $\\delta:K\\times\\Sigma\\to K$ total.",
+      "edition": "extended"
     },
     {
       "id": "60",
@@ -335,18 +340,19 @@
       "chapter": "2",
       "section": "Autómatas no determinísticos",
       "ontology": {
-        "who": "$K$ finito no vacío, $\\Sigma$ alfabeto, $s\\in K,F\\subseteq K$.",
-        "how": "$M=(K,\\Sigma,\\Delta,s,F)$, $\\Delta\\subseteq K\\times\\Sigma^*\\times K$, $|\\Delta|<\\infty$.",
-        "mean": "Navarro permite etiquetas de cadenas, incluso $\\varepsilon$. AFD como caso particular: $\\Delta_\\delta=\\{(q,a,\\delta(q,a)):q\\in K,a\\in\\Sigma\\}$. No determinismo no es aleatoriedad.",
-        "when": "Cuando hay elecciones alternativas o consumo de bloques.",
-        "cause": "Def. 2.9",
+        "who": "Sean K un conjunto finito no vacío, $\\Sigma$ un alfabeto, $s\\in K$ y $F\\subseteq K$.",
+        "how": "Un AFND sobre $\\Sigma$ es una quíntupla\n$$\\boxed{M=(K,\\Sigma,\\Delta,s,F)}$$\ncon\n$$0<|K|<\\infty,\\quad s\\in K,\\quad F\\subseteq K,$$\n$$\\Delta\\subseteq K\\times\\Sigma^*\\times K,\\quad |\\Delta|<\\infty.$$\nPara cada $q\\in K,z\\in\\Sigma^*$, el conjunto de destinos directos es\n$$D_\\Delta(q,z)=\\{p\\in K:(q,z,p)\\in\\Delta\\}.$$",
+        "mean": "Una transición etiquetada por z puede consumir toda esa cadena si coincide con el prefijo de la entrada pendiente. z puede ser vacío. Varias transiciones pueden ser aplicables desde la misma configuración, o ninguna.\n\nIncluso si cada conjunto $D_\\Delta(q,z)$ tiene a lo sumo un elemento, puede existir no determinismo debido a etiquetas distintas que sean prefijos de la misma entrada.\n\nLa condición de finitud de $\\Delta$ es necesaria en la definición de Navarro: el universo $K\\times\\Sigma^*\\times K$ es infinito. No basta declarar que K es finito.\n\nUn AFD se incorpora como caso particular mediante $\\Delta=\\{(q,a,\\delta(q,a)):q\\in K,a\\in\\Sigma\\}$. No determinismo no significa aleatoriedad; la aceptación se define existencialmente sobre caminos completos.",
+        "when": "Al diseñar un reconocedor en el que resulta útil representar alternativas, pasos vacíos o bloques.",
+        "cause": "Navarro §2.3, Def. 2.9; análisis de aplicabilidad y finitud complementario.",
         "which": "Lenguajes regulares",
-        "where": "$K$ finito no vacío, $\\Sigma$ alfabeto, $s\\in K,F\\subseteq K$.",
-        "what": "Autómata finito no determinístico (AFND)",
-        "for": "Representar alternativas y bloques.",
-        "why": "La relación finita generaliza una función de transición."
+        "where": "$\\Delta\\subseteq K\\times\\Sigma^*\\times K$. La relación de transición es un conjunto finito de triples. Las configuraciones pertenecen a $K\\times\\Sigma^*$.",
+        "what": "Autómata finito con una relación de transiciones en lugar de una función total por símbolo.",
+        "for": "Construir reconocedores modulares y simplificar la representación de lenguajes regulares.",
+        "why": "La relación de transición permite describir varias posibilidades sin elegir anticipadamente cuál conduce a aceptación."
       },
-      "recap": "$M=(K,\\Sigma,\\Delta,s,F)$, $\\Delta\\subseteq K\\times\\Sigma^*\\times K$, $|\\Delta|<\\infty$."
+      "recap": "$M=(K,\\Sigma,\\Delta,s,F)$, $\\Delta\\subseteq K\\times\\Sigma^*\\times K$, $|\\Delta|<\\infty$.",
+      "edition": "extended"
     },
     {
       "id": "68",
@@ -496,18 +502,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$q\\in K,Q\\subseteq K$.",
-        "how": "$E(q)=\\{p:(q,\\varepsilon)\\vdash_M^*(p,\\varepsilon)\\}$; $E(Q)=\\bigcup_{q\\in Q}E(q)$.",
-        "mean": "Extensiva, monótona, idempotente; distribuye sobre unión, no necesariamente intersección. $E(\\varnothing)=\\varnothing,E(K)=K$. Menor superconjunto cerrado bajo aristas $\\varepsilon$. BFS/DFS en grafo vacío. $\\varepsilon$ aceptada sii $E(s)\\cap F\\ne\\varnothing$.",
-        "when": "Cuando pueden ejecutarse transiciones sin consumir entrada.",
-        "cause": "Def. 2.13; complemento",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Sean $q,p\\in K$, $Q\\subseteq K$ y $x\\in\\Sigma^*$.",
+        "how": "$$\\boxed{E(q)=\\{p\\in K:(q,\\varepsilon)\\vdash_M^*(p,\\varepsilon)\\}}$$\nExtensión a conjuntos:\n$$\\boxed{E(Q)=\\bigcup_{q\\in Q}E(q)}$$\nPara toda entrada pendiente x:\n$$p\\in E(q)\\iff(q,x)\\vdash_M^*(p,x).$$\nLa extensión es extensiva, monótona e idempotente:\n$$Q\\subseteq E(Q),\\quad Q\\subseteq P\\Rightarrow E(Q)\\subseteq E(P),\\quad E(E(Q))=E(Q).$$",
+        "mean": "La clausura considera exactamente los caminos de cero o más transiciones vacías. Cero pasos explica $q\\in E(q)$. Como ninguna transición aumenta la entrada restante, un camino que conserva x debe consumir exclusivamente etiquetas vacías.\n\nIdempotencia: si $p\\in E(E(Q))$, existen $r\\in E(Q)$ y $q\\in Q$ tales que $qR_\\varepsilon^*r$ y $rR_\\varepsilon^*p$. Por transitividad $p\\in E(Q)$. La inclusión inversa es extensividad.\n\nTambién $E(\\varnothing)=\\varnothing$, $E(K)=K$ y $E(A\\cup B)=E(A)\\cup E(B)$. Solo se garantiza $E(A\\cap B)\\subseteq E(A)\\cap E(B)$.\n\nLa clausura es el menor superconjunto de Q cerrado bajo aristas ε. Se calcula mediante recorrido del grafo de aristas vacías registrando estados visitados, incluso ante ciclos. En particular,\n$$\\varepsilon\\in\\mathcal L(M)\\iff E(s)\\cap F\\ne\\varnothing.$$",
+        "when": "Al considerar todas las alternativas del autómata que no consumen símbolos; especialmente durante una determinización.",
+        "cause": "Navarro, Def. 2.13. Extensión a conjuntos, propiedades y cálculo complementarios.",
         "which": "Lenguajes regulares",
-        "where": "$q\\in K,Q\\subseteq K$.",
-        "what": "Clausura-ε",
-        "for": "Calcular posibilidades sin consumir entrada.",
-        "why": "La alcanzabilidad refleja todas las elecciones vacías finitas."
+        "where": "$E:K\\to\\mathcal P(K)$ y su extensión $E:\\mathcal P(K)\\to\\mathcal P(K)$. La relación de aristas vacías es $R_\\varepsilon=\\{(q,p):(q,\\varepsilon,p)\\in\\Delta\\}\\subseteq K\\times K$.",
+        "what": "Conjunto de estados alcanzables sin consumir entrada.",
+        "for": "Calcular estados activos y construir transiciones entre subconjuntos.",
+        "why": "Las transiciones vacías modifican el estado sin cambiar la cadena pendiente."
       },
-      "recap": "$E(q)=\\{p:(q,\\varepsilon)\\vdash_M^*(p,\\varepsilon)\\}$; $E(Q)=\\bigcup_{q\\in Q}E(q)$."
+      "recap": "$E(q)=\\{p:(q,\\varepsilon)\\vdash_M^*(p,\\varepsilon)\\}$; $E(Q)=\\bigcup_{q\\in Q}E(q)$.",
+      "edition": "extended"
     },
     {
       "id": "75",
@@ -519,18 +526,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$M$ normalizado, $Q\\subseteq K,a\\in\\Sigma$.",
-        "how": "$\\mathrm{Move}(Q,a)=\\{p:\\exists q\\in Q,(q,a,p)\\in\\Delta\\}$. $I_M(w)=R_M(s,w)$, $I_M(\\varepsilon)=E(s)$, $I_M(wa)=E(\\mathrm{Move}(I_M(w),a))$.",
-        "mean": "Aislar última transición que consume $a$; prefijo y sufijo de ejecución justifican ambas inclusiones. Para $Q$ arbitrario, $\\bigcup_{q\\in Q}R_M(q,a)=E(\\mathrm{Move}(E(Q),a))$. $I_M(w)$ cerrado bajo $\\varepsilon$; vacío absorbente.  Con listas de adyacencia, cada actualización cuesta $O(|K|+|\\Delta|)$ para AFND normalizado.",
-        "when": "Con etiquetas de longitud cero o uno.",
-        "cause": "Def. 2.14; Obs. 2.3; complemento",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Sean $a\\in\\Sigma$, $w\\in\\Sigma^*$ y $Q\\subseteq K$. Sean E la clausura-ε y $R_M(q,w)=\\{p:(q,w)\\vdash_M^*(p,\\varepsilon)\\}$.",
+        "how": "Suponemos que el AFND está normalizado:\n$$\\Delta\\subseteq K\\times(\\Sigma\\cup\\{\\varepsilon\\})\\times K.$$\nDefinimos\n$$\\mathrm{Move}(Q,a)=\\{p\\in K:\\exists q\\in Q,\\ (q,a,p)\\in\\Delta\\},$$\n$$I_M(w)=R_M(s,w).$$\nEntonces:\n$$\\boxed{\\begin{aligned}I_M(\\varepsilon)&=E(s),\\\\I_M(wa)&=E(\\mathrm{Move}(I_M(w),a)).\\end{aligned}}$$\n$$E(I_M(w))=I_M(w),\\qquad w\\in\\mathcal L(M)\\iff I_M(w)\\cap F\\ne\\varnothing.$$",
+        "mean": "Demostración de la actualización. Un camino que consume wa por completo posee una última transición no vacía, que consume precisamente a, pues las etiquetas tienen longitud a lo sumo uno. Así,\n$$(s,wa)\\vdash_M^*(q,a)\\vdash_M(r,\\varepsilon)\\vdash_M^*(p,\\varepsilon).$$\nPor invariancia del sufijo, esto equivale a $q\\in I_M(w)$, $(q,a,r)\\in\\Delta$ y $p\\in E(r)$. Estas condiciones caracterizan exactamente el lado derecho de la recurrencia. La implicación inversa se obtiene concatenando los tres caminos.\n\nPara un conjunto inicial arbitrario Q, el movimiento con consumo total de a es $E(\\mathrm{Move}(E(Q),a))$. La clausura inicial se omite solo cuando Q ya está cerrado.\n\nSi $I_M(w)=\\varnothing$, toda continuación conserva ese conjunto vacío. Esto anticipa el sumidero del AFD determinizado. Las etiquetas multicarácter pueden atravesar la frontera entre w y a, por lo que requieren normalización previa.",
+        "when": "Al simular el reconocimiento de una entrada símbolo por símbolo, siempre que se cumplan las hipótesis del HOW.",
+        "cause": "Descomposición de caminos de Navarro §2.5, Def. 2.14 y Teo. 2.2; formulación mediante I y Move complementaria.",
         "which": "Lenguajes regulares",
-        "where": "$M$ normalizado, $Q\\subseteq K,a\\in\\Sigma$.",
-        "what": "Actualización de estados activos",
-        "for": "Clausurar, consumir, clausurar; primera clausura redundante si ya cerrado.",
-        "why": "Aislar la última arista consumidora justifica la actualización."
+        "where": "$\\mathrm{Move}:\\mathcal P(K)\\times\\Sigma\\to\\mathcal P(K)$; $I_M:\\Sigma^*\\to\\mathcal P(K)$.",
+        "what": "Recurrencia exacta sobre conjuntos de estados alcanzables.",
+        "for": "Actualizar todas las posibilidades sin enumerar caminos individuales.",
+        "why": "Una cantidad finita de estados admite una representación unívoca de todas las posibilidades activas."
       },
-      "recap": "$\\mathrm{Move}(Q,a)=\\{p:\\exists q\\in Q,(q,a,p)\\in\\Delta\\}$. $I_M(w)=R_M(s,w)$, $I_M(\\varepsilon)=E(s)$, $I_M(wa)=E(\\mathrm{Move}(I_M(w),a))$."
+      "recap": "$\\mathrm{Move}(Q,a)=\\{p:\\exists q\\in Q,(q,a,p)\\in\\Delta\\}$. $I_M(w)=R_M(s,w)$, $I_M(\\varepsilon)=E(s)$, $I_M(wa)=E(\\mathrm{Move}(I_M(w),a))$.",
+      "edition": "extended"
     },
     {
       "id": "76",
@@ -542,18 +550,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$M=(K,\\Sigma,\\Delta,s,F)$ normalizado.",
-        "how": "$\\det(M)=(\\mathcal P(K),\\Sigma,\\delta,E(s),F')$; $F'=\\{Q\\subseteq K:Q\\cap F\\ne\\varnothing\\}=\\mathcal P(K)\\setminus\\mathcal P(K\\setminus F)$; $\\delta(Q,a)=E(\\mathrm{Move}(Q,a))$.",
-        "mean": "$\\varnothing$ es sumidero no final. Todos los alcanzables son cerrados bajo $\\varepsilon$. Completo: $2^{|K|}$ estados, $2^{|K|}-2^{|K|-|F|}$ finales. Generar solo alcanzables desde $E(s)$ mediante cola de pendientes. No garantiza mínimo.",
-        "when": "Para AFND normalizado, con clausura vacía calculable.",
-        "cause": "Def. 2.14; Obs. 2.5",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND y E su clausura-ε extendida a subconjuntos. Sean $Q\\subseteq K$ y $a\\in\\Sigma$.",
+        "how": "Hipótesis: todas las etiquetas de M tienen longitud a lo sumo uno.\n$$\\Delta\\subseteq K\\times(\\Sigma\\cup\\{\\varepsilon\\})\\times K.$$\nDefinimos\n$$\\boxed{\\det(M)=(K',\\Sigma,\\delta',s',F')}$$\nmediante\n$$\\boxed{\\begin{aligned}K'&=\\mathcal P(K),\\\\s'&=E(s),\\\\F'&=\\{Q\\subseteq K:Q\\cap F\\ne\\varnothing\\},\\\\\\delta'(Q,a)&=E(\\mathrm{Move}(Q,a)).\\end{aligned}}$$\nEquivalentemente, en la notación de Navarro:\n$$F'=K'\\setminus\\mathcal P(K\\setminus F),$$\n$$\\delta'(Q,a)=\\bigcup_{\\substack{q\\in Q\\\\(q,a,p)\\in\\Delta}}E(p).$$",
+        "mean": "Cada subconjunto Q constituye un estado individual del nuevo AFD. No se escoge un camino original. La función de transición es total porque Move y E siempre producen subconjuntos de K, incluido el vacío.\n\nEl estado inicial incorpora todos los estados alcanzables sin consumir entrada. Un subconjunto es final si contiene al menos un final original, no necesariamente si todos sus miembros son finales.\n\nPara todo estado alcanzable Q se cumple $E(Q)=Q$: es cierto de $s'$ por idempotencia y de cada resultado de $\\delta'$ por la clausura final. Por eso no hace falta clausurar Q antes de Move.\n\nEl vacío es un estado no final y sumidero. Si $n=|K|$ y $f=|F|$, la construcción completa tiene $2^n$ estados y $2^n-2^{n-f}$ finales. En la práctica se generan solo los alcanzables, comenzando en $E(s)$ y aplicando todas las transiciones hasta estabilizar.\n\nLa igualdad de lenguajes requiere la demostración de correctitud; determinizar tampoco garantiza minimalidad.",
+        "when": "Al convertir un AFND a AFD o resolver un ejercicio de determinización, siempre que se cumplan las hipótesis del HOW.",
+        "cause": "Navarro, Def. 2.14 y Obs. 2.5. Notación Move, cardinalidad de finales e invariante de clausura complementarios.",
         "which": "Lenguajes regulares",
-        "where": "$M=(K,\\Sigma,\\Delta,s,F)$ normalizado.",
-        "what": "Determinización por subconjuntos",
-        "for": "Convertir AFND en AFD, normalizando antes si necesario.",
-        "why": "El conjunto potencia es finito y representa todas las posibilidades."
+        "where": "$K'=\\mathcal P(K)$; $\\delta':K'\\times\\Sigma\\to K'$. La transformación toma AFND normalizados y produce AFD sobre el mismo alfabeto.",
+        "what": "Construcción de un AFD cuya memoria representa conjuntos de estados originales.",
+        "for": "Eliminar no determinismo preservando el lenguaje; facilitar reconocimiento y clausuras booleanas.",
+        "why": "Las posibilidades de un control finito forman un conjunto finito de subconjuntos y su actualización es funcional."
       },
-      "recap": "$\\det(M)=(\\mathcal P(K),\\Sigma,\\delta,E(s),F')$; $F'=\\{Q\\subseteq K:Q\\cap F\\ne\\varnothing\\}=\\mathcal P(K)\\setminus\\mathcal P(K\\setminus F)$; $\\delta(Q,a)=E(\\mathrm{Move}(Q,a))$."
+      "recap": "$\\det(M)=(\\mathcal P(K),\\Sigma,\\delta,E(s),F')$; $F'=\\{Q\\subseteq K:Q\\cap F\\ne\\varnothing\\}=\\mathcal P(K)\\setminus\\mathcal P(K\\setminus F)$; $\\delta(Q,a)=E(\\mathrm{Move}(Q,a))$.",
+      "edition": "extended"
     },
     {
       "id": "77",
@@ -565,18 +574,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$M'=\\det(M)$, $M$ normalizado.",
-        "how": "$\\mathcal L(M')=\\mathcal L(M)$. Invariante fuerte $\\widehat\\delta(s',w)=I_M(w)$.",
-        "mean": "Base: $s'=E(s)$. Paso: $\\widehat\\delta(s',wa)=\\delta(I_M(w),a)=I_M(wa)$. Aceptación sii $I_M(w)\\cap F\\ne\\varnothing$. AFD es AFND especial, luego $\\mathcal C_{AFD}=\\mathcal C_{AFND}$; Thompson da REG $\\subseteq\\mathcal C_{AFD}$. Búsqueda ER: AFD para $\\Sigma^*\\mathcal L(E)$, marcar prefijos aceptados (posiciones finales).",
-        "when": "Al comparar un AFND con su determinización.",
-        "cause": "Teo. 2.2; Obs. 2.6",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Sea $M'=\\det(M)=(K',\\Sigma,\\delta',s',F')$ cuando M está normalizado. Para $w\\in\\Sigma^*$, sea $I_M(w)=\\{q\\in K:(s,w)\\vdash_M^*(q,\\varepsilon)\\}$.",
+        "how": "Teorema. Para todo AFND M normalizado:\n$$\\Delta\\subseteq K\\times(\\Sigma\\cup\\{\\varepsilon\\})\\times K\\ \\Rightarrow$$\n$$\\boxed{\\mathcal L(\\det(M))=\\mathcal L(M).}$$\nInvariante más fuerte:\n$$\\boxed{\\forall w\\in\\Sigma^*:\\ \\widehat\\delta'(s',w)=I_M(w).}$$\nPara un AFND general, primero se normaliza conservando el lenguaje.",
+        "mean": "Demostración por inducción sobre la longitud. Base:\n$$\\widehat\\delta'(s',\\varepsilon)=s'=E(s)=I_M(\\varepsilon).$$\nPaso: supongamos $\\widehat\\delta'(s',w)=I_M(w)$. Para todo $a\\in\\Sigma$:\n$$\\begin{aligned}\\widehat\\delta'(s',wa)&=\\delta'(\\widehat\\delta'(s',w),a)\\\\&=\\delta'(I_M(w),a)\\\\&=E(\\mathrm{Move}(I_M(w),a))\\\\&=I_M(wa).\\end{aligned}$$\nPor inducción vale la igualdad para toda palabra.\n\nLa igualdad de lenguajes resulta de la caracterización de aceptación:\n$$\\begin{aligned}w\\in\\mathcal L(M')&\\iff\\widehat\\delta'(s',w)\\in F'\\\\&\\iff I_M(w)\\cap F\\ne\\varnothing\\\\&\\iff w\\in\\mathcal L(M).\\end{aligned}$$\nPor extensionalidad, los lenguajes son iguales. QED.\n\nEl invariante garantiza simultáneamente que no se pierde ninguna posibilidad y que no se introduce ninguna ficticia. Como todo AFD es representable mediante un AFND, la determinización (precedida de normalización si hace falta) demuestra igualdad de capacidades expresivas entre los dos modelos, no igualdad de tamaño.",
+        "when": "Al justificar la equivalencia de una determinización o establecer una inclusión entre clases de lenguajes, siempre que se cumplan las hipótesis del HOW.",
+        "cause": "Navarro, Teorema 2.2. Prueba condensada mediante el invariante conjuntista de las tarjetas 75–76.",
         "which": "Lenguajes regulares",
-        "where": "$M'=\\det(M)$, $M$ normalizado.",
-        "what": "Correctitud de determinización",
-        "for": "Probar equivalencia mediante invariante, no simulación de ramas individuales.",
-        "why": "El invariante identifica exactamente estados activos y estado determinista."
+        "where": "$\\widehat\\delta':K'\\times\\Sigma^*\\to K'$, $I_M:\\Sigma^*\\to\\mathcal P(K)$. Ambas funciones comparadas tienen el mismo codominio.",
+        "what": "Resultado de preservación semántica de la construcción por subconjuntos.",
+        "for": "Demostrar equivalencia entre AFD y AFND y componer conversiones.",
+        "why": "El invariante establece una correspondencia exacta entre la memoria del nuevo autómata y las posibilidades originales."
       },
-      "recap": "$\\mathcal L(M')=\\mathcal L(M)$. Invariante fuerte $\\widehat\\delta(s',w)=I_M(w)$."
+      "recap": "$\\mathcal L(M')=\\mathcal L(M)$. Invariante fuerte $\\widehat\\delta(s',w)=I_M(w)$.",
+      "edition": "extended"
     },
     {
       "id": "78",
@@ -680,18 +690,19 @@
       "chapter": "2",
       "section": "Clausuras, bombeo y decisión",
       "ontology": {
-        "who": "$L\\in\\mathrm{REG}$.",
-        "how": "$\\exists N>0\\ \\forall w\\in L, |w|>N\\ \\exists x,y,z:\\ w=xyz,\\ |xy|\\le N,\\ y\\ne\\varepsilon,\\ \\forall i\\ge0:xy^iz\\in L$.",
-        "mean": "Tomar $N=|K|$; primeros $N+1$ estados de la corrida repiten estado ($i<j\\le N$). El bloque $y$ entre ellos es un ciclo no vacío que se puede quitar/repetir sin modificar destino. La prueba también vale para $|w|\\ge N$.",
-        "when": "Si el lenguaje es regular y la palabra suficientemente larga.",
-        "cause": "Teo. 2.5",
+        "who": "Sea $\\Sigma$ un alfabeto y $L\\subseteq\\Sigma^*$. Sean $N\\in\\mathbb N$, $w,x,y,z\\in\\Sigma^*$ e $i\\in\\mathbb N$.",
+        "how": "Teorema (lema de bombeo, convención de Navarro). Si $L\\in\\mathrm{REG}(\\Sigma)$, entonces:\n$$\\boxed{\\begin{gathered}\\exists N\\in\\mathbb N,\\ N>0:\\\\\\forall w\\in L,\\ |w|>N\\ \\Rightarrow\\\\\\exists x,y,z\\in\\Sigma^*:\\ w=xyz,\\\\|xy|\\le N,\\quad y\\ne\\varepsilon,\\\\\\forall i\\in\\mathbb N:\\ xy^iz\\in L.\\end{gathered}}$$\nLa versión estándar con $|w|\\ge N$ también se demuestra con el mismo argumento. Usamos la desigualdad estricta del apunte para mantener consistencia.",
+        "mean": "Demostración. Por regularidad, existe un AFD $M=(K,\\Sigma,\\delta,s,F)$ con $\\mathcal L(M)=L$. Tomamos $N=|K|$. Para $w=w_1\\cdots w_m\\in L$ con $m>N$, definimos $q_j=\\widehat\\delta(s,w_1\\cdots w_j)$ para $0\\le j\\le N$ (el prefijo de longitud cero es ε).\n\nPor principio del palomar, entre $N+1$ estados de un conjunto de N elementos existen $0\\le r<t\\le N$ con $q_r=q_t$. Elegimos x como el prefijo de longitud r, y como el bloque de posiciones r+1 a t y z como el resto. Entonces $w=xyz$, $|xy|=t\\le N$ y $|y|=t-r>0$.\n\nAdemás $\\widehat\\delta(q_r,y)=q_r$. Por inducción sobre i, $\\widehat\\delta(q_r,y^i)=q_r$ para todo i, incluyendo cero. Por composición de la transición extendida,\n$$\\widehat\\delta(s,xy^iz)=\\widehat\\delta(q_r,z)=\\widehat\\delta(s,w)\\in F.$$\nLuego todas las palabras bombeadas pertenecen a L. QED.\n\nEl orden de los cuantificadores es fundamental. N depende del lenguaje (puede elegirse a partir de un AFD), la factorización depende de w y debe funcionar para todo i. Es condición necesaria, no suficiente para regularidad.",
+        "when": "Al buscar una contradicción a la regularidad o analizar la repetición forzada por memoria finita.",
+        "cause": "Navarro, Teorema 2.5 (§2.8). Prueba mediante palomar y transición extendida; se conserva |w|>N.",
         "which": "Lenguajes regulares",
-        "where": "$L\\in\\mathrm{REG}$.",
-        "what": "Lema de bombeo regular",
-        "for": "Extraer condición necesaria de memoria finita.",
-        "why": "El principio del palomar fuerza un ciclo en la memoria finita."
+        "where": "El enunciado cuantifica sobre palabras y factorizaciones de palabras de un lenguaje regular. Se utiliza un AFD finito que reconoce L.",
+        "what": "Restricción necesaria de repetitividad para los lenguajes regulares.",
+        "for": "Demostrar no regularidad mediante la negación de un enunciado cuantificado.",
+        "why": "Una secuencia suficientemente larga de estados de un control finito debe repetir alguno; el tramo entre repeticiones forma un ciclo."
       },
-      "recap": "$\\exists N>0\\ \\forall w\\in L, |w|>N\\ \\exists x,y,z:\\ w=xyz,\\ |xy|\\le N,\\ y\\ne\\varepsilon,\\ \\forall i\\ge0:xy^iz\\in L$."
+      "recap": "$\\exists N>0\\ \\forall w\\in L, |w|>N\\ \\exists x,y,z:\\ w=xyz,\\ |xy|\\le N,\\ y\\ne\\varepsilon,\\ \\forall i\\ge0:xy^iz\\in L$.",
+      "edition": "extended"
     },
     {
       "id": "83",
@@ -703,18 +714,19 @@
       "chapter": "2",
       "section": "Clausuras, bombeo y decisión",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "Negación del bombeo: $\\forall N>0\\ \\exists w\\in L, |w|>N\\ \\forall(x,y,z)$ admisibles $\\exists i\\ge0:xy^iz\\notin L$.",
-        "mean": "Elegir $w$ en función de $N$; adversario elige factorización; elegir $i$ según ella. No elegir arbitrariamente $y$. Satisfacer bombeo no es suficiente para probar regularidad. Clausuras permiten reducción desde un lenguaje no regular conocido.",
-        "when": "Cuando se sospecha que un lenguaje no es regular.",
-        "cause": "§2.8; complemento",
+        "who": "Sea $\\Sigma$ un alfabeto y $L\\subseteq\\Sigma^*$. Para $N>0$ y $w\\in\\Sigma^*$, llamamos admisible a una factorización $w=xyz$ con $|xy|\\le N$ e $y\\ne\\varepsilon$.",
+        "how": "Definimos la propiedad de fallo del bombeo $B_{\\mathrm{fallo}}(L)$ mediante\n$$\\begin{gathered}\\forall N\\in\\mathbb N,\\ N>0:\\\\\\exists w\\in L,\\ |w|>N:\\\\\\forall x,y,z\\in\\Sigma^*,\\\\(w=xyz\\land |xy|\\le N\\land y\\ne\\varepsilon)\\\\\\Rightarrow\\exists i\\in\\mathbb N:\\ xy^iz\\notin L.\\end{gathered}$$\nPor contraposición del lema:\n$$\\boxed{B_{\\mathrm{fallo}}(L)\\Rightarrow L\\notin\\mathrm{REG}(\\Sigma).}$$",
+        "mean": "Orden lógico: se toma N arbitrario; se elige w en función de N; se considera toda factorización admisible; se busca un exponente i que destruya la pertenencia, posiblemente dependiente de dicha factorización.\n\nNo basta elegir una factorización que falle, porque el lema asegura la existencia de alguna factorización que funciona. Tampoco se puede escoger N para acomodar una palabra determinada. El exponente i=0 elimina y; i=1 nunca destruye pertenencia pues reproduce w.\n\nLa negación del lema implica no regularidad, pero el recíproco no es un teorema: hay lenguajes no regulares que satisfacen la propiedad de bombeo. Se deben utilizar otras técnicas cuando esta ruta no permite establecer la contradicción.\n\nLa demostración suele organizarse como un juego de elección de testigos. Ese orden es una manera humana de recorrer los cuantificadores, no una hipótesis temporal adicional.",
+        "when": "Al intentar demostrar que un lenguaje no es regular mediante bombeo, si se puede exhibir la propiedad del HOW.",
+        "cause": "Navarro §2.8, negación del Teo. 2.5 y estrategia de cuantificadores. Formulación explícita de la implicación complementaria.",
         "which": "Lenguajes regulares",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "Ruta de no regularidad",
-        "for": "Refutar regularidad por contradicción con cuantificadores correctos.",
-        "why": "La negación exige romper todas las factorizaciones permitidas."
+        "where": "La propiedad se formula sobre $\\mathcal P(\\Sigma^*)$ mediante cuantificadores sobre naturales y cadenas.",
+        "what": "Condición suficiente de no regularidad obtenida al negar la propiedad necesaria de bombeo.",
+        "for": "Organizar rigurosamente las elecciones y los casos de una prueba por contradicción.",
+        "why": "La negación intercambia cuantificadores universales y existenciales; preservarlos en el orden correcto evita pruebas inválidas."
       },
-      "recap": "Negación del bombeo: $\\forall N>0\\ \\exists w\\in L, |w|>N\\ \\forall(x,y,z)$ admisibles $\\exists i\\ge0:xy^iz\\notin L$."
+      "recap": "Negación del bombeo: $\\forall N>0\\ \\exists w\\in L, |w|>N\\ \\forall(x,y,z)$ admisibles $\\exists i\\ge0:xy^iz\\notin L$.",
+      "edition": "extended"
     },
     {
       "id": "84",

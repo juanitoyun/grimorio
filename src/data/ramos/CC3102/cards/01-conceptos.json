@@ -13,18 +13,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$\\Sigma$ conjunto.",
-        "how": "$0<|\\Sigma|<\\infty$.",
-        "mean": "El alfabeto fija los símbolos disponibles, no las cadenas permitidas ni su interpretación.",
-        "when": "Al fijar los símbolos admisibles.",
-        "cause": "Def. 1.16",
+        "who": "Sea $\\Sigma$ un conjunto. Denotamos su cardinalidad por $|\\Sigma|$ y fijamos $\\mathbb N=\\{0,1,2,\\ldots\\}$.",
+        "how": "Definición. Para cualquier conjunto $\\Sigma$:\n$$\\boxed{\\Sigma\\text{ es alfabeto}\\iff 0<|\\Sigma|<\\infty}$$\nEquivalentemente,\n$$\\exists n\\in\\mathbb N,\\ n\\ge1:\\ |\\Sigma|=n.$$\nPara cada alfabeto, llamamos símbolos a los elementos $a\\in\\Sigma$.",
+        "mean": "La finitud restringe el repertorio de símbolos, no la cantidad de secuencias que pueden construirse. El alfabeto no necesita tener orden, operaciones ni una representación gráfica determinada. Un símbolo puede ser un objeto matemático compuesto: en este nivel se considera un elemento individual.\n\nNo confundir un alfabeto con el conjunto de palabras que genera. Incluso un alfabeto de un solo símbolo genera infinitas cadenas de longitudes distintas. $\\varnothing$ queda excluido por la convención adoptada en este curso.",
+        "when": "Al especificar la unidad elemental de una codificación, una entrada o una expresión formal.",
+        "cause": "Definición adoptada por Navarro, Def. 1.16. La distinción entre identidad y representación es complementaria.",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ conjunto.",
-        "what": "Alfabeto",
-        "for": "Fijar el universo de cadenas.",
-        "why": "La finitud permite descripciones y tablas finitas."
+        "where": "$\\Sigma$ es un conjunto de objetos abstractos. Sus elementos pertenecen a $\\Sigma$; las colecciones de dichos elementos pertenecen a $\\mathcal P(\\Sigma)$.",
+        "what": "Conjunto finito no vacío cuyos elementos constituyen los símbolos admisibles.",
+        "for": "Fijar la base común para cadenas, lenguajes y modelos de computación.",
+        "why": "Separar un repertorio finito de unidades abstractas de las secuencias arbitrariamente largas que se forman con ellas."
       },
-      "recap": "$0<|\\Sigma|<\\infty$."
+      "recap": "$0<|\\Sigma|<\\infty$.",
+      "edition": "extended"
     },
     {
       "id": "2",
@@ -105,18 +106,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$n\\in\\mathbb N$, $a_i\\in\\Sigma$.",
-        "how": "$w=(a_1,\\ldots,a_n)$; $w\\in\\Sigma^n$.",
-        "mean": "Secuencia finita ordenada; admite repeticiones. Igualdad exige misma longitud y componentes iguales en cada posición.",
-        "when": "Al representar una entrada de longitud finita.",
-        "cause": "Def. 1.17",
+        "who": "Sea $\\Sigma$ un alfabeto y $n\\in\\mathbb N$. Denotamos $[n]=\\{1,\\ldots,n\\}$, con $[0]=\\varnothing$.",
+        "how": "Una cadena sobre $\\Sigma$ es una secuencia finita de símbolos de $\\Sigma$.\n$$\\boxed{w\\in\\Sigma^*\\iff\\exists n\\in\\mathbb N:\\ w\\in\\Sigma^n}$$\nUna representación precisa es\n$$\\Sigma^n=\\{w:[n]\\to\\Sigma\\}.$$\nEscribimos $w=(a_1,\\ldots,a_n)$ con $a_i=w(i)$, o por convención $w=a_1\\cdots a_n$.\n$$\\boxed{|w|=n\\iff w\\in\\Sigma^n}$$\nPara $w\\in\\Sigma^n$ y $v\\in\\Sigma^m$:\n$$w=v\\iff n=m\\ \\land\\ \\forall i\\in[n]:w(i)=v(i).$$",
+        "mean": "Una cadena es ordenada: repetir un símbolo está permitido y permutar símbolos puede alterar la cadena. No se trata de un conjunto ni de un multiconjunto.\n\nLas funciones con dominio vacío proporcionan exactamente una cadena vacía. Las capas $\\Sigma^n$ son disjuntas entre sí porque las funciones poseen dominios distintos. La identificación de un símbolo con su cadena unitaria es una convención posterior, no una igualdad necesaria de objetos.\n\nEl modelo de funciones sobre índices hace explícita la identidad extensional de una secuencia; corresponde a una formalización complementaria de la definición por secuencias de Navarro.",
+        "when": "Al representar una palabra de entrada, un código o una secuencia de etiquetas de un camino.",
+        "cause": "Navarro, Def. 1.17 y Obs. 1.5. Representación por funciones finitas añadida para precisar igualdad y longitud.",
         "which": "Conceptos básicos",
-        "where": "$n\\in\\mathbb N$, $a_i\\in\\Sigma$.",
-        "what": "Cadena",
-        "for": "Representar entradas y descripciones.",
-        "why": "El orden de las componentes distingue cadenas."
+        "where": "Cada cadena de longitud $n$ puede representarse como una función $[n]\\to\\Sigma$. El conjunto de todas ellas se denota $\\Sigma^n$, y $\\Sigma^*=\\bigcup_{n\\ge0}\\Sigma^n$.",
+        "what": "Secuencia finita ordenada de símbolos de un alfabeto.",
+        "for": "Definir operaciones sobre palabras, configuraciones y pertenencia a lenguajes.",
+        "why": "Una secuencia finita conserva tanto el orden como la multiplicidad de los símbolos."
       },
-      "recap": "$w=(a_1,\\ldots,a_n)$; $w\\in\\Sigma^n$."
+      "recap": "$w=(a_1,\\ldots,a_n)$; $w\\in\\Sigma^n$.",
+      "edition": "extended"
     },
     {
       "id": "6",
@@ -289,18 +291,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x,y\\in\\Sigma^*$.",
-        "how": "$\\circ:\\Sigma^*\\times\\Sigma^*\\to\\Sigma^*$; $x\\circ y$ es la secuencia de $x$ seguida de $y$; $xy$ abrevia $x\\circ y$.",
-        "mean": "La segmentación por una longitud fija es única; de ahí cancelación: $ux=uy\\Rightarrow x=y$ y $xu=yu\\Rightarrow x=y$.",
-        "when": "Al conectar bloques de entrada.",
-        "cause": "Def. 1.18",
+        "who": "Sea $\\Sigma$ un alfabeto. Sean $x,y\\in\\Sigma^*$, $m=|x|$, $n=|y|$.",
+        "how": "La concatenación es la función que, dados $x=a_1\\cdots a_m$ e $y=b_1\\cdots b_n$, entrega\n$$\\boxed{x\\circ y=a_1\\cdots a_m b_1\\cdots b_n.}$$\nFormalmente, para $i\\in[m+n]$:\n$$(x\\circ y)(i)=\\begin{cases}x(i)&1\\le i\\le m,\\\\y(i-m)&m<i\\le m+n.\\end{cases}$$\nAbreviamos $xy:=x\\circ y$.",
+        "mean": "La operación está bien definida: ambos casos cubren el dominio, son disjuntos y producen símbolos de $\\Sigma$. El resultado no depende del modo de escribir gráficamente los símbolos.\n\nLa longitud de la concatenación es $m+n$. El orden de los factores importa, en general $xy\\ne yx$. Si alguno es vacío, su bloque de índices no aporta elementos.\n\nEsta definición no es una operación de unión de conjuntos: no elimina repeticiones ni pierde el orden.",
+        "when": "Al componer secuencias o expresar una descomposición de una palabra en bloques.",
+        "cause": "Navarro, Def. 1.18; definición por índices complementaria.",
         "which": "Conceptos básicos",
-        "where": "$x,y\\in\\Sigma^*$.",
-        "what": "Concatenación de cadenas",
-        "for": "Factorizar cadenas y caminos.",
-        "why": "Las posiciones de ambos factores se conservan en orden."
+        "where": "$\\circ:\\Sigma^*\\times\\Sigma^*\\to\\Sigma^*$. Si $x\\in\\Sigma^m$ y $y\\in\\Sigma^n$, su resultado pertenece a $\\Sigma^{m+n}$.",
+        "what": "Operación binaria que une dos secuencias en orden.",
+        "for": "Construir palabras, potencias y productos de lenguajes; expresar consumo de prefijos.",
+        "why": "Proporciona una composición cerrada que conserva exactamente el contenido ordenado de los operandos."
       },
-      "recap": "$\\circ:\\Sigma^*\\times\\Sigma^*\\to\\Sigma^*$; $x\\circ y$ es la secuencia de $x$ seguida de $y$; $xy$ abrevia $x\\circ y$."
+      "recap": "$\\circ:\\Sigma^*\\times\\Sigma^*\\to\\Sigma^*$; $x\\circ y$ es la secuencia de $x$ seguida de $y$; $xy$ abrevia $x\\circ y$.",
+      "edition": "extended"
     },
     {
       "id": "14",
@@ -381,18 +384,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto.",
-        "how": "$(\\Sigma^*,\\circ,\\varepsilon)$ es un monoide; toda cadena se descompone de manera única en símbolos.",
-        "mean": "Para cualquier monoide $(H,\\cdot,e)$ y $g:\\Sigma\\to H$, existe único homomorfismo $\\bar g$ con $\\bar g(\\varepsilon)=e$, $\\bar g(a_1\\cdots a_n)=g(a_1)\\cdots g(a_n)$.",
-        "when": "Al extender una función definida en generadores.",
-        "cause": "Complemento algebraico",
+        "who": "Sea $\\Sigma$ un alfabeto. Sean $x,y,z\\in\\Sigma^*$ y $\\varepsilon$ la cadena vacía. Para la propiedad universal, sea $(H,\\cdot,e_H)$ un monoide y $f:\\Sigma\\to H$ una función.",
+        "how": "Para todo alfabeto $\\Sigma$:\n$$\\boxed{(\\Sigma^*,\\circ,\\varepsilon)\\text{ es un monoide libre sobre }\\Sigma.}$$\nClausura:\n$$\\forall x,y\\in\\Sigma^*:\\ xy\\in\\Sigma^*.$$\nAsociatividad:\n$$\\forall x,y,z\\in\\Sigma^*:\\ (xy)z=x(yz).$$\nNeutro:\n$$\\forall x\\in\\Sigma^*:\\ \\varepsilon x=x\\varepsilon=x.$$\nPropiedad universal: para todo monoide $H$ y toda función $f:\\Sigma\\to H$, existe un único homomorfismo $\\widehat f:\\Sigma^*\\to H$ que extiende $f$ (identificando símbolos con cadenas unitarias).\n$$\\widehat f(\\varepsilon)=e_H,\\qquad \\widehat f(a_1\\cdots a_n)=f(a_1)\\cdots f(a_n).$$",
+        "mean": "Demostración. La clausura se obtiene de la definición por índices. Las dos agrupaciones de una concatenación triple tienen los mismos símbolos en las mismas posiciones, de donde se deduce asociatividad. Concatenar una secuencia de longitud cero no altera ninguna posición.\n\nPara la propiedad universal, la fórmula del HOW define una función porque la descomposición de una cadena en símbolos es única. Asociatividad en $H$ garantiza que $\\widehat f(xy)=\\widehat f(x)\\cdot\\widehat f(y)$. El valor de $\\widehat f$ sobre cualquier palabra queda forzado por los valores sobre sus símbolos, lo que prueba unicidad.\n\nConsecuencias. El monoide es conmutativo si y solo si $|\\Sigma|=1$: con un símbolo, los productos suman exponentes; con dos símbolos distintos, $ab\\ne ba$. El único invertible es $\\varepsilon$, porque $xy=\\varepsilon$ implica $|x|+|y|=0$.",
+        "when": "Al extender operaciones sobre símbolos a palabras completas o razonar algebraicamente sobre concatenaciones.",
+        "cause": "Consecuencia de las definiciones de Navarro §1.4 (Def. 1.18). Propiedad universal y terminología algebraica complementarias.",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ alfabeto.",
-        "what": "Monoide libre de cadenas",
-        "for": "Transportar operaciones de cadenas.",
-        "why": "Cada cadena posee una factorización única en símbolos."
+        "where": "La concatenación vive en $\\Sigma^*\\times\\Sigma^*$ y tiene codominio $\\Sigma^*$. Los homomorfismos de monoides preservan la operación y el elemento neutro.",
+        "what": "Estructura algebraica libre generada por los símbolos.",
+        "for": "Fundamentar concatenación, repetición y extensiones homomórficas.",
+        "why": "Las cadenas no imponen relaciones entre generadores aparte de las leyes necesarias de monoide."
       },
-      "recap": "$(\\Sigma^*,\\circ,\\varepsilon)$ es un monoide; toda cadena se descompone de manera única en símbolos."
+      "recap": "$(\\Sigma^*,\\circ,\\varepsilon)$ es un monoide; toda cadena se descompone de manera única en símbolos.",
+      "edition": "extended"
     },
     {
       "id": "18",
@@ -657,18 +661,19 @@
       "chapter": "1",
       "section": "Lenguajes y cardinalidad",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto.",
-        "how": "$L\\subseteq\\Sigma^*$.",
-        "mean": "El lenguaje es un conjunto, no una secuencia ni un mecanismo de reconocimiento.",
-        "when": "Al fijar una colección de entradas válidas.",
-        "cause": "Def. 1.20",
+        "who": "Sea $\\Sigma$ un alfabeto fijo, $w\\in\\Sigma^*$ y $L$ un conjunto.",
+        "how": "Para todo conjunto $L$:\n$$\\boxed{L\\text{ es lenguaje sobre }\\Sigma\\iff L\\subseteq\\Sigma^*}$$\nEquivalentemente,\n$$L\\in\\mathcal P(\\Sigma^*)\\iff\\forall w\\in L:\\ w\\in\\Sigma^*.$$\nEn particular:\n$$\\varnothing,\\ \\{\\varepsilon\\},\\ \\Sigma^*\\in\\mathcal P(\\Sigma^*).$$",
+        "mean": "Un lenguaje es una colección de cadenas, no una secuencia de símbolos. Su definición extensional no exige que sea finito, que posea una descripción finita ni que la pertenencia sea decidible.\n\nSe debe distinguir $w\\in L$ de $L\\subseteq\\Sigma^*$. La cadena vacía $\\varepsilon$ no es el lenguaje vacío $\\varnothing$; el lenguaje $\\{\\varepsilon\\}$ posee exactamente un elemento. La elección de $\\Sigma$ fija el universo y, en particular, el complemento de un lenguaje.\n\nPor extensionalidad, dos lenguajes sobre el mismo alfabeto son iguales si y solo si toda cadena pertenece a ambos o a ninguno:\n$$L_1=L_2\\iff\\forall w\\in\\Sigma^*:\\ (w\\in L_1\\iff w\\in L_2).$$",
+        "when": "Al representar un problema de decisión como un conjunto de instancias positivas.",
+        "cause": "Definición 1.20 de Navarro; consecuencias de teoría de conjuntos.",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ alfabeto.",
-        "what": "Lenguaje",
-        "for": "Separar objetos semánticos de máquinas.",
-        "why": "Un lenguaje es una propiedad extensional de cadenas."
+        "where": "$\\Sigma^*$ es el universo de palabras. Los lenguajes son elementos de $\\mathcal P(\\Sigma^*)$. Una clase de lenguajes es un subconjunto de dicho conjunto potencia.",
+        "what": "Cualquier subconjunto del universo de cadenas sobre un alfabeto fijo.",
+        "for": "Proporcionar el objeto semántico común de expresiones, autómatas, gramáticas y máquinas.",
+        "why": "Permite comparar mecanismos descriptivos diferentes por igualdad de sus conjuntos de palabras."
       },
-      "recap": "$L\\subseteq\\Sigma^*$."
+      "recap": "$L\\subseteq\\Sigma^*$.",
+      "edition": "extended"
     },
     {
       "id": "30",
@@ -749,18 +754,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B\\subseteq\\Sigma^*$.",
-        "how": "$A\\circ B=\\{xy:x\\in A,y\\in B\\}\\subseteq\\Sigma^*$.",
-        "mean": "$w\\in AB\\iff\\exists x\\in A,y\\in B:w=xy$. Puede haber varias factorizaciones.",
-        "when": "Cuando se exige una descomposición en dos bloques.",
-        "cause": "Def. 1.21",
+        "who": "Sea $\\Sigma$ un alfabeto y $A,B\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{A\\circ B=\\{xy:x\\in A,\\ y\\in B\\}}$$\nEquivalentemente, para toda palabra $w\\in\\Sigma^*$:\n$$w\\in A\\circ B\\iff\\exists x\\in A\\ \\exists y\\in B:\\ w=xy.$$\nComo aplicación de conjuntos, el resultado es la imagen de $A\\times B$ bajo la concatenación.",
+        "mean": "Cada pertenencia al producto tiene un testigo de factorización. Una palabra puede admitir varias factorizaciones válidas; no se exige unicidad.\n\nClausura: si $w\\in A\\circ B$, entonces $w=xy$ con $x,y\\in\\Sigma^*$, luego $w\\in\\Sigma^*$. Así, el producto es un lenguaje.\n\nLa diferencia entre un factor vacío como cadena y un lenguaje vacío es esencial: $\\{\\varepsilon\\}B=B$ mientras que $\\varnothing B=\\varnothing$.\n\nPara comprobar pertenencia de una palabra fija, basta considerar sus $|w|+1$ cortes posibles, siempre que se disponga de procedimientos de pertenencia de los factores.",
+        "when": "Al imponer que una palabra se descomponga en un primer bloque de A y un segundo bloque de B.",
+        "cause": "Navarro, Def. 1.21, punto 1; caracterización por testigos complementaria.",
         "which": "Conceptos básicos",
-        "where": "$A,B\\subseteq\\Sigma^*$.",
-        "what": "Concatenación de lenguajes",
-        "for": "Componer restricciones secuenciales.",
-        "why": "La pertenencia es existencial sobre las factorizaciones."
+        "where": "$\\circ:\\mathcal P(\\Sigma^*)\\times\\mathcal P(\\Sigma^*)\\to\\mathcal P(\\Sigma^*)$. La operación sobre lenguajes se induce por la concatenación de cadenas.",
+        "what": "Producto de lenguajes inducido por composición secuencial de palabras.",
+        "for": "Modelar secuencias de condiciones, concatenación de ER y composición de autómatas.",
+        "why": "Transporta una operación sobre elementos al nivel de conjuntos sin escoger una factorización privilegiada."
       },
-      "recap": "$A\\circ B=\\{xy:x\\in A,y\\in B\\}\\subseteq\\Sigma^*$."
+      "recap": "$A\\circ B=\\{xy:x\\in A,y\\in B\\}\\subseteq\\Sigma^*$.",
+      "edition": "extended"
     },
     {
       "id": "34",
@@ -1071,18 +1077,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "$L^*=\\bigcup_{n\\ge0}L^n$. Es el menor submonoide de $\\Sigma^*$ que contiene $L$.",
-        "mean": "Incluye $\\varepsilon$, contiene $L$, es cerrado bajo concatenación. $|L^*|=1$ si $L\\subseteq\\{\\varepsilon\\}$ y $\\aleph_0$ si contiene una cadena no vacía.",
-        "when": "Cuando se admiten cero o más repeticiones.",
-        "cause": "Def. 1.21; complemento",
+        "who": "Sea $\\Sigma$ un alfabeto y $L\\subseteq\\Sigma^*$. Para $n\\in\\mathbb N$, sea $L^n$ la potencia por concatenación, con $L^0=\\{\\varepsilon\\}$.",
+        "how": "$$\\boxed{L^*=\\bigcup_{n\\in\\mathbb N}L^n}$$\nPara cualquier $w\\in\\Sigma^*$:\n$$w\\in L^*\\iff\\exists n\\in\\mathbb N\\ \\exists x_1,\\ldots,x_n\\in L:\\ w=x_1\\cdots x_n.$$\nPara $n=0$ el producto vacío es $\\varepsilon$.\nCaracterización por minimalidad:\n$$L^*=\\bigcap\\{A\\subseteq\\Sigma^*:L\\subseteq A,\\ \\varepsilon\\in A,\\ AA\\subseteq A\\}.$$",
+        "mean": "Demostración de minimalidad. La inclusión $L\\subseteq L^*$ se sigue de $L=L^1$; además $\\varepsilon\\in L^0$. Si $u\\in L^m$ y $v\\in L^n$, entonces $uv\\in L^{m+n}\\subseteq L^*$. Por tanto $L^*$ es un submonoide que contiene a L.\n\nPara cualquier submonoide A que contenga L, una inducción prueba $L^n\\subseteq A$ para todo n: la base usa el neutro, el paso usa clausura bajo producto. Unir las potencias da $L^*\\subseteq A$.\n\nCasos límite: $\\varnothing^*=\\{\\varepsilon\\}$, $\\{\\varepsilon\\}^*=\\{\\varepsilon\\}$, y si L contiene una palabra no vacía x, sus potencias $x^n$ son distintas por longitud, por lo que $L^*$ es numerablemente infinito. No se exige que las factorizaciones en bloques sean únicas.",
+        "when": "Al permitir un número arbitrario pero finito de repeticiones de bloques.",
+        "cause": "Navarro, Def. 1.21, punto 3. Caracterización por submonoide generado y prueba complementarias.",
         "which": "Conceptos básicos",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "Clausura de Kleene",
-        "for": "Describir cero o más repeticiones.",
-        "why": "Es la clausura mínima que incluye el neutro."
+        "where": "$(-)^*:\\mathcal P(\\Sigma^*)\\to\\mathcal P(\\Sigma^*)$. El resultado es un submonoide del monoide de cadenas.",
+        "what": "Lenguaje de todas las concatenaciones finitas de elementos de L, incluyendo el producto vacío.",
+        "for": "Expresar iteración en ER, caminos de autómatas y lenguajes generados.",
+        "why": "Es el menor cierre compatible con concatenación y neutro que conserva los generadores."
       },
-      "recap": "$L^*=\\bigcup_{n\\ge0}L^n$. Es el menor submonoide de $\\Sigma^*$ que contiene $L$."
+      "recap": "$L^*=\\bigcup_{n\\ge0}L^n$. Es el menor submonoide de $\\Sigma^*$ que contiene $L$.",
+      "edition": "extended"
     },
     {
       "id": "48",
