@@ -1,0 +1,16 @@
+---
+import type {KnowledgeCard} from "../../data/ramos/cards";
+import {paletteFor} from "../../data/ramos/palettes";
+interface Props {card:KnowledgeCard}
+const {card}=Astro.props;
+const {colors,provisional}=paletteFor(card.id);
+const [main,...aux]=card.number.split(/\s*[·-]\s*/);
+const chars=Array.from(main);
+---
+<div class="kc-numeral" aria-label={"Número "+card.number+(provisional?", paleta provisional":", paleta de referencia aproximada")}>
+ <span class="kc-number-cells" aria-hidden="true">
+ {colors.map((color,i)=><span class="kc-number-cell" style={{backgroundColor:color}}>{chars[i]??""}</span>)}
+ </span>
+ {aux.length>0&&<span class="kc-subnumber" aria-hidden="true">· {aux.join(" · ")}</span>}
+ <small>{provisional?"Paleta provisional":"Paleta de referencia · aproximada"}</small>
+</div>

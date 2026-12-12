@@ -3,4 +3,4 @@ import {mathParts,renderFormula} from "../../lib/card-math";
 interface Props {source:string}
 const {source}=Astro.props;
 ---
-<span class="kc-math-content">{mathParts(source).map(part=>part.math?<span class="kc-math" set:html={renderFormula(part.content)} />:<>{part.content}</>)}</span>
+<span class="kc-math-content">{mathParts(source).map(part=>part.math?<span class:list={["kc-math",{"kc-math-display":part.display}]} set:html={renderFormula(part.content,part.display)} />:<>{part.content}</>)}</span>
