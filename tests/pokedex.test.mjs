@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
-import katex from "katex";
+import { mathParts, renderFormula } from "../src/lib/card-math.ts";
+import { paletteFor } from "../src/data/ramos/palettes.ts";
 const base=new URL("../src/data/ramos/CC3102/cards/",import.meta.url);
 const chapters=readdirSync(base).filter(f=>f.endsWith(".json")).sort().map(f=>JSON.parse(readFileSync(new URL(f,base),"utf8")));
 const cards=chapters.flatMap(ch=>ch.cards);
@@ -22,13 +23,25 @@ test("172 tarjetas, siete capítulos, identificadores estables y diez tags",()=>
 test("Todas las fórmulas del apunte compilan con KaTeX",()=>{
   let count=0;
   for(const c of cards)for(const [key,value] of Object.entries(c.ontology)){
-    const rx=/(?<!\\)\$([\s\S]*?)(?<!\\)\$/g;
-    const rest=value.replace(rx,"");
-    assert.ok(!/(?<!\\)\$/.test(rest),c.id+" "+key+" delimitador sin cerrar");
-    for(const match of value.matchAll(rx)){
-      try{katex.renderToString(match[1],{throwOnError:true,strict:"ignore",trust:false,macros:{"\\bigmid":"\\mathrel{\\vert}"}});count++;}
+    for(const part of mathParts(value)){
+      if(!part.math){assert.ok(!/(?<!\\)\$/.test(part.content),c.id+" "+key+" delimitador sin cerrar");continue;}
+      try{renderFormula(part.content,part.display);count++;}
       catch(e){assert.fail(c.id+" "+key+": "+e.message);}
     }
   }
   assert.ok(count>1000,count+" fórmulas");
+});
+
+test("Capas, paletas y fórmulas de bloque",()=>{
+  assert.deepEqual(mathParts("texto $$x^2$$ y $z$").filter(p=>p.math).map(p=>p.display),[true,false]);
+  assert.equal(paletteFor("21").colors.length,5);
+  assert.equal(paletteFor("21").provisional,false);
+  assert.deepEqual(paletteFor("50-1"),paletteFor("50"));
+  assert.equal(paletteFor("56").provisional,true);
+  const view=readFileSync(new URL("../src/components/cards/KnowledgeCard.astro",import.meta.url),"utf8");
+  for(const seq of ['"who","where","how","mean"','"cause","which","when"','"what","for","why"'])assert.ok(view.includes(seq));
+  assert.ok(view.includes("data-kc-tag")&&view.includes("data-kc-layer"));
+  for(const c of cards)assert.ok(c.edition===undefined||c.edition==="extended",c.id);
+  assert.ok(cards.filter(c=>c.edition==="extended").length>=19);
+  for(const c of cards.filter(c=>c.edition==="extended"))assert.ok(mathParts(c.ontology.how).some(p=>p.math&&p.display),c.id);
 });

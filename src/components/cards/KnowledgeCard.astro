@@ -2,33 +2,52 @@
 import type {KnowledgeCard} from "../../data/ramos/cards";
 import MathContent from "./MathContent.astro";
 import CardLab from "./CardLab.astro";
+import PokedexNumber from "./PokedexNumber.astro";
 import "katex/dist/katex.min.css";
 interface Props {card:KnowledgeCard;source:string}
 const {card,source}=Astro.props;
 const ont=card.ontology;
-const left=["when","cause","which","where"] as const;
-const right=["what","for","why"] as const;
+const layers=[
+ {id:"math",title:"I · Capa matemática",subtitle:"Entidades, universo, formalización y significado",keys:["who","where","how","mean"]},
+ {id:"context",title:"II · Capa contextual",subtitle:"Procedencia, marco y uso",keys:["cause","which","when"]},
+ {id:"intuition",title:"III · Capa intuitiva",subtitle:"Identidad, utilidad y fundamento",keys:["what","for","why"]}
+] as const;
+const subtitles={who:"Entidades predefinidas",where:"Universo y tipos",how:"Enunciado formal",mean:"Semántica y demostración",cause:"Origen epistemológico",which:"Marco lógico",when:"Contexto de uso",what:"Identidad conceptual",for:"Utilidad pragmática",why:"Fundamento conceptual"};
 ---
-<article class="kc-card" aria-labelledby="kc-card-title">
- <div class="kc-card-top"><span class:list={["kc-kind","kc-kind-"+card.color]}>{card.type}</span><span class="kc-number"><span aria-hidden="true" class="kc-band"><i></i><i></i><i></i><i></i><i></i></span><span>{card.number}</span></span></div>
+<article class:list={["kc-card","kc-edition-v2","kc-paper-"+card.color]} aria-labelledby="kc-card-title" data-kc-card>
+ <div class="kc-card-top"><span class:list={["kc-kind","kc-kind-"+card.color]}>{card.type}</span><PokedexNumber card={card}/></div>
  <h1 id="kc-card-title">{card.title}</h1><p class="kc-subtitle">{card.section} · {source}</p>
- <div class="kc-main">
-  <section><h2 class="kc-label kc-who">■ WHO</h2><div class="kc-prose"><MathContent source={ont.who}/></div></section>
-  <section><h2 class="kc-label kc-how">□ HOW</h2><div class="kc-formula kc-prose"><MathContent source={ont.how}/></div></section>
-  <section class="kc-mean-section"><h2 class="kc-label kc-mean">■ MEAN</h2><div class="kc-prose"><MathContent source={ont.mean}/></div></section>
-  <CardLab id={card.id}/>
+ <p class="kc-edition-note">{card.edition==="extended"?"Desarrollo matemático ampliado":"Síntesis del apunte · desarrollo pendiente de ampliación"}</p>
+ <div class="kc-card-actions"><button type="button" data-kc-open-all>Expandir todo</button><button type="button" data-kc-close-all>Colapsar todo</button></div>
+ <div class="kc-layers">
+ {layers.map(layer=><details class:list={["kc-layer","kc-layer-"+layer.id]} data-kc-layer open={layer.id==="math"}>
+  <summary><span class="kc-layer-title">{layer.title}<small>{layer.subtitle}</small></span><span class="kc-count">{layer.keys.length} tags</span></summary>
+  <div class="kc-layer-body">
+   {layer.keys.map(key=><details class:list={["kc-ont","kc-ont-"+key]} data-kc-tag open={key==="how"}>
+    <summary><span class:list={["kc-ont-label","kc-"+key]}>{key.toUpperCase()}</span><span class="kc-ont-subtitle">{subtitles[key]}</span></summary>
+    <div class:list={["kc-ont-content","kc-prose",{"kc-formula":key==="how"}]}>
+     {key==="how"&&card.edition!=="extended"&&<div class="kc-hypotheses"><span class="kc-mini-heading">Datos e hipótesis del enunciado</span><MathContent source={ont.who}/></div>}
+     {key==="when"&&<p class="kc-mini-heading">El alcance formal lo determina HOW. Este apartado orienta el uso.</p>}
+     <MathContent source={ont[key]}/>
+    </div>
+   </details>)}
+  </div>
+ </details>)}
  </div>
- <div class="kc-metadata">
-  {left.map(key=><div class="kc-meta-row"><h2 class:list={["kc-label","kc-"+key]}>☑ {key.toUpperCase()}</h2><div class="kc-prose"><MathContent source={ont[key]}/></div></div>)}
-  {right.map(key=><div class="kc-meta-row kc-meta-right"><div class="kc-prose"><MathContent source={ont[key]}/></div><h2 class:list={["kc-tag","kc-"+key]}>{key.toUpperCase()}</h2></div>)}
- </div>
+ <CardLab id={card.id}/>
  <footer class="kc-source"><b>FUENTE BASE</b> · Gonzalo Navarro, Teoría de la Computación (2021). <MathContent source={ont.cause}/> · Apunte independiente.</footer>
 </article>
-<section class="kc-recap" aria-label="Recap matemático">
- <div class="kc-recap-head"><h2>Recap · Resumen del examen</h2><button type="button" data-kc-copy data-recap={card.recap}>Copiar LaTeX</button></div>
- <div class="kc-prose"><MathContent source={card.recap}/></div><span data-kc-copy-status role="status" class="kc-copy-status"></span>
-</section>
+<details class="kc-recap kc-recap-v2">
+ <summary><h2>Recap · Resumen del examen</h2></summary>
+ <div class="kc-prose"><MathContent source={card.recap}/></div>
+ <button type="button" data-kc-copy data-recap={card.recap}>Copiar LaTeX</button><span data-kc-copy-status role="status" class="kc-copy-status"></span>
+</details>
 <script>
+ for(const card of document.querySelectorAll<HTMLElement>("[data-kc-card]")){
+  const all=[...card.querySelectorAll<HTMLDetailsElement>("[data-kc-layer],[data-kc-tag]")];
+  card.querySelector("[data-kc-open-all]")?.addEventListener("click",()=>all.forEach(d=>d.open=true));
+  card.querySelector("[data-kc-close-all]")?.addEventListener("click",()=>all.forEach(d=>d.open=false));
+ }
  for(const button of document.querySelectorAll<HTMLButtonElement>("[data-kc-copy]")){
   button.addEventListener("click",async()=>{
    const status=button.closest(".kc-recap")?.querySelector<HTMLElement>("[data-kc-copy-status]");
