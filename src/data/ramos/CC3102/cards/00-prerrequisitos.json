@@ -1,0 +1,99 @@
+{
+  "id": "0",
+  "title": "Prerrequisitos de rigor",
+  "source": "Navarro §1.1–1.3",
+  "cards": [
+    {
+      "id": "P1",
+      "number": "P1",
+      "slug": "P1",
+      "title": "Conjuntos y operaciones",
+      "type": "Def.",
+      "color": "yellow",
+      "chapter": "0",
+      "section": "Fundamentos matemáticos",
+      "ontology": {
+        "who": "$A,B\\subseteq U$, $x\\in U$.",
+        "how": "$A\\subseteq B\\iff\\forall x(x\\in A\\Rightarrow x\\in B)$; $A=B\\iff A\\subseteq B\\land B\\subseteq A$. $\\mathcal P(A)=\\{X:X\\subseteq A\\}$. $\\in$ no es $\\subseteq$. Unión, intersección, diferencia y complemento corresponden a $\\lor,\\land,\\land\\neg,\\neg$. $A\\times B=\\{(a,b):a\\in A,b\\in B\\}$.",
+        "mean": "La extensionalidad permite demostrar identidades por pertenencia. Partición: bloques no vacíos, disjuntos y cuya unión es el universo. De Morgan: $(A\\cup B)^c=A^c\\cap B^c$, dual para intersección.",
+        "when": "Al comparar colecciones dentro de un universo fijo.",
+        "cause": "Defs. 1.1–1.6",
+        "which": "Prerrequisitos de rigor",
+        "where": "$A,B\\subseteq U$, $x\\in U$.",
+        "what": "Conjuntos y operaciones",
+        "for": "Probar igualdad por bicondicional o doble inclusión.",
+        "why": "La pertenencia determina un conjunto por extensionalidad."
+      },
+      "recap": "$A\\subseteq B\\iff\\forall x(x\\in A\\Rightarrow x\\in B)$; $A=B\\iff A\\subseteq B\\land B\\subseteq A$. $\\mathcal P(A)=\\{X:X\\subseteq A\\}$. $\\in$ no es $\\subseteq$. Unión, intersección, diferencia y complemento corresponden a $\\lor,\\land,\\land\\neg,\\neg$. $A\\times B=\\{(a,b):a\\in A,b\\in B\\}$."
+    },
+    {
+      "id": "P2",
+      "number": "P2",
+      "slug": "P2",
+      "title": "Relaciones, equivalencias y clausuras",
+      "type": "Def.",
+      "color": "yellow",
+      "chapter": "0",
+      "section": "Fundamentos matemáticos",
+      "ontology": {
+        "who": "$R\\subseteq A\\times A$.",
+        "how": "Reflexiva: $aRa$; simétrica: $aRb\\Rightarrow bRa$; transitiva: $aRb\\land bRc\\Rightarrow aRc$; antisimétrica: $aRb\\land bRa\\Rightarrow a=b$. Equivalencia = reflexiva, simétrica, transitiva; preorden = reflexiva, transitiva; orden parcial = preorden antisimétrico. $R^0=\\{(a,a):a\\in A\\}$; $R^{n+1}=R^n\\circ R$; $R^*=\\bigcup_{n\\ge0}R^n$.",
+        "mean": "$R^*$ es la menor relación reflexiva y transitiva que contiene $R$: todo camino finito pertenece a cualquier relación así cerrada. Las clases $[a]=\\{b:aRb\\}$ de una equivalencia forman una partición.",
+        "when": "Al describir equivalencia, orden o alcanzabilidad.",
+        "cause": "Defs. 1.7–1.10; Lema 1.1",
+        "which": "Prerrequisitos de rigor",
+        "where": "$R\\subseteq A\\times A$.",
+        "what": "Relaciones, equivalencias y clausuras",
+        "for": "Traducir alcanzabilidad a existencia de camino finito.",
+        "why": "La clausura enumera caminos finitos, incluidos los de longitud cero."
+      },
+      "recap": "Reflexiva: $aRa$; simétrica: $aRb\\Rightarrow bRa$; transitiva: $aRb\\land bRc\\Rightarrow aRc$; antisimétrica: $aRb\\land bRa\\Rightarrow a=b$. Equivalencia = reflexiva, simétrica, transitiva; preorden = reflexiva, transitiva; orden parcial = preorden antisimétrico. $R^0=\\{(a,a):a\\in A\\}$; $R^{n+1}=R^n\\circ R$; $R^*=\\bigcup_{n\\ge0}R^n$."
+    },
+    {
+      "id": "P3",
+      "number": "P3",
+      "slug": "P3",
+      "title": "Funciones, inversas y cardinales",
+      "type": "Def.",
+      "color": "yellow",
+      "chapter": "0",
+      "section": "Fundamentos matemáticos",
+      "ontology": {
+        "who": "$f:A\\to B$.",
+        "how": "Función total: $\\forall a\\in A\\ \\exists!b\\in B:f(a)=b$. Inyectiva: $f(a)=f(a')\\Rightarrow a=a'$; sobreyectiva: $f(A)=B$; biyectiva: ambas. $|A|\\le |B|$ si existe inyección; $|A|=|B|$ si existe biyección; Cantor–Bernstein: inyecciones mutuas implican biyección. $|\\mathbb N|=\\aleph_0$.",
+        "mean": "Todo subconjunto de un numerable es a lo sumo numerable; productos finitos, uniones numerables de conjuntos numerables y secuencias finitas de elementos numerables son a lo sumo numerables. $|\\mathcal P(A)|>|A|$: diagonal $D=\\{a:a\\notin f(a)\\}$ contradice sobreyectividad de $f:A\\to\\mathcal P(A)$.",
+        "when": "Al comparar tamaños o transportar objetos mediante funciones.",
+        "cause": "Defs. 1.11–1.15; Teos. 1.1–1.2; Lema 1.2",
+        "which": "Prerrequisitos de rigor",
+        "where": "$f:A\\to B$.",
+        "what": "Funciones, inversas y cardinales",
+        "for": "Comparar objetos describibles y objetos semánticos; diagonalizar.",
+        "why": "Las inyecciones y biyecciones distinguen cardinalidad de inclusión."
+      },
+      "recap": "Función total: $\\forall a\\in A\\ \\exists!b\\in B:f(a)=b$. Inyectiva: $f(a)=f(a')\\Rightarrow a=a'$; sobreyectiva: $f(A)=B$; biyectiva: ambas. $|A|\\le |B|$ si existe inyección; $|A|=|B|$ si existe biyección; Cantor–Bernstein: inyecciones mutuas implican biyección. $|\\mathbb N|=\\aleph_0$."
+    },
+    {
+      "id": "P4",
+      "number": "P4",
+      "slug": "P4",
+      "title": "Inducción natural y estructural",
+      "type": "Prop.",
+      "color": "blue",
+      "chapter": "0",
+      "section": "Fundamentos matemáticos",
+      "ontology": {
+        "who": "$P$ predicado sobre $\\mathbb N$ o estructura inductiva $D$.",
+        "how": "$P(0)\\land(\\forall n:P(n)\\Rightarrow P(n+1))\\Rightarrow\\forall n:P(n)$. Inducción fuerte: usar todos los índices menores. Estructural: probar cada constructor base y cada constructor compuesto suponiendo $P$ para sus argumentos.",
+        "mean": "La clausura mínima de los constructores asegura que no queda ningún objeto fuera; puede formalizarse por inducción sobre altura del árbol sintáctico.",
+        "when": "Cuando el objeto se genera a partir de constructores finitos.",
+        "cause": "§1.1; complemento formal",
+        "which": "Prerrequisitos de rigor",
+        "where": "$P$ predicado sobre $\\mathbb N$ o estructura inductiva $D$.",
+        "what": "Inducción natural y estructural",
+        "for": "Diseñar invariantes y justificar traducciones recursivas.",
+        "why": "Toda estructura se obtiene aplicando un número finito de constructores."
+      },
+      "recap": "$P(0)\\land(\\forall n:P(n)\\Rightarrow P(n+1))\\Rightarrow\\forall n:P(n)$. Inducción fuerte: usar todos los índices menores. Estructural: probar cada constructor base y cada constructor compuesto suponiendo $P$ para sus argumentos."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+---
+import type {Chapter} from "../../data/ramos/cards";
+import {cardsUrl,cardUrl} from "../../lib/rutas";
+import "../../styles/pokedex.css";
+interface Props {codigo:string;chapters:Chapter[];selected?:string}
+const {codigo,chapters,selected}=Astro.props;
+const labels=["〇","一","二","三","四","五","六"];
+const count=chapters.reduce((n,c)=>n+c.cards.length,0);
+---
+<section class="kc-tree" data-knowledge-tree aria-label="Árbol de tarjetas">
+ <div class="kc-tree-title"><div><p class="kc-kicker">EXPLORADOR CONCEPTUAL</p><h2>Árbol de conocimiento</h2></div><span class="kc-count">{count}</span></div>
+ <div class="kc-tree-tools">
+  <label class="sr-only" for={"kc-search-"+codigo}>Buscar tarjetas de {codigo}</label>
+  <input id={"kc-search-"+codigo} data-kc-search type="search" placeholder="Buscar concepto, número, fórmula…" autocomplete="off" />
+  <div class="kc-tree-actions"><button type="button" data-kc-expand>Expandir todo</button><button type="button" data-kc-collapse>Colapsar todo</button><span data-kc-count aria-live="polite">{count} tarjetas</span></div>
+ </div>
+ <p class="kc-no-results" data-kc-empty hidden>No se encontraron tarjetas.</p>
+ {chapters.map(ch=>{
+  const sections=[...new Set(ch.cards.map(c=>c.section))];
+  return <details class="kc-branch kc-chapter" data-kc-branch open={ch.cards.some(c=>c.slug===selected)}>
+   <summary><span class="kc-chapter-number">{labels[Number(ch.id)]??ch.id}</span><span>{ch.title}</span><span class="kc-count">{ch.cards.length}</span></summary>
+   <div class="kc-children">
+    {sections.map(section=>{
+     const cards=ch.cards.filter(c=>c.section===section);
+     return <details class="kc-branch kc-section" data-kc-branch open={cards.some(c=>c.slug===selected)}>
+      <summary><span>{section}</span><span class="kc-count">{cards.length}</span></summary>
+      <div class="kc-leaves">{cards.map(c=><a class:list={["kc-leaf",{"kc-active":c.slug===selected}]} href={cardUrl(codigo,c.slug)} aria-current={c.slug===selected?"page":undefined} data-kc-item data-kc-search-text={[c.id,c.number,c.slug,c.title,c.type,c.section,ch.title,...Object.values(c.ontology)].join(" ")}>
+       <span class:list={["kc-kind","kc-kind-"+c.color]}>{c.type}</span><span class="kc-leaf-title">{c.title}</span><span class="kc-leaf-number">{c.number}</span>
+      </a>)}</div>
+     </details>
+    })}
+   </div>
+  </details>
+ })}
+ {selected && <a class="kc-return" href={cardsUrl(codigo)}>← Índice de tarjetas</a>}
+</section>
+<script>
+ for(const tree of document.querySelectorAll<HTMLElement>("[data-knowledge-tree]")){
+  const branches=[...tree.querySelectorAll<HTMLDetailsElement>("[data-kc-branch]")];
+  const items=[...tree.querySelectorAll<HTMLElement>("[data-kc-item]")];
+  const search=tree.querySelector<HTMLInputElement>("[data-kc-search]");
+  const clean=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const normalized=items.map(item=>clean(item.dataset.kcSearchText??""));
+  let previous:boolean[]|null=null;
+  const count=tree.querySelector<HTMLElement>("[data-kc-count]");
+  const empty=tree.querySelector<HTMLElement>("[data-kc-empty]");
+  function filter(){
+   const q=clean(search?.value.trim()??"");
+   if(q&&previous===null)previous=branches.map(b=>b.open);
+   let visible=0;
+   items.forEach((item,i)=>{item.hidden=!normalized[i].includes(q);if(!item.hidden)visible++;});
+   for(const branch of branches){branch.hidden=q.length>0&&!branch.querySelector("[data-kc-item]:not([hidden])");if(q)branch.open=!branch.hidden;}
+   if(!q&&previous!==null){branches.forEach((b,i)=>b.open=previous![i]);previous=null;}
+   if(count)count.textContent=visible+" tarjetas";if(empty)empty.hidden=visible!==0;
+  }
+  search?.addEventListener("input",filter);
+  tree.querySelector("[data-kc-expand]")?.addEventListener("click",()=>branches.forEach(b=>{if(!b.hidden)b.open=true}));
+  tree.querySelector("[data-kc-collapse]")?.addEventListener("click",()=>branches.forEach(b=>b.open=false));
+ }
+</script>

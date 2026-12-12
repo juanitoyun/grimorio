@@ -1,7 +1,9 @@
 ---
 import Sitio from "../../layouts/Sitio.astro";
+import KnowledgeTree from "../../components/cards/KnowledgeTree.astro";
+import { chaptersFor } from "../../data/ramos/cards";
 import { ramos, type Ramo } from "../../data/catalogo";
-import { inicio, miniPackUrl, aulaUrl } from "../../lib/rutas";
+import { inicio, miniPackUrl, aulaUrl, cardsUrl } from "../../lib/rutas";
 
 export function getStaticPaths() {
   return ramos.map(ramo => ({
@@ -10,6 +12,8 @@ export function getStaticPaths() {
   }));
 }
 const { ramo } = Astro.props as { ramo: Ramo };
+const chapters = ramo.cards ? chaptersFor(ramo.codigo) : [];
+const tieneCards = chapters.length > 0;
 const tieneQuarto = ramo.unidades.some(unidad => unidad.minipacks.some(pack => pack.tipo === "quarto"));
 const emoji = { DIM: "📕", DFI: "📘", DCC: "💻" }[ramo.departamento];
 ---
@@ -38,7 +42,15 @@ const emoji = { DIM: "📕", DFI: "📘", DCC: "💻" }[ramo.departamento];
       </section>
     )}
 
-    {ramo.unidades.length === 0 ? (
+    {tieneCards && <>
+      <section class="kc-course-feature" aria-labelledby="kc-course-title">
+        <p class="kc-kicker">CC3102 · INFOMETARUTA</p><h2 id="kc-course-title">Pokédex Turing</h2>
+        <p>{chapters.reduce((n,c)=>n+c.cards.length,0)} tarjetas matemáticas · modo oscuro · LaTeX · laboratorios interactivos.</p>
+        <a class="aula-primary" href={cardsUrl(ramo.codigo)}>Abrir explorador de tarjetas ↗</a>
+      </section>
+      <div class="kc-course-tree"><KnowledgeTree codigo={ramo.codigo} chapters={chapters}/></div>
+    </>}
+    {ramo.unidades.length === 0 ? (!tieneCards && (
       <section class="empty-state">
         <span class="empty-illustration" aria-hidden="true">📚</span>
         <h2>Espacio de aprendizaje creado</h2>
@@ -46,7 +58,7 @@ const emoji = { DIM: "📕", DFI: "📘", DCC: "💻" }[ramo.departamento];
         {ramo.departamento === "DCC" && <p>Curso incorporado siguiendo la malla DCC 2019, no necesariamente la oferta vigente de este semestre.</p>}
         <a class="button-secondary" href={inicio() + "#asignaturas"}>← Volver a las asignaturas</a>
       </section>
-    ) : (
+    )) : (
       <section class="units" aria-label="Unidades del ramo">
         <div class="units-header">
           <h2>Recorrido por unidades</h2>

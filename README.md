@@ -64,3 +64,9 @@ La interfaz solo instancia un iframe cuando la persona pulsa **Iniciar presentac
 ## Independencia y créditos
 
 Buxef y EYWA son iniciativas personales de aprendizaje. El listado de asignaturas se basa en información pública del DCC; su inclusión no implica patrocinio institucional. Los textos y recursos didácticos de EYWA tienen su propio historial y criterios de autoría.
+
+## Pokédex Turing · CC3102
+
+Colección de 172 tarjetas del apunte integral de estudio independiente basado en Navarro (2021). Acceso desde la ficha CC3102 y rutas locales `/ramo/CC3102/cards/` y `/ramo/CC3102/cards/五十六/`. Las tarjetas auxiliares usan guiones en la URL (por ejemplo `五十-一`). El árbol usa detalles HTML nativos y filtrado local. No hay cuentas ni dependencias entre tarjetas ni cambios de contenidos de otros ramos.
+
+Los datos editables viven en `src/data/ramos/CC3102/cards/` (un JSON por capítulo); conservan los diez campos ontológicos y el recap LaTeX. Las fórmulas se compilan con KaTeX en el build, sin servicio externo. Los laboratorios de cadenas, potencias y autómatas son ejemplos complementarios con JavaScript local. Los datos corresponden a la síntesis integral, no a las versiones extensas de cada chat.
