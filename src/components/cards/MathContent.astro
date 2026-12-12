@@ -4,3 +4,53 @@ interface Props {source:string}
 const {source}=Astro.props;
 ---
 <span class="kc-math-content">{mathParts(source).map(part=>part.math?<span class:list={["kc-math",{"kc-math-display":part.display}]} set:html={renderFormula(part.content,part.display)} />:<>{part.content}</>)}</span>
+
+<script>
+  // Un único observador por página, también para bloques que estaban colapsados.
+  const formulas=[...document.querySelectorAll<HTMLElement>(".kc-math")];
+  const containers=new Map<HTMLElement,HTMLElement[]>();
+  for(const formula of formulas){
+    const parent=formula.closest<HTMLElement>(".kc-prose,.kc-source");
+    if(!parent)continue;
+    const list=containers.get(parent)??[];
+    list.push(formula);containers.set(parent,list);
+  }
+  let queued=false;
+  function fit(){
+    queued=false;
+    // Restablecer tamaños antes de medir, evitando encoger acumulativamente.
+    for(const formula of formulas)formula.style.removeProperty("--kc-math-fit");
+    const changes:[HTMLElement,number][]=[];
+    for(const [parent,list] of containers){
+      if(!parent.getClientRects().length)continue;
+      const s=getComputedStyle(parent);
+      const available=parent.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)-2;
+      if(available<=0)continue;
+      for(const formula of list){
+        if(!formula.getClientRects().length)continue;
+        const katex=formula.querySelector<HTMLElement>(".katex");
+        if(!katex)continue;
+        const width=formula.classList.contains("kc-math-display")
+          ? katex.getBoundingClientRect().width
+          : Math.max(0,...[...katex.querySelectorAll<HTMLElement>(".katex-html > .base")].map(base=>base.getBoundingClientRect().width));
+        if(width>available)changes.push([formula,available/width]);
+      }
+    }
+    for(const [formula,scale] of changes)formula.style.setProperty("--kc-math-fit",String(scale));
+  }
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(fit)}}
+  if("ResizeObserver" in window){
+    // Solo observar cambios de ancho: ajustar fuentes puede cambiar la altura.
+    const widths=new WeakMap<Element,number>();
+    const observer=new ResizeObserver(entries=>{
+      let changed=false;
+      for(const entry of entries){const width=entry.contentRect.width;if(widths.get(entry.target)!==width){widths.set(entry.target,width);changed=true}}
+      if(changed)schedule();
+    });
+    for(const parent of containers.keys())observer.observe(parent);
+  }
+  document.addEventListener("toggle",schedule,true);
+  window.addEventListener("resize",schedule);
+  document.fonts?.ready.then(schedule);
+  schedule();
+</script>

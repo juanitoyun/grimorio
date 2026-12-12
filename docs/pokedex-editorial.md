@@ -18,3 +18,6 @@ Identidad independiente de la ontología: ID estable, numeral chino, tipo de con
 - WHY: fundamento estructural, motivación o convención.
 
 El recap es una extensión, no una cuarta capa. Los laboratorios complementan, no reemplazan las demostraciones. El curso se basa en Navarro (2021); distinguir aportes complementarios. Las tarjetas con edition: "extended" han recibido una revisión editorial individual; las otras conservan su síntesis previa y se identifican como tales. En estas últimas el visor repite WHO en HOW como preámbulo de tipado, sin certificar que se hayan verificado todas las hipótesis.
+
+## Legibilidad matemática
+Las fórmulas breves van en línea, sin contenedores con desplazamiento. Las largas deben escribirse en bloques `$$...$$`, con `aligned` o `gathered` y cortes en lugares lógicos. El visor ajusta el tamaño únicamente cuando una fórmula no cabe; no ocultar ni truncar expresiones. Conservar los controles de los laboratorios.
