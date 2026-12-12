@@ -22,6 +22,7 @@ export interface Ramo {
   etapa: Etapa;
   creditos?: number;
   unidades: Unidad[];
+  cards?: boolean;
 }
 interface Semestre {
   nombre: string;
@@ -118,7 +119,7 @@ export const catalogo: Plan[] = [
           ]},
           { nombre: "6to semestre", ramos: [
             ramo("CC3002", "Metodologías de Diseño y Programación", "DCC", 6, "Licenciatura"),
-            ramo("CC3102", "Teoría de la Computación", "DCC", 6, "Licenciatura"),
+            { ...ramo("CC3102", "Teoría de la Computación", "DCC", 6, "Licenciatura"), cards: true },
             ramo("CC3201", "Bases de Datos", "DCC", 6, "Licenciatura"),
             ramo("CC3301", "Programación de Software de Sistemas", "DCC", 6, "Licenciatura")
           ]}
