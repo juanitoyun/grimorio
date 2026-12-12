@@ -13,18 +13,19 @@
       "chapter": "3",
       "section": "Gramáticas",
       "ontology": {
-        "who": "$V,\\Sigma$ finitos disjuntos, $S\\in V$.",
-        "how": "$G=(V,\\Sigma,R,S)$, $R\\subseteq V\\times(V\\cup\\Sigma)^*$ finito. Escribir $(A,z)$ como $A\\to z$.",
-        "mean": "Cada producción reemplaza exactamente un no terminal, sin requerir contexto. Las formas sentenciales pueden contener terminales y variables; las palabras del lenguaje solo terminales.",
-        "when": "Cuando una producción reemplaza una sola variable.",
+        "who": "Sean V y $\\Sigma$ conjuntos finitos disjuntos, con $\\Sigma$ alfabeto; sea $S\\in V$.",
+        "how": "Una gramática libre del contexto es una cuádrupla\n$$\\boxed{G=(V,\\Sigma,R,S)}$$\n$$V\\cap\\Sigma=\\varnothing,\\quad S\\in V,$$\n$$R\\subseteq V\\times(V\\cup\\Sigma)^*,\\quad |R|<\\infty.$$\nEscribimos $A\\to z$ si $(A,z)\\in R$.",
+        "mean": "V contiene variables o no terminales; Σ contiene terminales. Una producción reemplaza una ocurrencia de un no terminal por una cadena de símbolos terminales y no terminales. El lado derecho puede ser ε. La condición libre del contexto significa que la producción depende únicamente del no terminal a sustituir, no de sus vecinos. Varias producciones para A son posibles, y no se exige que todas las variables produzcan palabras terminales. S distingue el origen de las derivaciones.",
+        "when": "Al describir estructuras recursivas y lenguajes con dependencias anidadas.",
         "cause": "Def. 3.1",
         "which": "Lenguajes libres del contexto",
-        "where": "$V,\\Sigma$ finitos disjuntos, $S\\in V$.",
+        "where": "Las formas sentenciales pertenecen a $(V\\cup\\Sigma)^*$. Las palabras terminales pertenecen a $\\Sigma^*$.",
         "what": "Gramática libre del contexto (GLC)",
         "for": "Diseñar reglas recursivas de generación.",
         "why": "La aplicación no depende del contexto adyacente."
       },
-      "recap": "$G=(V,\\Sigma,R,S)$, $R\\subseteq V\\times(V\\cup\\Sigma)^*$ finito. Escribir $(A,z)$ como $A\\to z$."
+      "recap": "$G=(V,\\Sigma,R,S)$, $R\\subseteq V\\times(V\\cup\\Sigma)^*$ finito. Escribir $(A,z)$ como $A\\to z$.",
+      "edition": "extended"
     },
     {
       "id": "86",
@@ -36,18 +37,19 @@
       "chapter": "3",
       "section": "Gramáticas",
       "ontology": {
-        "who": "$G$ GLC, $x,y,z\\in(V\\cup\\Sigma)^*, A\\in V$.",
-        "how": "$xAy\\Rightarrow_G xzy$ si $A\\to z\\in R$. $\\Rightarrow_G^*$ es clausura reflexiva y transitiva.",
-        "mean": "Cada paso elige una ocurrencia de variable y una regla; no necesariamente la primera. $u\\Rightarrow^*v$ implica $xuy\\Rightarrow^*xvy$. No hay consumo de entrada.",
-        "when": "Si una regla coincide con una variable de la forma sentencial.",
+        "who": "Sea $G=(V,\\Sigma,R,S)$ una GLC; sean $x,y,z\\in(V\\cup\\Sigma)^*$ y $A\\in V$.",
+        "how": "Para formas sentenciales u,v:\n$$\\boxed{u\\Rightarrow_G v\\iff\\exists x,y,z,A:\\ u=xAy,\\ v=xzy,\\ A\\to z\\in R}$$\n$$\\Rightarrow_G^0=\\mathrm{id},\\qquad\\Rightarrow_G^*=\\bigcup_{n\\ge0}\\Rightarrow_G^n.$$\nLa potencia n expresa exactamente n aplicaciones de producciones.",
+        "mean": "Cada paso reemplaza una sola ocurrencia, conservando el contexto x,y. La clausura admite cero pasos y concatenación de derivaciones. Si $u\\Rightarrow_G^*v$, entonces $xuy\\Rightarrow_G^*xvy$ para contextos fijos: se prueba por inducción sobre los pasos. No es necesariamente funcional ni acíclica; pueden existir ciclos unitarios o crecimientos arbitrarios. Una forma totalmente terminal carece de sucesores, pues ninguna regla tiene un terminal como lado izquierdo.",
+        "when": "Al demostrar cómo se obtiene una palabra o una forma sentencial a partir de otra.",
         "cause": "Defs. 3.2–3.3",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC, $x,y,z\\in(V\\cup\\Sigma)^*, A\\in V$.",
+        "where": "$\\Rightarrow_G$ y $\\Rightarrow_G^*$ son relaciones sobre $(V\\cup\\Sigma)^*$.",
         "what": "Derivación en uno y varios pasos",
         "for": "Construir o refutar derivaciones.",
         "why": "La reescritura conserva los contextos no afectados."
       },
-      "recap": "$xAy\\Rightarrow_G xzy$ si $A\\to z\\in R$. $\\Rightarrow_G^*$ es clausura reflexiva y transitiva."
+      "recap": "$xAy\\Rightarrow_G xzy$ si $A\\to z\\in R$. $\\Rightarrow_G^*$ es clausura reflexiva y transitiva.",
+      "edition": "extended"
     },
     {
       "id": "87",
@@ -59,18 +61,19 @@
       "chapter": "3",
       "section": "Gramáticas",
       "ontology": {
-        "who": "$G=(V,\\Sigma,R,S)$, $L\\subseteq\\Sigma^*$.",
-        "how": "$\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}$; $L\\in\\mathrm{LC}(\\Sigma)\\iff\\exists G:\\mathcal L(G)=L$.",
-        "mean": "Una derivación que deja no terminales no genera aún una palabra del lenguaje. Para correctitud, probar por inducción que todas las derivaciones completas cumplen $L$ y construir una para cada $w\\in L$.",
-        "when": "Cuando la derivación parte de S y termina en terminales.",
+        "who": "Sea G una GLC sobre $\\Sigma$ y $L\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}}$$\n$$\\boxed{L\\in\\mathrm{LC}(\\Sigma)\\iff\\exists G\\text{ GLC sobre }\\Sigma:\\mathcal L(G)=L}$$",
+        "mean": "Una forma sentencial con no terminales no es aún una palabra generada. Solo se exige una derivación finita que termine en w, aunque otras derivaciones sean infinitas o no productivas. Para probar igualdad con un lenguaje propuesto se requieren dos inclusiones: toda palabra generada satisface el predicado, y cada palabra que satisface el predicado tiene una derivación. La existencia de una gramática no exige que sea no ambigua.",
+        "when": "Al presentar una GLC como testigo de pertenencia a la clase LC.",
         "cause": "Defs. 3.4–3.5",
         "which": "Lenguajes libres del contexto",
-        "where": "$G=(V,\\Sigma,R,S)$, $L\\subseteq\\Sigma^*$.",
+        "where": "$\\mathcal L$ asigna a cada GLC un elemento de $\\mathcal P(\\Sigma^*)$; $\\mathrm{LC}(\\Sigma)\\subseteq\\mathcal P(\\Sigma^*)$.",
         "what": "Lenguaje generado y clase LC",
         "for": "Demostrar que un lenguaje es LC.",
         "why": "La existencia de derivación define pertenencia."
       },
-      "recap": "$\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}$; $L\\in\\mathrm{LC}(\\Sigma)\\iff\\exists G:\\mathcal L(G)=L$."
+      "recap": "$\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}$; $L\\in\\mathrm{LC}(\\Sigma)\\iff\\exists G:\\mathcal L(G)=L$.",
+      "edition": "extended"
     },
     {
       "id": "88",
@@ -82,18 +85,19 @@
       "chapter": "3",
       "section": "Gramáticas",
       "ontology": {
-        "who": "$G$ GLC; árbol finito ordenado.",
-        "how": "Raíz $S$; nodo interno $A\\in V$ con hijos $z_1,\\dots,z_k$ sii $A\\to z_1\\cdots z_k\\in R$; para $A\\to\\varepsilon$ usar hoja $\\varepsilon$. Rendimiento: concatenación de hojas de izquierda a derecha.",
-        "mean": "Se permiten árboles parciales con variables en hojas. $S\\Rightarrow^*x$ sii existe árbol de rendimiento $x$: expandir hojas según derivación; recíprocamente recorrer nodos internos respetando ancestros.",
-        "when": "Cuando se necesita visualizar dependencias de producciones.",
+        "who": "Sea G una GLC y $A\\in V$. Consideramos árboles finitos, enraizados, ordenados y rotulados.",
+        "how": "Un árbol de derivación completo cumple:\n- La raíz tiene etiqueta A.\n- Cada nodo no terminal B expandido por una regla $B\\to z_1\\cdots z_k$ tiene k hijos en ese orden.\n- Para una producción vacía se usa una hoja especial ε.\n- Las hojas no vacías son terminales.\n$$\\boxed{A\\Rightarrow_G^*w\\iff\\exists T\\text{ árbol completo de raíz }A:\\mathrm{yield}(T)=w.}$$\nEl rendimiento concatena las etiquetas terminales de las hojas en orden, ignorando ε.",
+        "mean": "De derivación a árbol: cada paso expande una hoja no terminal mediante sus hijos. De árbol a derivación: expandir la raíz y luego los subárboles en cualquier orden compatible con la ascendencia. Por inducción en el árbol se obtiene su rendimiento. Diferentes órdenes de expandir nodos independientes pueden producir el mismo árbol; por eso contar derivaciones arbitrarias no equivale a contar análisis sintácticos. Los subárboles representan derivaciones completas de sus raíces, propiedad esencial para el bombeo.",
+        "when": "Al visualizar derivaciones, razonar por inducción estructural o estudiar ambigüedad.",
         "cause": "Def. 3.6; Lema 3.1",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC; árbol finito ordenado.",
+        "where": "Cada árbol completo tiene raíz A y rendimiento en $\\Sigma^*$. Para el lenguaje de G se toma A=S.",
         "what": "Árbol de derivación",
         "for": "Usar inducción estructural y localizar subderivaciones.",
         "why": "Cada nodo interno representa una aplicación de regla."
       },
-      "recap": "Raíz $S$; nodo interno $A\\in V$ con hijos $z_1,\\dots,z_k$ sii $A\\to z_1\\cdots z_k\\in R$; para $A\\to\\varepsilon$ usar hoja $\\varepsilon$. Rendimiento: concatenación de hojas de izquierda a derecha."
+      "recap": "Raíz $S$; nodo interno $A\\in V$ con hijos $z_1,\\dots,z_k$ sii $A\\to z_1\\cdots z_k\\in R$; para $A\\to\\varepsilon$ usar hoja $\\varepsilon$. Rendimiento: concatenación de hojas de izquierda a derecha.",
+      "edition": "extended"
     },
     {
       "id": "89",
@@ -105,18 +109,19 @@
       "chapter": "3",
       "section": "Gramáticas",
       "ontology": {
-        "who": "$G$ GLC, $w\\in\\mathcal L(G)$.",
-        "how": "$G$ ambigua sii existe $w$ con dos árboles de derivación distintos. Equivale a dos derivaciones más a la izquierda distintas (o más a la derecha).",
-        "mean": "Dos órdenes de expansión de las mismas hojas pueden dar el mismo árbol; no bastan dos derivaciones arbitrarias. Lenguaje inherentemente ambiguo: todas sus GLC son ambiguas (complemento).",
-        "when": "Cuando dos estructuras sintácticas producen la misma palabra.",
+        "who": "Sea G una GLC. Denotamos por $\\mathcal T_G(w)$ los árboles de derivación completos de raíz S y rendimiento w.",
+        "how": "$$\\boxed{G\\text{ ambigua}\\iff\\exists w\\in\\mathcal L(G):|\\mathcal T_G(w)|\\ge2}$$\nEquivale a que exista una palabra con dos derivaciones más a la izquierda distintas, o dos más a la derecha distintas. Un lenguaje es inherentemente ambiguo si toda GLC que lo genera es ambigua.",
+        "mean": "Para cada árbol, expandir siempre el no terminal más a la izquierda determina una derivación canónica única; a partir de esta se reconstruye el árbol. Lo mismo ocurre a derecha. Esta biyección justifica las equivalencias. Dos derivaciones que solo permutan expansiones independientes no prueban ambigüedad. Una gramática ambigua puede generar un lenguaje con otra gramática no ambigua. La ambigüedad inherente es una propiedad de todos los testigos de un lenguaje, no de un testigo particular.",
+        "when": "Al comprobar si la estructura sintáctica de una expresión queda determinada de manera única.",
         "cause": "Def. 3.7; §3.1",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC, $w\\in\\mathcal L(G)$.",
+        "where": "$\\mathcal T_G(w)$ es un conjunto de objetos sintácticos distintos; $w\\in\\Sigma^*$.",
         "what": "Ambigüedad y derivaciones canónicas",
         "for": "Separar sintaxis de la gramática y propiedad del lenguaje.",
         "why": "El árbol distingue estructura, no solo orden de expansión."
       },
-      "recap": "$G$ ambigua sii existe $w$ con dos árboles de derivación distintos. Equivale a dos derivaciones más a la izquierda distintas (o más a la derecha)."
+      "recap": "$G$ ambigua sii existe $w$ con dos árboles de derivación distintos. Equivale a dos derivaciones más a la izquierda distintas (o más a la derecha).",
+      "edition": "extended"
     },
     {
       "id": "90",
@@ -128,18 +133,19 @@
       "chapter": "3",
       "section": "Gramáticas",
       "ontology": {
-        "who": "$M=(K,\\Sigma,\\delta,s,F)$ AFD.",
-        "how": "Crear $V=\\{A_q:q\\in K\\}$, $S=A_s$, reglas $A_q\\to aA_{\\delta(q,a)}$ y $A_f\\to\\varepsilon$ para $f\\in F$.",
-        "mean": "Invariante $A_s\\Rightarrow^*wA_q\\iff\\widehat\\delta(s,w)=q$ para derivaciones aún no terminadas. Terminar exactamente en estado final. También puede construirse GLC por recursión sobre ER.",
-        "when": "Cuando el lenguaje ya es regular.",
+        "who": "Sea $M=(K,\\Sigma,\\delta,s,F)$ un AFD. Para cada q∈K, sea $A_q$ una variable nueva.",
+        "how": "$$G=(V,\\Sigma,R,A_s),\\qquad V=\\{A_q:q\\in K\\},$$\n$$R=\\{A_q\\to aA_{\\delta(q,a)}:q\\in K,a\\in\\Sigma\\}\\cup\\{A_f\\to\\varepsilon:f\\in F\\}.$$\n$$\\boxed{\\mathcal L(G)=\\mathcal L(M)}$$\n$$\\boxed{\\mathrm{REG}(\\Sigma)\\subseteq\\mathrm{LC}(\\Sigma)}$$",
+        "mean": "Por inducción en |w|, $A_q\\Rightarrow_G^*wA_p$ por reglas de lectura si y solo si $\\widehat\\delta(q,w)=p$. Una derivación terminal debe acabar aplicando una regla vacía a un final, de modo que existe exactamente cuando el AFD acepta. La conversión AFD→GLC es una demostración alternativa al enfoque directo mediante ER de Navarro. La inclusión es propia si el alfabeto posee al menos dos símbolos: $\\{a^nb^n:n\\ge0\\}$ es LC por la gramática $S\\to aSb\\mid\\varepsilon$ y no regular por bombeo.",
+        "when": "Al mostrar que un regular puede representarse mediante una gramática.",
         "cause": "Teo. 3.1; construcción alternativa por AFD",
         "which": "Lenguajes libres del contexto",
-        "where": "$M=(K,\\Sigma,\\delta,s,F)$ AFD.",
+        "where": "La construcción produce una GLC sobre el mismo alfabeto terminal.",
         "what": "REG está incluida en LC",
         "for": "Transformar memoria finita en gramática lineal derecha.",
         "why": "Un no terminal puede almacenar el estado de un AFD."
       },
-      "recap": "Crear $V=\\{A_q:q\\in K\\}$, $S=A_s$, reglas $A_q\\to aA_{\\delta(q,a)}$ y $A_f\\to\\varepsilon$ para $f\\in F$."
+      "recap": "Crear $V=\\{A_q:q\\in K\\}$, $S=A_s$, reglas $A_q\\to aA_{\\delta(q,a)}$ y $A_f\\to\\varepsilon$ para $f\\in F$.",
+      "edition": "extended"
     },
     {
       "id": "91",
@@ -151,18 +157,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$K,\\Sigma,\\Gamma$ finitos, $s\\in K,F\\subseteq K$.",
-        "how": "$M=(K,\\Sigma,\\Gamma,\\Delta,s,F)$, $\\Delta\\subseteq(K\\times\\Sigma^*\\times\\Gamma^*)\\times(K\\times\\Gamma^*)$ finita. Regla $((q,x,\\alpha),(p,\\beta))$.",
-        "mean": "Puede consumir una cadena $x$, extraer prefijo $\\alpha$ del tope y reemplazarlo por $\\beta$. Tope a la izquierda; $\\alpha=\\varepsilon$ no exige pila vacía, no extrae nada. Símbolo base opcional, no parte primitiva.",
-        "when": "Cuando la memoria requiere una pila de tamaño no acotado.",
+        "who": "Sean K conjunto finito no vacío, $\\Sigma,\\Gamma$ alfabetos finitos, $s\\in K$ y $F\\subseteq K$.",
+        "how": "Un autómata de pila es\n$$\\boxed{M=(K,\\Sigma,\\Gamma,\\Delta,s,F)}$$\n$$\\Delta\\subseteq(K\\times\\Sigma^*\\times\\Gamma^*)\\times(K\\times\\Gamma^*),\\quad|\\Delta|<\\infty.$$\nUna transición tiene forma\n$$((q,x,\\alpha),(p,\\beta)).$$",
+        "mean": "La regla exige un prefijo x de la entrada y un prefijo α de la pila; cambia el estado y reemplaza α por β sin alterar el resto. α=ε permite apilar sin extraer ni inspeccionar un símbolo; β=ε desapila; x=ε no consume entrada. No se presupone determinismo, ni que la pila contenga un símbolo de fondo inicial: en el protocolo de Navarro comienza vacía. Aunque cada configuración es finita, no existe una cota fija de longitud de pila para todos los cómputos.",
+        "when": "Al modelar dependencias que requieren memoria de acceso LIFO no acotada.",
         "cause": "Def. 3.8; Obs. 3.1",
         "which": "Lenguajes libres del contexto",
-        "where": "$K,\\Sigma,\\Gamma$ finitos, $s\\in K,F\\subseteq K$.",
+        "where": "La entrada vive en $\\Sigma^*$, la pila en $\\Gamma^*$; el tope se escribe a la izquierda.",
         "what": "Autómata de pila (AP)",
         "for": "Modelar memoria LIFO de tamaño no acotado.",
         "why": "La disciplina LIFO permite anidamiento y recursión."
       },
-      "recap": "$M=(K,\\Sigma,\\Gamma,\\Delta,s,F)$, $\\Delta\\subseteq(K\\times\\Sigma^*\\times\\Gamma^*)\\times(K\\times\\Gamma^*)$ finita. Regla $((q,x,\\alpha),(p,\\beta))$."
+      "recap": "$M=(K,\\Sigma,\\Gamma,\\Delta,s,F)$, $\\Delta\\subseteq(K\\times\\Sigma^*\\times\\Gamma^*)\\times(K\\times\\Gamma^*)$ finita. Regla $((q,x,\\alpha),(p,\\beta))$.",
+      "edition": "extended"
     },
     {
       "id": "92",
@@ -174,18 +181,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$q,p\\in K$, $x,y\\in\\Sigma^*$, $\\alpha,\\beta,\\gamma\\in\\Gamma^*$.",
-        "how": "$C_M=K\\times\\Sigma^*\\times\\Gamma^*$; $(q,xy,\\alpha\\gamma)\\vdash_M(p,y,\\beta\\gamma)\\iff((q,x,\\alpha),(p,\\beta))\\in\\Delta$. $\\vdash_M^*$ clausura reflexiva y transitiva.",
-        "mean": "Se preserva el sufijo de entrada y el fondo de pila $\\gamma$ durante ese paso. Pila puede crecer sin consumir; universo alcanzable ya no necesariamente finito.",
-        "when": "Si coinciden prefijo de entrada y tope de pila.",
+        "who": "Sea M un AP; $q,p\\in K$, $x,y\\in\\Sigma^*$, $\\alpha,\\beta,\\gamma\\in\\Gamma^*$.",
+        "how": "$$\\boxed{(q,xy,\\alpha\\gamma)\\vdash_M(p,y,\\beta\\gamma)\\iff((q,x,\\alpha),(p,\\beta))\\in\\Delta}$$\n$$\\vdash_M^*=\\bigcup_{n\\in\\mathbb N}\\vdash_M^n.$$\nLa configuración inicial de w es $(s,w,\\varepsilon)$.",
+        "mean": "La entrada restante nunca aumenta, mientras la longitud de pila cambia en $|\\beta|-|\\alpha|$ y puede crecer sin cota. γ permanece intacta durante el paso. Una regla se aplica solo si coinciden ambos prefijos; no puede extraer símbolos que no existen. La clausura reflexiva transitiva representa caminos finitos, incluidos cero pasos. A diferencia de AFND, aun con una entrada fija puede haber infinitas configuraciones distintas por crecimiento de pila. Por ello no basta trasladar el argumento de búsqueda finita de configuraciones del AFND.",
+        "when": "Al formalizar los efectos de una regla sobre entrada, estado y pila.",
         "cause": "Defs. 3.9–3.11",
         "which": "Lenguajes libres del contexto",
-        "where": "$q,p\\in K$, $x,y\\in\\Sigma^*$, $\\alpha,\\beta,\\gamma\\in\\Gamma^*$.",
+        "where": "$\\mathcal C_M=K\\times\\Sigma^*\\times\\Gamma^*$; $\\vdash_M\\subseteq\\mathcal C_M^2$.",
         "what": "Configuración y ejecución de AP",
         "for": "Especificar precondición y efecto de cada transición.",
         "why": "El fondo de pila queda intacto en cada paso."
       },
-      "recap": "$C_M=K\\times\\Sigma^*\\times\\Gamma^*$; $(q,xy,\\alpha\\gamma)\\vdash_M(p,y,\\beta\\gamma)\\iff((q,x,\\alpha),(p,\\beta))\\in\\Delta$. $\\vdash_M^*$ clausura reflexiva y transitiva."
+      "recap": "$C_M=K\\times\\Sigma^*\\times\\Gamma^*$; $(q,xy,\\alpha\\gamma)\\vdash_M(p,y,\\beta\\gamma)\\iff((q,x,\\alpha),(p,\\beta))\\in\\Delta$. $\\vdash_M^*$ clausura reflexiva y transitiva.",
+      "edition": "extended"
     },
     {
       "id": "93",
@@ -197,18 +205,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$M$ AP sobre $\\Sigma$.",
-        "how": "$\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F:(s,w,\\varepsilon)\\vdash_M^*(f,\\varepsilon,\\varepsilon)\\}$.",
-        "mean": "Navarro exige simultáneamente entrada agotada, pila vacía y estado final; pila inicialmente vacía. No basta llegar a un estado final. No determinismo existencial.",
-        "when": "Cuando entrada y pila se agotan en un estado final.",
+        "who": "Sea M un AP sobre $\\Sigma$ y $w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F,\\ (s,w,\\varepsilon)\\vdash_M^*(f,\\varepsilon,\\varepsilon)\\}}$$",
+        "mean": "El modelo del curso exige simultáneamente consumo completo, pila vacía y estado final. Llegar a un final con símbolos pendientes en la entrada o pila no basta. La aceptación es existencial y por un camino finito; otras ramas pueden bloquearse o no terminar. Si s pertenece a F, ε se acepta en cero pasos. Existen otros convenios de aceptación por estado final o por pila vacía que pueden transformarse para AFND de pila, pero no se deben intercambiar directamente en una máquina dada.",
+        "when": "Al demostrar que una ejecución constituye un testigo de aceptación según Navarro.",
         "cause": "Def. 3.12",
         "which": "Lenguajes libres del contexto",
-        "where": "$M$ AP sobre $\\Sigma$.",
+        "where": "$\\mathcal L(M)\\in\\mathcal P(\\Sigma^*)$.",
         "what": "Lenguaje aceptado por AP",
         "for": "Probar aceptación y diseñar invariantes sobre pila.",
         "why": "Las tres condiciones caracterizan una rama aceptante."
       },
-      "recap": "$\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F:(s,w,\\varepsilon)\\vdash_M^*(f,\\varepsilon,\\varepsilon)\\}$."
+      "recap": "$\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F:(s,w,\\varepsilon)\\vdash_M^*(f,\\varepsilon,\\varepsilon)\\}$.",
+      "edition": "extended"
     },
     {
       "id": "94",
@@ -220,18 +229,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$G=(V,\\Sigma,R,S)$.",
-        "how": "$ap(G)=(\\{s,f\\},\\Sigma,V\\cup\\Sigma,\\Delta,s,\\{f\\})$. Reglas: $((s,\\varepsilon,\\varepsilon),(f,S))$; $((f,a,a),(f,\\varepsilon))$ para $a\\in\\Sigma$; $((f,\\varepsilon,A),(f,z))$ para $A\\to z\\in R$.",
-        "mean": "Pila = forma sentencial aún por reconocer. Si se ha leído $u$ y queda pila $\\gamma$, entonces $S\\Rightarrow^*u\\gamma$. Las expansiones son derivaciones a la izquierda; consumir terminal lo elimina de la pila sin modificar la forma sentencial.",
-        "when": "Dada una gramática libre del contexto.",
+        "who": "Sea $G=(V,\\Sigma,R,S)$ una GLC; sean s,f estados frescos distintos.",
+        "how": "$$\\boxed{ap(G)=(\\{s,f\\},\\Sigma,V\\cup\\Sigma,\\Delta,s,\\{f\\})}$$\n$$\\begin{aligned}\\Delta={}&\\{((s,\\varepsilon,\\varepsilon),(f,S))\\}\\\\&\\cup\\{((f,a,a),(f,\\varepsilon)):a\\in\\Sigma\\}\\\\&\\cup\\{((f,\\varepsilon,A),(f,z)):A\\to z\\in R\\}.\\end{aligned}$$",
+        "mean": "El primer paso inicializa la pila con S. En el estado f, una variable en el tope se reemplaza mediante una producción sin consumir entrada; un terminal en el tope solo puede eliminarse si coincide con el siguiente símbolo de entrada. La pila representa lo que resta por derivar y reconocer. Dos estados bastan porque la información recursiva se almacena en la pila. Aunque f sea final, el protocolo exige pila y entrada vacías para aceptar.",
+        "when": "Al convertir una GLC en un reconocedor operacional top-down.",
         "cause": "Def. 3.13",
         "which": "Lenguajes libres del contexto",
-        "where": "$G=(V,\\Sigma,R,S)$.",
+        "where": "La pila usa alfabeto $V\\cup\\Sigma$. La transformación $ap$ produce un AP sobre Σ.",
         "what": "Conversión GLC a AP",
         "for": "Construir AP de dos estados para cualquier GLC.",
         "why": "La pila conserva la parte de la derivación aún pendiente."
       },
-      "recap": "$ap(G)=(\\{s,f\\},\\Sigma,V\\cup\\Sigma,\\Delta,s,\\{f\\})$. Reglas: $((s,\\varepsilon,\\varepsilon),(f,S))$; $((f,a,a),(f,\\varepsilon))$ para $a\\in\\Sigma$; $((f,\\varepsilon,A),(f,z))$ para $A\\to z\\in R$."
+      "recap": "$ap(G)=(\\{s,f\\},\\Sigma,V\\cup\\Sigma,\\Delta,s,\\{f\\})$. Reglas: $((s,\\varepsilon,\\varepsilon),(f,S))$; $((f,a,a),(f,\\varepsilon))$ para $a\\in\\Sigma$; $((f,\\varepsilon,A),(f,z))$ para $A\\to z\\in R$.",
+      "edition": "extended"
     },
     {
       "id": "95",
@@ -243,18 +253,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$G$ GLC, $M=ap(G)$.",
-        "how": "$\\mathcal L(G)=\\mathcal L(M)$.",
-        "mean": "Camino aceptante: tras inicialización, las expansiones de pila corresponden a producciones y el consumo coincide con terminal esperado. Pila final vacía da $S\\Rightarrow^*w$. Recíproco: tomar derivación a la izquierda de $w$ y simular cada producción, consumiendo los terminales al quedar expuestos.",
-        "when": "Para la construcción ap(G).",
+        "who": "Sea G una GLC y $M=ap(G)$. Sean $u,v\\in\\Sigma^*$ y $\\gamma\\in(V\\cup\\Sigma)^*$.",
+        "how": "$$\\boxed{\\forall G\\text{ GLC}:\\mathcal L(ap(G))=\\mathcal L(G)}$$\nInvariante para entrada w=uv:\n$$(s,w,\\varepsilon)\\vdash_M^+(f,v,\\gamma)\\Rightarrow S\\Rightarrow_G^*u\\gamma,$$\ndonde el camino usa primero la inicialización.",
+        "mean": "Prueba de la inclusión AP→GLC: tras inicializar, la forma sentencial es S. Reemplazar una variable del tope equivale a aplicar la regla a la primera variable pendiente en $u\\gamma$. Consumir un terminal desplaza la frontera entre el prefijo reconocido u y la pila, sin modificar la forma sentencial total. Al aceptar w se tiene u=w y γ=ε, luego S deriva w.\n\nPara GLC→AP, tomar el árbol de derivación de w y su derivación más a la izquierda. Expandir cada variable mediante su producción, consumiendo los terminales que aparecen en el tope conforme coinciden con w. Esto reproduce el árbol completo, y al finalizar se han consumido todos los terminales y toda la pila. Ambas inclusiones dan la igualdad.",
+        "when": "Al justificar que la construcción top-down preserva exactamente el lenguaje.",
         "cause": "Teo. 3.2",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC, $M=ap(G)$.",
+        "where": "Comparamos derivaciones izquierdas y configuraciones del AP durante el estado f.",
         "what": "Correctitud GLC a AP",
         "for": "Usar invariante de forma sentencial pendiente.",
         "why": "Expandir y consumir reproduce una derivación más a la izquierda."
       },
-      "recap": "$\\mathcal L(G)=\\mathcal L(M)$."
+      "recap": "$\\mathcal L(G)=\\mathcal L(M)$.",
+      "edition": "extended"
     },
     {
       "id": "96",
@@ -266,18 +277,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$M$ AP; regla $((p,x,A_1\\cdots A_k),(q,\\beta))$, $k>1$.",
-        "how": "Sustituir por $((p,x,A_1),(r_1,\\varepsilon))$, luego $((r_i,\\varepsilon,A_{i+1}),(r_{i+1},\\varepsilon))$ y último $((r_{k-1},\\varepsilon,A_k),(q,\\beta))$.",
-        "mean": "Estados intermedios exclusivos no finales. Preserva aceptación por expansión/contracción de ejecuciones completas. AP simplificado exige $|\\alpha|\\le1$, no restringe longitud de entrada ni de lo apilado.",
-        "when": "Si alguna transición extrae varios símbolos.",
+        "who": "Sea M un AP y una transición $((p,x,A_1\\cdots A_k),(q,\\beta))$ con k>1.",
+        "how": "Un AP es simplificado si\n$$\\boxed{\\forall((p,x,\\alpha),(q,\\beta))\\in\\Delta:\\ |\\alpha|\\le1.}$$\nPara simplificar una regla con k>1, reemplazarla por la cadena\n$$((p,x,A_1),(r_1,\\varepsilon)),$$\n$$((r_i,\\varepsilon,A_{i+1}),(r_{i+1},\\varepsilon))\\quad(1\\le i<k-1),$$\n$$((r_{k-1},\\varepsilon,A_k),(q,\\beta)).$$\n$$\\boxed{\\mathcal L(M')=\\mathcal L(M).}$$",
+        "mean": "El primer paso consume x y extrae el primer símbolo. Los siguientes comprueban y extraen los restantes; el último apila β. Si algún símbolo no coincide, la rama se bloquea en un estado privado no final. Todo camino aceptante que entra a una cadena privada debe completarla, por lo que se contrae a una transición original. Toda transición original válida se expande por el camino construido. Así se preserva aceptación. La longitud de la etiqueta de entrada y del bloque apilado aún puede ser mayor que uno.",
+        "when": "Antes de aplicar la conversión AP→GLC de Navarro.",
         "cause": "Def. 3.14",
         "which": "Lenguajes libres del contexto",
-        "where": "$M$ AP; regla $((p,x,A_1\\cdots A_k),(q,\\beta))$, $k>1$.",
+        "where": "Se introducen estados intermedios exclusivos no finales y se conserva el alfabeto de pila.",
         "what": "Simplificación de AP",
         "for": "Preparar conversión AP a GLC.",
         "why": "Estados exclusivos impiden abandonar la extracción a medias."
       },
-      "recap": "Sustituir por $((p,x,A_1),(r_1,\\varepsilon))$, luego $((r_i,\\varepsilon,A_{i+1}),(r_{i+1},\\varepsilon))$ y último $((r_{k-1},\\varepsilon,A_k),(q,\\beta))$."
+      "recap": "Sustituir por $((p,x,A_1),(r_1,\\varepsilon))$, luego $((r_i,\\varepsilon,A_{i+1}),(r_{i+1},\\varepsilon))$ y último $((r_{k-1},\\varepsilon,A_k),(q,\\beta))$.",
+      "edition": "extended"
     },
     {
       "id": "97",
@@ -289,18 +301,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$M$ AP simplificado; $p,q,r\\in K$, $A\\in\\Gamma\\cup\\{\\varepsilon\\}$.",
-        "how": "$V=\\{S\\}\\cup(K\\times(\\Gamma\\cup\\{\\varepsilon\\})\\times K)$. Variable $[p,A,r]$: consumir una cadena llevando de $p$ con pila $A$ a $r$ con pila vacía. Reglas $S\\to[s,\\varepsilon,f]$ ($f\\in F$), $[p,\\varepsilon,p]\\to\\varepsilon$.",
-        "mean": "Para regla $((p,x,A),(q,B_1\\cdots B_k))$ (incluye $A=\\varepsilon$), $k\\ge1$, añadir $[p,A,r]\\to x[q,B_1,r_1]\\cdots[r_{k-1},B_k,r]$ para todos los intermedios. Si $k=0$: $[p,A,r]\\to x[q,\\varepsilon,r]$. Para regla que no extrae ($A=\\varepsilon$) y pila inicial $C\\in\\Gamma$, añadir variante que conserva $C$: $[p,C,r]\\to x[q,B_1,r_1]\\cdots[r_{k-1},B_k,r_k][r_k,C,r]$; si $k=0$, $x[q,C,r]$.",
-        "when": "Para AP simplificado con extracción de longitud cero o uno.",
+        "who": "Sea $M=(K,\\Sigma,\\Gamma,\\Delta,s,F)$ un AP simplificado, es decir, toda extracción tiene longitud a lo sumo uno. Sean $p,q,r,r_i\\in K$, $A,B_i\\in\\Gamma$ y $x\\in\\Sigma^*$.",
+        "how": "Definimos $G=(V,\\Sigma,R,S)$.\nInicio y base:\n$$S\\to[s,\\varepsilon,f]\\quad(f\\in F),\\qquad[p,\\varepsilon,p]\\to\\varepsilon.$$\nPara abreviar, si $\\beta=B_1\\cdots B_k$ y $r_0=q,r_k=r$, escribimos\n$$C(q,\\beta,r)=[r_0,B_1,r_1]\\cdots[r_{k-1},B_k,r_k],$$\ncon todas las elecciones de estados intermedios.\nReglas para extracción de A:\n$$((p,x,A),(q,\\varepsilon))\\in\\Delta\\Rightarrow[p,A,r]\\to x[q,\\varepsilon,r],$$\n$$((p,x,A),(q,\\beta))\\in\\Delta,\\ k>0\\Rightarrow[p,A,r]\\to xC(q,\\beta,r).$$\nReglas sin extracción:\n$$((p,x,\\varepsilon),(q,\\varepsilon))\\in\\Delta\\Rightarrow[p,D,r]\\to x[q,D,r]$$\npara todo $D\\in\\Gamma\\cup\\{\\varepsilon\\}$.\nSi $((p,x,\\varepsilon),(q,\\beta))\\in\\Delta$ y $k>0$:\n$$[p,\\varepsilon,r]\\to xC(q,\\beta,r),$$\n$$[p,A,r]\\to xC(q,\\beta,t)[t,A,r]\\quad(t\\in K).$$\n$$\\boxed{\\mathrm{glc}(M)=G.}$$",
+        "mean": "Cada regla expresa la primera transición de un objetivo. Si la regla extrae A y apila B₁…Bₖ, antes de llegar a pila vacía deben eliminarse esos bloques en orden; se enumeran todos los estados intermedios posibles. Una transición sin extracción puede conservar el símbolo A debajo de lo apilado, por eso la última familia conserva un objetivo adicional. Con extracción de A y pila resultante vacía, aún pueden ejecutarse pasos con pila vacía, representados por [q,ε,r].\n\nLas familias son finitas porque Δ, K y Γ son finitos y cada β tiene longitud finita. Esta es la Def. 3.15 de Navarro, agrupada con una abreviatura para los productos de objetivos; no se omiten las reglas sin extracción.",
+        "when": "Al convertir un AP simplificado en una GLC mediante descomposición de metas de pila.",
         "cause": "Def. 3.15",
         "which": "Lenguajes libres del contexto",
-        "where": "$M$ AP simplificado; $p,q,r\\in K$, $A\\in\\Gamma\\cup\\{\\varepsilon\\}$.",
+        "where": "$V=\\{S\\}\\cup\\{[p,A,r]:p,r\\in K,A\\in\\Gamma\\cup\\{\\varepsilon\\}\\}$, con símbolos variables frescos. La meta de $[p,A,r]$ es reconocer una palabra que transforma pila A en pila vacía, de p a r.",
         "what": "Conversión AP a GLC: objetivos de pila",
         "for": "Enumerar todas las secuencias de estados intermedios finitas.",
         "why": "Los objetivos de pila se componen según el orden LIFO."
       },
-      "recap": "$V=\\{S\\}\\cup(K\\times(\\Gamma\\cup\\{\\varepsilon\\})\\times K)$. Variable $[p,A,r]$: consumir una cadena llevando de $p$ con pila $A$ a $r$ con pila vacía. Reglas $S\\to[s,\\varepsilon,f]$ ($f\\in F$), $[p,\\varepsilon,p]\\to\\varepsilon$."
+      "recap": "$V=\\{S\\}\\cup(K\\times(\\Gamma\\cup\\{\\varepsilon\\})\\times K)$. Variable $[p,A,r]$: consumir una cadena llevando de $p$ con pila $A$ a $r$ con pila vacía. Reglas $S\\to[s,\\varepsilon,f]$ ($f\\in F$), $[p,\\varepsilon,p]\\to\\varepsilon$.",
+      "edition": "extended"
     },
     {
       "id": "98",
@@ -312,18 +325,19 @@
       "chapter": "3",
       "section": "Autómatas de pila y equivalencia",
       "ontology": {
-        "who": "$M$ AP simplificado.",
-        "how": "$\\mathcal L(\\mathrm{glc}(M))=\\mathcal L(M)$. Por simplificación, vale para todo AP; $\\mathrm{LC}=\\mathcal C_{AP}$.",
-        "mean": "Inducción sobre árbol de derivación para simulación por AP; inversa por número de pasos de una ejecución que vacía la pila: después de primer paso, separar segmentos que eliminan cada símbolo recién apilado, y el símbolo conservado si no se extraía. El orden LIFO garantiza fronteras; reglas con pila vacía cubren acciones posteriores sin extracción.",
-        "when": "Con gramática obtenida de AP simplificado.",
+        "who": "Sea M un AP simplificado y $G=\\mathrm{glc}(M)$, con las variables objetivo de la tarjeta 97.",
+        "how": "Para todos $p,r\\in K$, $D\\in\\Gamma\\cup\\{\\varepsilon\\}$ y $w\\in\\Sigma^*$:\n$$\\boxed{[p,D,r]\\Rightarrow_G^*w\\iff(p,w,D)\\vdash_M^*(r,\\varepsilon,\\varepsilon)}$$\nPor tanto,\n$$\\boxed{\\mathcal L(\\mathrm{glc}(M))=\\mathcal L(M)}$$\ny, por simplificación y la conversión inversa, $\\mathrm{LC}(\\Sigma)=\\{\\mathcal L(M):M\\text{ AP sobre }\\Sigma\\}$.",
+        "mean": "Esquema de prueba del invariante: en la dirección GLC→AP, inducción sobre árboles de derivación. La primera producción codifica una transición real, seguida de objetivos que eliminan los bloques apilados. Los recorridos de cada objetivo se pueden ejecutar sobre la pila que permanece debajo, pues no requieren tocar ese resto. Concatenar los recorridos respeta los estados intermedios y el consumo de entrada.\n\nEn la otra dirección, inducción sobre la longitud de un camino que vacía D. Separar su primera transición. Si apila un bloque, la longitud de pila puede disminuir a lo sumo en uno por paso; así se identifican las primeras ocasiones en que desaparece cada símbolo del bloque, dejando intacto el resto. Esas ocasiones determinan los estados intermedios y subcaminos para los objetivos de la regla correspondiente. Los pasos con pila vacía al final se incluyen en el último objetivo. La base de cero pasos exige D=ε, p=r y w=ε. Las reglas de S seleccionan un estado final, reproduciendo exactamente el protocolo de aceptación.",
+        "when": "Al demostrar equivalencia de las dos representaciones de lenguajes LC.",
         "cause": "Teos. 3.3–3.4",
         "which": "Lenguajes libres del contexto",
-        "where": "$M$ AP simplificado.",
+        "where": "Cada variable objetivo denota un subconjunto de $\\Sigma^*$.",
         "what": "Correctitud AP a GLC y equivalencia LC",
         "for": "Elegir entre gramática generativa y reconocedor de pila.",
         "why": "Las primeras visitas a profundidades de pila separan subobjetivos."
       },
-      "recap": "$\\mathcal L(\\mathrm{glc}(M))=\\mathcal L(M)$. Por simplificación, vale para todo AP; $\\mathrm{LC}=\\mathcal C_{AP}$."
+      "recap": "$\\mathcal L(\\mathrm{glc}(M))=\\mathcal L(M)$. Por simplificación, vale para todo AP; $\\mathrm{LC}=\\mathcal C_{AP}$.",
+      "edition": "extended"
     },
     {
       "id": "99",
@@ -335,18 +349,19 @@
       "chapter": "3",
       "section": "Bombeo, clausuras y decisión",
       "ontology": {
-        "who": "$L\\in\\mathrm{LC}$.",
-        "how": "$\\exists N>0\\ \\forall w\\in L,|w|>N\\ \\exists x,u,y,v,z:\\ w=xuyvz,\\ uv\\ne\\varepsilon,\\ |uyv|\\le N,\\ \\forall i\\ge0:xu^iyv^iz\\in L$.",
-        "mean": "Tomar árbol de derivación de tamaño mínimo; rama más larga contiene no terminal repetido cerca de hojas. Formalmente $A\\Rightarrow^*uAv$, $A\\Rightarrow^*y$. Minimalidad evita $u=v=\\varepsilon$. Con aridad máxima $b\\ge2$, una cota segura es $N=b^{|V|+1}$ (o vía FNC $2^{|V|+1}$).",
-        "when": "Para lenguaje LC y cadena suficientemente larga.",
+        "who": "Sea $L\\subseteq\\Sigma^*$, con $\\Sigma$ alfabeto. Sean $N,i\\in\\mathbb N$ y $w,x,u,y,v,z\\in\\Sigma^*$.",
+        "how": "Si $L\\in\\mathrm{LC}(\\Sigma)$, entonces\n$$\\boxed{\\begin{gathered}\\exists N>0\\ \\forall w\\in L:\\\\|w|>N\\Rightarrow\\exists x,u,y,v,z\\in\\Sigma^*:\\\\w=xuyvz,\\quad uv\\ne\\varepsilon,\\quad|uyv|\\le N,\\\\\\forall i\\in\\mathbb N:\\ xu^iyv^iz\\in L.\\end{gathered}}$$",
+        "mean": "Prueba (variante con FNC, complementaria a Navarro). Tomar una gramática en FNC, con m variables, y N=2^(m+1). Una palabra no vacía de largo mayor que N requiere un árbol binario con una rama suficientemente profunda para repetir una variable. Elegir una rama de máxima profundidad y, entre las últimas m+1 ocurrencias de variables, dos iguales A. El subárbol de la ocurrencia superior tiene altura acotada por m+1 aristas hasta terminales, de modo que su rendimiento uyv tiene largo ≤N.\n\nSe obtiene $S\\Rightarrow^*xAz$, $A\\Rightarrow^*uAv$ y $A\\Rightarrow^*y$. Entre las dos ocurrencias se usa al menos una producción binaria; el subárbol hermano produce una palabra no vacía en FNC, luego uv no es vacío. Repetir i veces la derivación intermedia, incluyendo cero, produce $xu^iyv^iz$. La cota conservadora y la FNC evitan depender de una gramática con reglas unitarias o vacías improductivas. Este es el enunciado del Teo. 3.5, no su recíproco.",
+        "when": "Al buscar una contradicción a la pertenencia a LC mediante repetición anidada.",
         "cause": "Teo. 3.5; cota conservadora complementaria",
         "which": "Lenguajes libres del contexto",
-        "where": "$L\\in\\mathrm{LC}$.",
+        "where": "El teorema cuantifica sobre palabras de L y factorizaciones en cinco bloques.",
         "what": "Bombeo de lenguajes LC",
         "for": "Bombear dos factores simultáneamente con mismo exponente.",
         "why": "Una variable repetida en una rama permite iterar una subderivación."
       },
-      "recap": "$\\exists N>0\\ \\forall w\\in L,|w|>N\\ \\exists x,u,y,v,z:\\ w=xuyvz,\\ uv\\ne\\varepsilon,\\ |uyv|\\le N,\\ \\forall i\\ge0:xu^iyv^iz\\in L$."
+      "recap": "$\\exists N>0\\ \\forall w\\in L,|w|>N\\ \\exists x,u,y,v,z:\\ w=xuyvz,\\ uv\\ne\\varepsilon,\\ |uyv|\\le N,\\ \\forall i\\ge0:xu^iyv^iz\\in L$.",
+      "edition": "extended"
     },
     {
       "id": "100",
@@ -358,18 +373,19 @@
       "chapter": "3",
       "section": "Bombeo, clausuras y decisión",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "Para todo $N>0$, elegir $w\\in L$ con $|w|>N$; para toda factorización admisible $xuyvz$ con $uv\\ne\\varepsilon$, $|uyv|\\le N$, encontrar $i\\ge0$ con $xu^iyv^iz\\notin L$.",
-        "mean": "La ventana limita dónde pueden estar ambos bloques bombeados, no permite elegirlos. No confundir con bombeo regular. La propiedad de bombeo es necesaria, no suficiente. $\\{a^nb^nc^n:n\\ge0\\}$ no es LC: ventana de largo $N$ en $a^{N+1}b^{N+1}c^{N+1}$ no toca los tres bloques, y bombeo altera alguno.",
-        "when": "Cuando se sospecha no pertenencia a LC.",
+        "who": "Sea $L\\subseteq\\Sigma^*$ y una factorización admisible w=xuyvz con uv no vacío y $|uyv|\\le N$.",
+        "how": "Sea $B_{\\mathrm{fallo}}(L)$ la propiedad\n$$\\begin{gathered}\\forall N>0\\ \\exists w\\in L,\\ |w|>N:\\\\\\forall x,u,y,v,z\\in\\Sigma^*:\\\\(w=xuyvz\\land uv\\ne\\varepsilon\\land|uyv|\\le N)\\\\\\Rightarrow\\exists i\\in\\mathbb N:\\ xu^iyv^iz\\notin L.\\end{gathered}$$\n$$\\boxed{B_{\\mathrm{fallo}}(L)\\Rightarrow L\\notin\\mathrm{LC}(\\Sigma).}$$",
+        "mean": "La prueba es la contraposición del bombeo. Debe elegirse w en función de N y considerarse toda factorización admisible. Los dos fragmentos u,v se bombean con el mismo exponente i; uno puede ser vacío, pero no ambos. No basta elegir una descomposición que falle. En el lenguaje $\\{a^nb^nc^n:n\\ge0\\}$, la palabra $a^Nb^Nc^N$ tiene largo mayor que N, y la ventana uyv no alcanza los tres bloques de símbolos. Bombear con i=0 cambia al menos un conteo y deja al menos otro intacto, produciendo una palabra fuera del lenguaje. La propiedad de bombeo no caracteriza por sí sola LC.",
+        "when": "Al organizar una demostración de no pertenencia a LC con cuantificadores correctos.",
         "cause": "§3.6–3.7",
         "which": "Lenguajes libres del contexto",
-        "where": "$L\\subseteq\\Sigma^*$.",
+        "where": "Se niega una propiedad cuantificada de lenguajes LC.",
         "what": "Ruta de no pertenencia a LC",
         "for": "Refutar LC y demostrar REG $\\subsetneq$ LC con $\\{a^nb^n\\}$.",
         "why": "Hay que romper toda factorización de la ventana bombeable."
       },
-      "recap": "Para todo $N>0$, elegir $w\\in L$ con $|w|>N$; para toda factorización admisible $xuyvz$ con $uv\\ne\\varepsilon$, $|uyv|\\le N$, encontrar $i\\ge0$ con $xu^iyv^iz\\notin L$."
+      "recap": "Para todo $N>0$, elegir $w\\in L$ con $|w|>N$; para toda factorización admisible $xuyvz$ con $uv\\ne\\varepsilon$, $|uyv|\\le N$, encontrar $i\\ge0$ con $xu^iyv^iz\\notin L$.",
+      "edition": "extended"
     },
     {
       "id": "101",
@@ -381,18 +397,19 @@
       "chapter": "3",
       "section": "Bombeo, clausuras y decisión",
       "ontology": {
-        "who": "$L_1,L_2\\in\\mathrm{LC}$; $A\\in\\mathrm{REG}$.",
-        "how": "Cerrada por unión, concatenación, estrella: GLC disjuntas con nuevo $S\\to S_1\\mid S_2$, $S\\to S_1S_2$, o $S\\to S_1S\\mid\\varepsilon$. No cerrada por intersección ni complemento. Sí $L_1\\cap A\\in\\mathrm{LC}$.",
-        "mean": "Intersección de $\\{a^ib^ic^j\\}$ y $\\{a^ib^jc^j\\}$ da $\\{a^nb^nc^n\\}$; complemento más De Morgan implicaría intersección. Producto AP×AFD: actualizar AFD por $\\widehat\\delta(q,x)$ al consumir $x$, mantener pila; finales por AND.",
-        "when": "Al combinar lenguajes LC o aplicar un filtro regular.",
+        "who": "Sean $L_1,L_2\\in\\mathrm{LC}(\\Sigma)$ y $A\\in\\mathrm{REG}(\\Sigma)$.",
+        "how": "$$\\boxed{L_1\\cup L_2,\\ L_1L_2,\\ L_1^*,\\ L_1\\cap A\\in\\mathrm{LC}(\\Sigma)}$$\nPara GLC con variables disjuntas e iniciales $S_1,S_2$, agregar un nuevo inicial S:\n$$S\\to S_1\\mid S_2,\\quad S\\to S_1S_2,\\quad S\\to S_1S\\mid\\varepsilon$$\nrespectivamente para unión, concatenación y estrella.\nLa clase LC no es cerrada en general bajo intersección, complemento ni diferencia (sobre alfabetos con al menos dos símbolos).",
+        "mean": "Las gramáticas de composición preservan los módulos originales y generan exactamente la unión, producto o repetición de sus rendimientos. Para LC∩REG, usar un AP y un AFD: el estado combinado (p,q) actualiza q por la transición extendida del AFD al consumir la etiqueta x de cada regla del AP; la pila sigue las reglas originales. Los estados finales son el producto de finales y el protocolo de pila vacía se conserva.\n\nContraejemplo de intersección: $\\{a^nb^nc^m\\}$ y $\\{a^mb^nc^n\\}$, con n,m naturales, son LC, pero su intersección $\\{a^nb^nc^n\\}$ no es LC por bombeo. Se pueden codificar los tres símbolos por bloques binarios de longitud fija, usando clausura bajo homomorfismos e inversos (resultado estándar complementario), para obtener el caso de dos símbolos. Si LC fuera cerrada por complemento, De Morgan y unión darían intersección. Clausura por diferencia implicaría complemento usando Σ*.",
+        "when": "Al construir lenguajes LC compuestos o refutar una clausura.",
         "cause": "Lemas 3.2–3.4; Obs. 3.2–3.3",
         "which": "Lenguajes libres del contexto",
-        "where": "$L_1,L_2\\in\\mathrm{LC}$; $A\\in\\mathrm{REG}$.",
+        "where": "Las operaciones sobre lenguajes viven en $\\mathcal P(\\Sigma^*)$.",
         "what": "Clausuras y no clausuras de LC",
         "for": "Usar regular como filtro; no invertir finales de AP.",
         "why": "La pila puede sincronizarse con memoria finita, no con otra pila arbitraria."
       },
-      "recap": "Cerrada por unión, concatenación, estrella: GLC disjuntas con nuevo $S\\to S_1\\mid S_2$, $S\\to S_1S_2$, o $S\\to S_1S\\mid\\varepsilon$. No cerrada por intersección ni complemento. Sí $L_1\\cap A\\in\\mathrm{LC}$."
+      "recap": "Cerrada por unión, concatenación, estrella: GLC disjuntas con nuevo $S\\to S_1\\mid S_2$, $S\\to S_1S_2$, o $S\\to S_1S\\mid\\varepsilon$. No cerrada por intersección ni complemento. Sí $L_1\\cap A\\in\\mathrm{LC}$.",
+      "edition": "extended"
     },
     {
       "id": "102",
@@ -404,18 +421,19 @@
       "chapter": "3",
       "section": "Bombeo, clausuras y decisión",
       "ontology": {
-        "who": "$G$ GLC.",
-        "how": "Anulables $N=\\{A:A\\Rightarrow^*\\varepsilon\\}$ por punto fijo: añadir $A$ si existe $A\\to z$ con todos los símbolos de $z$ anulables. Añadir variantes de cada regla omitiendo cualquier subconjunto de ocurrencias anulables; quitar reglas vacías, conservar $S'\\to\\varepsilon$ si corresponde con $S'$ fresco. Unitarias: calcular clausura de aristas $A\\to B$, copiar a $A$ toda regla no unitaria de $B$ alcanzable; eliminar unitarias.",
-        "mean": "Preservan lenguaje (con caso vacío separado o nuevo inicial). Construcciones finitas; justifican que derivación de palabra no vacía puede limitarse a pasos que alargan forma o terminalizan una variable.",
-        "when": "Al preparar una gramática para algoritmos de decisión.",
+        "who": "Sea $G=(V,\\Sigma,R,S)$ una GLC.",
+        "how": "$$N_0=\\varnothing,\\qquad N_{j+1}=N_j\\cup\\{A:\\exists A\\to z\\in R,\\ z\\in N_j^*\\}.$$\n$$\\boxed{N=\\bigcup_{j\\ge0}N_j=\\{A\\in V:A\\Rightarrow_G^*\\varepsilon\\}.}$$\nPara eliminar reglas vacías, por cada $A\\to z$ añadir las variantes que borran cualquier subconjunto de ocurrencias de variables de N, excluyendo lado derecho vacío. Si S es anulable, conservar ε mediante un inicial fresco $S'\\to S\\mid\\varepsilon$.\nReglas unitarias:\n$$U=\\{(A,B)\\in V^2:A\\to B\\in R\\},$$\n$$R'=\\{A\\to z:(A,B)\\in U^*,\\ B\\to z\\in R,\\ z\\notin V\\}.$$\nLa última construcción se aplica sobre la gramática ya transformada.",
+        "mean": "El punto fijo de anulables termina en a lo sumo |V| adiciones. Cada adición tiene una derivación vacía testigo; toda derivación vacía tiene un árbol cuyas variables son detectadas por inducción en altura. Borrar ocurrencias anulables equivale a sustituir sus subárboles por ε; cada variante puede reconstruirse usando los testigos originales. El inicial nuevo no aparece en lados derechos y preserva el caso vacío.\n\nLas reglas unitarias se eliminan contrayendo cadenas de variables hasta la primera producción no unitaria. El cierre U* enumera exactamente esos caminos, incluso de cero pasos. Esto conserva el lenguaje, no necesariamente la cantidad de árboles de derivación.",
+        "when": "Al preparar gramáticas para formas normales, pertenencia o análisis de árboles.",
         "cause": "Lema 3.5; complemento riguroso",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC.",
+        "where": "Los conjuntos de variables anulables y de pares unitarios son finitos.",
         "what": "Variables anulables y reglas unitarias",
         "for": "Preparar decisión de pertenencia y formas normales.",
         "why": "Anticipar anulaciones y cadenas unitarias elimina pasos improductivos."
       },
-      "recap": "Anulables $N=\\{A:A\\Rightarrow^*\\varepsilon\\}$ por punto fijo: añadir $A$ si existe $A\\to z$ con todos los símbolos de $z$ anulables. Añadir variantes de cada regla omitiendo cualquier subconjunto de ocurrencias anulables; quitar reglas vacías, conservar $S'\\to\\varepsilon$ si corresponde con $S'$ fresco. Unitarias: calcular clausura de aristas $A\\to B$, copiar a $A$ toda regla no unitaria de $B$ alcanzable; eliminar unitarias."
+      "recap": "Anulables $N=\\{A:A\\Rightarrow^*\\varepsilon\\}$ por punto fijo: añadir $A$ si existe $A\\to z$ con todos los símbolos de $z$ anulables. Añadir variantes de cada regla omitiendo cualquier subconjunto de ocurrencias anulables; quitar reglas vacías, conservar $S'\\to\\varepsilon$ si corresponde con $S'$ fresco. Unitarias: calcular clausura de aristas $A\\to B$, copiar a $A$ toda regla no unitaria de $B$ alcanzable; eliminar unitarias.",
+      "edition": "extended"
     },
     {
       "id": "103",
@@ -427,18 +445,19 @@
       "chapter": "3",
       "section": "Bombeo, clausuras y decisión",
       "ontology": {
-        "who": "$G$ GLC, $w\\in\\Sigma^*$.",
-        "how": "Pertenencia: eliminar reglas vacías y unitarias, decidir $\\varepsilon$ aparte; derivaciones de longitud acotada por $2|w|$ bastan para $w\\ne\\varepsilon$ (aumento de longitud y terminalizaciones). Vaciedad: calcular variables productivas $P$ por punto fijo; añadir $A$ si $A\\to z$ y todas las variables de $z$ ya están en $P$. $\\mathcal L(G)=\\varnothing\\iff S\\notin P$.",
-        "mean": "No simular todas las ramas de AP sin control: pila no acotada. Productividad equivale a existir árbol con hojas terminales por inducción.",
-        "when": "Dada una GLC finita y una entrada concreta.",
+        "who": "Sea G una GLC, $w\\in\\Sigma^*$ y V su conjunto de variables.",
+        "how": "Productividad:\n$$P_0=\\varnothing,$$\n$$P_{j+1}=P_j\\cup\\{A:\\exists A\\to z,\\ z\\in(P_j\\cup\\Sigma)^*\\}.$$\n$$\\boxed{\\mathcal L(G)=\\varnothing\\iff S\\notin\\bigcup_j P_j.}$$\nPertenencia: para w≠ε, transformar G a FNC. Si $n=|w|>0$, toda derivación terminal en FNC tiene n reglas terminales y n−1 reglas binarias.\n$$\\boxed{w\\in\\mathcal L(G)\\iff\\text{existe una derivación FNC de }2n-1\\text{ pasos que genera }w.}$$",
+        "mean": "La productividad se prueba por inducción sobre árboles: una variable es productiva cuando una producción tiene solo terminales y variables ya productivas. El punto fijo termina porque V es finito. Para pertenencia se comprueba ε por anulabilidad. Para entrada no vacía se pueden enumerar todas las derivaciones de la longitud indicada, cantidad finita porque las reglas y cada forma intermedia son finitas. La cuenta 2n−1 deriva de las propiedades de árboles binarios completos. Es una prueba de decidibilidad, no un algoritmo eficiente; CYK proporciona una alternativa polinomial. No confundir vaciedad de una sola GLC con vaciedad de intersección de dos GLC.",
+        "when": "Al decidir si una palabra puede generarse o si una gramática genera alguna palabra.",
         "cause": "Lemas 3.5–3.6",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC, $w\\in\\Sigma^*$.",
+        "where": "Pertenencia y vaciedad son problemas decidibles sobre descripciones finitas de GLC.",
         "what": "Decidibilidad de pertenencia y vaciedad LC",
         "for": "Decidir pertenencia y existencia de palabra.",
         "why": "Productividad y derivaciones acotadas hacen finita la búsqueda."
       },
-      "recap": "Pertenencia: eliminar reglas vacías y unitarias, decidir $\\varepsilon$ aparte; derivaciones de longitud acotada por $2|w|$ bastan para $w\\ne\\varepsilon$ (aumento de longitud y terminalizaciones). Vaciedad: calcular variables productivas $P$ por punto fijo; añadir $A$ si $A\\to z$ y todas las variables de $z$ ya están en $P$. $\\mathcal L(G)=\\varnothing\\iff S\\notin P$."
+      "recap": "Pertenencia: eliminar reglas vacías y unitarias, decidir $\\varepsilon$ aparte; derivaciones de longitud acotada por $2|w|$ bastan para $w\\ne\\varepsilon$ (aumento de longitud y terminalizaciones). Vaciedad: calcular variables productivas $P$ por punto fijo; añadir $A$ si $A\\to z$ y todas las variables de $z$ ya están en $P$. $\\mathcal L(G)=\\varnothing\\iff S\\notin P$.",
+      "edition": "extended"
     },
     {
       "id": "104",
@@ -450,18 +469,19 @@
       "chapter": "3",
       "section": "Formas normales y parsing",
       "ontology": {
-        "who": "$G$ GLC.",
-        "how": "Reglas $A\\to BC$, $A\\to a$, y opcional $S\\to\\varepsilon$; inicial fresco ausente en lados derechos si admite $\\varepsilon$. Toda GLC tiene equivalente en FNC.",
-        "mean": "Eliminar vacías y unitarias, quitar inútiles, sustituir terminales en RHS largas por variables $T_a\\to a$, binarizar RHS de longitud mayor que dos con nuevas variables. Transformaciones preservan rendimiento.",
-        "when": "Cuando se requiere una gramática binaria normalizada.",
+        "who": "Sea G una GLC con variables V, terminales Σ e inicial S.",
+        "how": "Una GLC está en forma normal de Chomsky si sus reglas tienen forma\n$$\\boxed{A\\to BC\\quad\\text{o}\\quad A\\to a}$$\ncon $A,B,C\\in V$, $a\\in\\Sigma$, y opcionalmente $S\\to\\varepsilon$ si S no aparece en lados derechos.\n$$\\boxed{\\forall G\\text{ GLC}\\ \\exists G'\\text{ en FNC}:\\mathcal L(G')=\\mathcal L(G).}$$",
+        "mean": "Construcción: introducir inicial fresco, eliminar reglas vacías (salvo caso inicial) y unitarias. En reglas de largo ≥2 sustituir cada terminal a por una variable nueva Tₐ con regla Tₐ→a. Una regla de largo k>2 se binariza mediante variables nuevas que representan los sufijos restantes: $A\\to X_1Y_1$, $Y_1\\to X_2Y_2$, hasta la última pareja. Las variables frescas se expanden de forma obligada, por lo que contraerlas recupera la producción anterior. Cada fase conserva el lenguaje por reconstrucción de derivaciones. La versión con excepción ε preserva todo L; la versión sin excepción representa $L\\setminus\\{\\varepsilon\\}$.",
+        "when": "Al requerir árboles binarios para CYK, bombeo o cotas de derivación.",
         "cause": "Def. 3.16",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC.",
+        "where": "Una forma normal restringe la forma de las producciones, sin cambiar el espacio semántico.",
         "what": "Forma normal de Chomsky (FNC)",
         "for": "Simplificar árboles y habilitar programación dinámica.",
         "why": "Los auxiliares descomponen producciones sin cambiar su rendimiento."
       },
-      "recap": "Reglas $A\\to BC$, $A\\to a$, y opcional $S\\to\\varepsilon$; inicial fresco ausente en lados derechos si admite $\\varepsilon$. Toda GLC tiene equivalente en FNC."
+      "recap": "Reglas $A\\to BC$, $A\\to a$, y opcional $S\\to\\varepsilon$; inicial fresco ausente en lados derechos si admite $\\varepsilon$. Toda GLC tiene equivalente en FNC.",
+      "edition": "extended"
     },
     {
       "id": "105",
@@ -473,18 +493,19 @@
       "chapter": "3",
       "section": "Formas normales y parsing",
       "ontology": {
-        "who": "$G$ en FNC, $w=w_1\\cdots w_n$, $n>0$.",
-        "how": "$D[i,i]=\\{A:A\\to w_i\\}$; $D[i,j]=\\{A:\\exists A\\to BC,\\exists k\\in[i,j-1]:B\\in D[i,k],C\\in D[k+1,j]\\}$. $w\\in L(G)\\iff S\\in D[1,n]$.",
-        "mean": "Invariante: $A\\in D[i,j]\\iff A\\Rightarrow^*w_i\\cdots w_j$. Inducción sobre longitud de intervalo; raíz binaria divide en dos. $O(|R|n^3)$ tiempo y $O(|V|n^2)$ espacio. $\\varepsilon$ aparte.",
-        "when": "Para GLC en FNC y palabra no vacía.",
+        "who": "Sea G una GLC en FNC, $w=w_1\\cdots w_n\\in\\Sigma^+$ y $n>0$.",
+        "how": "Invariante:\n$$D[i,j]=\\{A\\in V:A\\Rightarrow_G^*w_i\\cdots w_j\\}.$$\nBase:\n$$D[i,i]=\\{A:A\\to w_i\\in R\\}.$$\nRecurrencia para i<j:\n$$\\boxed{D[i,j]=\\{A:\\exists A\\to BC,\\ \\exists k\\in[i,j-1],\\ B\\in D[i,k],\\ C\\in D[k+1,j]\\}}$$\n$$\\boxed{w\\in\\mathcal L(G)\\iff S\\in D[1,n]}$$",
+        "mean": "Prueba por inducción sobre la longitud del intervalo. Una palabra de largo uno solo puede producirse por una regla terminal. Para largo mayor, el árbol de raíz A usa una regla binaria A→BC y divide el rendimiento en dos intervalos no vacíos, que satisfacen la hipótesis inductiva. Recíprocamente, cada pareja de subárboles de la recurrencia forma un árbol para el intervalo completo. Llenar por longitudes crecientes garantiza que las dependencias ya se calcularon. Con recorrido directo de reglas binarias, el tiempo es O(n³|R|) y el almacenamiento O(n²|V|); para G fija son O(n³) y O(n²). ε se trata por la regla inicial correspondiente.",
+        "when": "Al decidir pertenencia a una GLC mediante programación dinámica.",
         "cause": "Obs. 3.4",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ en FNC, $w=w_1\\cdots w_n$, $n>0$.",
+        "where": "La tabla $D[i,j]\\subseteq V$ está definida para $1\\le i\\le j\\le n$.",
         "what": "Algoritmo CYK",
         "for": "Resolver parsing por subproblemas de intervalos.",
         "why": "Todo árbol binario divide su rendimiento en dos intervalos."
       },
-      "recap": "$D[i,i]=\\{A:A\\to w_i\\}$; $D[i,j]=\\{A:\\exists A\\to BC,\\exists k\\in[i,j-1]:B\\in D[i,k],C\\in D[k+1,j]\\}$. $w\\in L(G)\\iff S\\in D[1,n]$."
+      "recap": "$D[i,i]=\\{A:A\\to w_i\\}$; $D[i,j]=\\{A:\\exists A\\to BC,\\exists k\\in[i,j-1]:B\\in D[i,k],C\\in D[k+1,j]\\}$. $w\\in L(G)\\iff S\\in D[1,n]$.",
+      "edition": "extended"
     },
     {
       "id": "106",
@@ -496,18 +517,19 @@
       "chapter": "3",
       "section": "Formas normales y parsing",
       "ontology": {
-        "who": "Dos reglas distintas con mismo estado origen $q$, etiquetas $x,x'$ y extracciones $\\alpha,\\alpha'$.",
-        "how": "Colisionan sii $x,x'$ son comparables por prefijo y $\\alpha,\\alpha'$ comparables por prefijo. AP determinístico sii no hay colisiones.",
-        "mean": "Comparabilidad garantiza entrada y pila que habilitan ambas; recíproco por prefijos de la misma cadena. No todo AP se determiniza: LC determinísticos son subclase propia.",
-        "when": "Al verificar determinismo de un AP.",
+        "who": "Sea M un AP. Sean dos transiciones distintas del mismo origen p, con etiquetas de entrada x,x' y extracción α,α'.",
+        "how": "Dos reglas colisionan si existe una configuración en la que ambas son aplicables. Para reglas del mismo estado:\n$$\\boxed{\\mathrm{col}(t,t')\\iff(x\\preceq_p x'\\lor x'\\preceq_p x)\\land(\\alpha\\preceq_p\\alpha'\\lor\\alpha'\\preceq_p\\alpha)}$$\nAquí $\\preceq_p$ denota el orden de prefijos sobre el alfabeto respectivo.\n$$M\\text{ determinístico}\\iff\\text{ninguna pareja de reglas distintas colisiona}.$$",
+        "mean": "Si ambas reglas son aplicables, sus etiquetas de entrada son prefijos de la misma palabra y sus extracciones prefijos de la misma pila, luego son comparables. En sentido contrario, tomar la etiqueta más larga como entrada y la extracción más larga como pila proporciona una configuración común. El estado de origen debe coincidir. ε es comparable con cualquier cadena, de modo que las transiciones vacías pueden colisionar con las de consumo. La definición de Navarro prohíbe la colisión de reglas, incluso si una situación particular conduce al mismo sucesor. No todo AP ni todo lenguaje LC admite un AP determinístico equivalente.",
+        "when": "Al revisar si una estrategia de reconocimiento con pila puede elegir una única regla.",
         "cause": "Defs. 3.17–3.18",
         "which": "Lenguajes libres del contexto",
-        "where": "Dos reglas distintas con mismo estado origen $q$, etiquetas $x,x'$ y extracciones $\\alpha,\\alpha'$.",
+        "where": "La determinación se estudia sobre la relación de sucesores de configuraciones.",
         "what": "AP determinístico y colisiones",
         "for": "Verificar unicidad operacional, no solo igualdad de etiquetas.",
         "why": "Dos prefijos compatibles pueden habilitar dos reglas a la vez."
       },
-      "recap": "Colisionan sii $x,x'$ son comparables por prefijo y $\\alpha,\\alpha'$ comparables por prefijo. AP determinístico sii no hay colisiones."
+      "recap": "Colisionan sii $x,x'$ son comparables por prefijo y $\\alpha,\\alpha'$ comparables por prefijo. AP determinístico sii no hay colisiones.",
+      "edition": "extended"
     },
     {
       "id": "107",
@@ -519,18 +541,19 @@
       "chapter": "3",
       "section": "Formas normales y parsing",
       "ontology": {
-        "who": "$G$ GLC, $k>0$.",
-        "how": "Analizar de izquierda a derecha, construir derivación más a la izquierda, elegir producción por hasta $k$ símbolos de anticipación. LL(1): alternativas distinguibles por FIRST y, si anulables, FOLLOW.",
-        "mean": "FIRST de forma = primeros terminales que puede generar; FOLLOW de $A$ = terminales que pueden seguirlo en una derivación desde $S$, incluir marca de fin. Tabla predictiva sin conflictos; eliminar recursión izquierda y factorizar prefijos puede ayudar, no siempre basta.",
-        "when": "Si la siguiente producción se puede predecir con anticipación acotada.",
+        "who": "Sea G una GLC y $k\\ge1$. Para LL(1), sea $A\\to\\alpha$ una producción y $\\\\$$ un marcador de fin de entrada ajeno a Σ.",
+        "how": "LL(k) según Navarro: reconocimiento top-down con derivación izquierda y anticipación de k símbolos que resuelve las colisiones.\nPara LL(1), definimos (criterio estándar complementario)\n$$\\mathrm{FIRST}(\\alpha)=\\{a\\in\\Sigma:\\alpha\\Rightarrow^*a\\gamma\\}\\cup\\{\\varepsilon:\\alpha\\Rightarrow^*\\varepsilon\\},$$\ndonde γ es una forma sentencial. FOLLOW(A) contiene los terminales que pueden seguir a A en una forma alcanzable y el marcador de fin si A puede quedar al final.\n$$\\mathrm{SELECT}(A\\to\\alpha)=(\\mathrm{FIRST}(\\alpha)\\setminus\\{\\varepsilon\\})\\cup\\begin{cases}\\mathrm{FOLLOW}(A)&\\varepsilon\\in\\mathrm{FIRST}(\\alpha),\\\\\\varnothing&\\text{otro caso}.\\end{cases}$$\n$$\\boxed{\\mathrm{SELECT}(A\\to\\alpha)\\cap\\mathrm{SELECT}(A\\to\\beta)=\\varnothing}$$\npara alternativas distintas del mismo A es el criterio predictivo LL(1).",
+        "mean": "La primera L significa lectura izquierda a derecha; la segunda, derivación más a la izquierda. El parser decide una producción antes de procesar el subárbol. FIRST informa qué símbolo puede iniciar un rendimiento; FOLLOW resuelve alternativas que pueden desaparecer. Si los conjuntos SELECT son disjuntos, la tabla predictiva no asigna dos reglas a la misma pareja. Se trabaja normalmente con gramáticas reducidas, sin símbolos inútiles. Factorizar prefijos comunes y eliminar recursión izquierda directa puede facilitar el análisis, pero no garantiza obtener LL(k) para cualquier LC.",
+        "when": "Al construir un parser predictivo o detectar conflictos entre producciones.",
         "cause": "Def. 3.19; complemento estándar",
         "which": "Lenguajes libres del contexto",
-        "where": "$G$ GLC, $k>0$.",
+        "where": "La decisión del parser usa el no terminal esperado y un prefijo de longitud a lo sumo k de la entrada restante.",
         "what": "Parsing LL(k): top-down",
         "for": "Diseñar parser determinístico descendente.",
         "why": "La información FIRST/FOLLOW permite construir el árbol desde su raíz."
       },
-      "recap": "Analizar de izquierda a derecha, construir derivación más a la izquierda, elegir producción por hasta $k$ símbolos de anticipación. LL(1): alternativas distinguibles por FIRST y, si anulables, FOLLOW."
+      "recap": "Analizar de izquierda a derecha, construir derivación más a la izquierda, elegir producción por hasta $k$ símbolos de anticipación. LL(1): alternativas distinguibles por FIRST y, si anulables, FOLLOW.",
+      "edition": "extended"
     },
     {
       "id": "108",
@@ -542,18 +565,19 @@
       "chapter": "3",
       "section": "Formas normales y parsing",
       "ontology": {
-        "who": "$G=(V,\\Sigma,R,S)$; $z^R$ reversa.",
-        "how": "$K=\\{s,f\\}$, $\\Gamma=V\\cup\\Sigma$, $F=\\{f\\}$. Reglas $((s,\\varepsilon,S),(f,\\varepsilon))$, $((s,a,\\varepsilon),(s,a))$ (shift), $((s,\\varepsilon,z^R),(s,A))$ si $A\\to z$ (reduce).",
-        "mean": "Reconstruye árbol desde hojas: leer/apilar o reducir un RHS (invertido por tope izquierdo). LR(k) decide acciones con contexto de pila y anticipación $k$; conflictos shift/reduce y reduce/reduce. No todo APLR es determinístico.",
-        "when": "Al decidir entre desplazar entrada y reducir una producción.",
+        "who": "Sea $G=(V,\\Sigma,R,S)$ una GLC y $z^R$ la reversa de z.",
+        "how": "$$M=(\\{s,f\\},\\Sigma,V\\cup\\Sigma,\\Delta,s,\\{f\\})$$\n$$\\begin{aligned}\\Delta={}&\\{((s,\\varepsilon,S),(f,\\varepsilon))\\}\\\\&\\cup\\{((s,a,\\varepsilon),(s,a)):a\\in\\Sigma\\}\\\\&\\cup\\{((s,\\varepsilon,z^R),(s,A)):A\\to z\\in R\\}.\\end{aligned}$$\nShift = apilar un terminal consumido. Reduce = sustituir el lado derecho invertido por A.\n$$\\boxed{\\mathcal L(M)=\\mathcal L(G)}$$\nLR(k): se resuelven los conflictos de análisis bottom-up con la información de pila/control y k símbolos de anticipación.",
+        "mean": "Durante el estado s, la pila invertida seguida de la entrada pendiente representa una forma sentencial. Shift mueve la frontera, y reduce invierte una producción de G. Si se acepta, la forma ha sido reducida a S, luego la derivación inversa prueba que G genera w. Recíprocamente, un árbol de w permite apilar terminales y reducir subárboles completos de izquierda a derecha hasta S. La reducción que corresponde a una derivación más a la derecha invertida es la base del análisis LR.\n\nLos conflictos son shift/reduce (consumir o reducir) y reduce/reduce (dos reducciones posibles). LR(k) no significa que solo se mire el próximo símbolo: los parsers estándar usan estados de control que resumen prefijos viables, además del lookahead. No todas las GLC admiten análisis determinístico de esta clase.",
+        "when": "Al reconocer estructuras desde sus componentes y estudiar análisis sintáctico ascendente.",
         "cause": "Defs. 3.20–3.21",
         "which": "Lenguajes libres del contexto",
-        "where": "$G=(V,\\Sigma,R,S)$; $z^R$ reversa.",
+        "where": "El APLR usa pila sobre $V\\cup\\Sigma$, con tope a la izquierda.",
         "what": "APLR y parsing LR(k)",
         "for": "Distinguir parsing ascendente de LL descendente.",
         "why": "Las reducciones reconstruyen el árbol a partir de los terminales."
       },
-      "recap": "$K=\\{s,f\\}$, $\\Gamma=V\\cup\\Sigma$, $F=\\{f\\}$. Reglas $((s,\\varepsilon,S),(f,\\varepsilon))$, $((s,a,\\varepsilon),(s,a))$ (shift), $((s,\\varepsilon,z^R),(s,A))$ si $A\\to z$ (reduce)."
+      "recap": "$K=\\{s,f\\}$, $\\Gamma=V\\cup\\Sigma$, $F=\\{f\\}$. Reglas $((s,\\varepsilon,S),(f,\\varepsilon))$, $((s,a,\\varepsilon),(s,a))$ (shift), $((s,\\varepsilon,z^R),(s,A))$ si $A\\to z$ (reduce).",
+      "edition": "extended"
     }
   ]
 }
