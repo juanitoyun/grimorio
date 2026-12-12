@@ -32,3 +32,10 @@ jobs:
           test -f dist/ramo/CC3102/index.html
           test -f dist/ramo/CC3102/cards/index.html
           test -f 'dist/ramo/CC3102/cards/五十六/index.html'
+
+      - name: Instalar navegador de pruebas
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+      - name: Verificar legibilidad matemática en Chromium
+        run: node tests/pokedex-browser.mjs

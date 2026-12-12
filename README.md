@@ -69,7 +69,7 @@ Buxef y EYWA son iniciativas personales de aprendizaje. El listado de asignatura
 
 Colección de 172 tarjetas del apunte integral de estudio independiente basado en Navarro (2021). Acceso desde la ficha CC3102 y rutas locales `/ramo/CC3102/cards/` y `/ramo/CC3102/cards/五十六/`. Las tarjetas auxiliares usan guiones en la URL (por ejemplo `五十-一`). El árbol usa detalles HTML nativos y filtrado local. No hay cuentas ni dependencias entre tarjetas ni cambios de contenidos de otros ramos.
 
-Los datos editables viven en `src/data/ramos/CC3102/cards/` (un JSON por capítulo); conservan los diez campos ontológicos y el recap LaTeX. Las fórmulas se compilan con KaTeX en el build, sin servicio externo. Los laboratorios de cadenas, potencias y autómatas son ejemplos complementarios con JavaScript local. Los datos corresponden a la síntesis integral, no a las versiones extensas de cada chat.
+Los datos editables viven en `src/data/ramos/CC3102/cards/` (un JSON por capítulo); conservan los diez campos ontológicos y el recap LaTeX. Las fórmulas se compilan con KaTeX en el build, sin servicio externo. Los laboratorios de cadenas, potencias y autómatas son ejemplos complementarios con JavaScript local. Los datos provienen del apunte integral, y las 172 tarjetas se ampliaron individualmente en la edición ontológica. No son una transcripción literal del chat. Las pruebas largas se identifican como esquemas cuando corresponde.
 
 ### Edición ontológica
 

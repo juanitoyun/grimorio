@@ -37,18 +37,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto.",
-        "how": "$a\\in\\Sigma$.",
-        "mean": "Un símbolo es un elemento atómico del alfabeto; puede representar un objeto sin que sus partes gráficas sean símbolos de $\\Sigma$.",
-        "when": "Al distinguir unidad atómica de secuencia.",
+        "who": "Sea $\\Sigma$ un alfabeto.",
+        "how": "$$\\boxed{a\\text{ es símbolo de }\\Sigma\\iff a\\in\\Sigma.}$$\nLa aplicación $a\\mapsto(a)$ identifica cada símbolo con una única cadena unitaria.",
+        "mean": "La condición de símbolo es relativa al alfabeto escogido. Un símbolo puede tener estructura interna como objeto de teoría de conjuntos, pero la definición de cadena lo trata como unidad. La aplicación a cadenas unitarias es biyectiva; no implica que los objetos sean literalmente idénticos.",
+        "when": "Al decidir qué unidades cuentan como un solo elemento de entrada.",
         "cause": "Def. 1.16",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ alfabeto.",
-        "what": "Símbolo",
+        "where": "Los símbolos son elementos de $\\Sigma$; las cadenas unitarias pertenecen a $\\Sigma^1$.",
+        "what": "Unidad elemental de un alfabeto, independiente del modo en que se escriba.",
         "for": "Distinguir elemento y secuencia.",
         "why": "La pertenencia al alfabeto fija la unidad de lectura."
       },
-      "recap": "$a\\in\\Sigma$."
+      "recap": "$a\\in\\Sigma$.",
+      "edition": "extended"
     },
     {
       "id": "3",
@@ -60,18 +61,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$a,b\\in\\Sigma$.",
-        "how": "Los nombres son etiquetas de elementos; el renombramiento biyectivo $h:\\Sigma\\to\\Gamma$ se extiende símbolo a símbolo a $\\Sigma^*\\to\\Gamma^*$.",
-        "mean": "Conserva longitud y concatenación. No asignar significado a un nombre por su apariencia.",
-        "when": "Cuando se cambia el nombre de símbolos.",
+        "who": "Sean $\\Sigma,\\Gamma$ alfabetos y $h:\\Sigma\\to\\Gamma$ una función.",
+        "how": "Si $h$ es biyectiva, definimos\n$$\\widehat h(\\varepsilon)=\\varepsilon,$$\n$$\\boxed{\\widehat h(a_1\\cdots a_n)=h(a_1)\\cdots h(a_n).}$$\nEntonces $\\widehat h$ es una biyección y\n$$\\widehat h(xy)=\\widehat h(x)\\widehat h(y).$$",
+        "mean": "Demostración: aplicar $h^{-1}$ símbolo a símbolo produce la inversa. La longitud se conserva incluso sin inyectividad. Cambiar etiquetas biyectivamente no cambia la estructura combinatoria de una cadena. Si h identifica dos símbolos, su extensión ya no es inyectiva.",
+        "when": "Al normalizar nombres de un alfabeto sin perder distinciones.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$a,b\\in\\Sigma$.",
-        "what": "Nombres de símbolos",
+        "where": "El renombramiento extendido tiene dominio $\\Sigma^*$ y codominio $\\Gamma^*$.",
+        "what": "Convención de identidad de símbolos que permite cambiar sus etiquetas conservando la estructura de palabras.",
         "for": "Cambiar representaciones sin cambiar estructura.",
         "why": "La biyección preserva estructura sin imponer significado."
       },
-      "recap": "Los nombres son etiquetas de elementos; el renombramiento biyectivo $h:\\Sigma\\to\\Gamma$ se extiende símbolo a símbolo a $\\Sigma^*\\to\\Gamma^*$."
+      "recap": "Los nombres son etiquetas de elementos; el renombramiento biyectivo $h:\\Sigma\\to\\Gamma$ se extiende símbolo a símbolo a $\\Sigma^*\\to\\Gamma^*$.",
+      "edition": "extended"
     },
     {
       "id": "4",
@@ -83,18 +85,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto abstracto.",
-        "how": "Una representación tipográfica de $a\\in\\Sigma$ puede tener varios caracteres; se mantiene su identidad como un símbolo.",
-        "mean": "Usar delimitadores si la escritura no permite segmentación única.",
-        "when": "Cuando la etiqueta gráfica no tiene longitud uno.",
+        "who": "Sean $\\Sigma,\\Gamma$ alfabetos y $r:\\Sigma\\to\\Gamma^+$ una representación gráfica.",
+        "how": "$$\\boxed{r(a)\\in\\Gamma^+\\quad(a\\in\\Sigma)}$$\nLa representación de una secuencia es\n$$\\widehat r(a_1\\cdots a_n)=r(a_1)\\cdots r(a_n).$$\nAunque r sea inyectiva, su extensión no necesariamente lo es.",
+        "mean": "Una etiqueta de varios caracteres sigue nombrando un símbolo de $\\Sigma$. Por ejemplo, si $r(a)=0$ y $r(b)=00$, entonces $\\widehat r(aa)=\\widehat r(b)$. Para recuperar secuencias sin ambigüedad se requiere una codificación unívocamente decodificable (por ejemplo, códigos de longitud fija o libres de prefijos). La longitud en símbolos abstractos no coincide necesariamente con la longitud tipográfica.",
+        "when": "Al leer etiquetas largas de estados, alfabetos de trabajo o codificaciones.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ alfabeto abstracto.",
-        "what": "Símbolos y escritura",
+        "where": "Los símbolos de $\\Sigma$ y sus representaciones en $\\Gamma^*$ pertenecen a niveles distintos.",
+        "what": "Distinción entre un símbolo abstracto y la secuencia tipográfica utilizada para representarlo.",
         "for": "Evitar ambigüedad entre etiquetas y cadenas.",
         "why": "La codificación externa no cambia el tipo del objeto."
       },
-      "recap": "Una representación tipográfica de $a\\in\\Sigma$ puede tener varios caracteres; se mantiene su identidad como un símbolo."
+      "recap": "Una representación tipográfica de $a\\in\\Sigma$ puede tener varios caracteres; se mantiene su identidad como un símbolo.",
+      "edition": "extended"
     },
     {
       "id": "5",
@@ -130,18 +133,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto.",
-        "how": "$\\varepsilon=()$, $|\\varepsilon|=0$, $\\Sigma^0=\\{\\varepsilon\\}$.",
-        "mean": "$\\varepsilon$ es una cadena, $\\{\\varepsilon\\}$ un lenguaje, $\\varnothing$ un lenguaje sin cadenas.",
-        "when": "Cuando no hay símbolos en una secuencia.",
+        "who": "Sea $\\Sigma$ un alfabeto y $\\mathbb N=\\{0,1,\\ldots\\}$.",
+        "how": "$$\\boxed{\\varepsilon=(),\\qquad\\Sigma^0=\\{\\varepsilon\\}}$$\n$$\\forall w\\in\\Sigma^*:\\ |w|=0\\iff w=\\varepsilon.$$",
+        "mean": "Existe una única función con dominio vacío y codominio $\\Sigma$: la función vacía. Por eso hay exactamente una cadena de longitud cero. No confundir $\\varepsilon$, que es una palabra, con $\\varnothing$, que no contiene palabras, ni con $\\{\\varepsilon\\}$, que contiene una. La cadena vacía no es un símbolo adicional del alfabeto.",
+        "when": "Al representar ausencia de entrada o un paso que no consume símbolos.",
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ alfabeto.",
-        "what": "Cadena vacía",
+        "where": "$\\varepsilon\\in\\Sigma^0\\subseteq\\Sigma^*$.",
+        "what": "Única secuencia finita sin posiciones ni símbolos.",
         "for": "Tratar casos base, cero consumo y neutralidad.",
         "why": "La ausencia de posiciones no equivale a ausencia de cadenas."
       },
-      "recap": "$\\varepsilon=()$, $|\\varepsilon|=0$, $\\Sigma^0=\\{\\varepsilon\\}$."
+      "recap": "$\\varepsilon=()$, $|\\varepsilon|=0$, $\\Sigma^0=\\{\\varepsilon\\}$.",
+      "edition": "extended"
     },
     {
       "id": "7",
@@ -153,18 +157,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$m\\in\\mathbb N$.",
-        "how": "$\\Sigma^m=\\{(a_1,\\ldots,a_m):a_i\\in\\Sigma\\}$; $|\\Sigma^m|=|\\Sigma|^m$.",
-        "mean": "$w\\in\\Sigma^m\\iff |w|=m$ para $w\\in\\Sigma^*$.",
-        "when": "Cuando se fija una longitud exacta.",
+        "who": "Sea $\\Sigma$ un alfabeto, $m\\in\\mathbb N$ y $k=|\\Sigma|$.",
+        "how": "$$\\boxed{\\Sigma^m=\\{a_1\\cdots a_m:\\forall i\\in[m],\\ a_i\\in\\Sigma\\}}$$\n$$\\Sigma^0=\\{\\varepsilon\\},\\quad |\\Sigma^m|=k^m.$$\nPara $m\\ne n$, $\\Sigma^m\\cap\\Sigma^n=\\varnothing$.",
+        "mean": "Cada posición posee k elecciones independientes, por lo que el principio multiplicativo da $k^m$. El caso m=0 tiene una elección: la secuencia vacía. La disjunción entre longitudes se deduce de la unicidad del dominio de una secuencia. El exponente en un alfabeto fija la longitud exacta, no un máximo.",
+        "when": "Al contar palabras de longitud fijada o estratificar el universo de entradas.",
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
-        "where": "$m\\in\\mathbb N$.",
-        "what": "Potencia de un alfabeto",
+        "where": "$\\Sigma^m$ es el conjunto de funciones $[m]\\to\\Sigma$; $\\Sigma^m\\subseteq\\Sigma^*$.",
+        "what": "Conjunto de todas las secuencias de una longitud natural determinada.",
         "for": "Contar cadenas de longitud fija.",
         "why": "El principio multiplicativo cuenta elecciones independientes."
       },
-      "recap": "$\\Sigma^m=\\{(a_1,\\ldots,a_m):a_i\\in\\Sigma\\}$; $|\\Sigma^m|=|\\Sigma|^m$."
+      "recap": "$\\Sigma^m=\\{(a_1,\\ldots,a_m):a_i\\in\\Sigma\\}$; $|\\Sigma^m|=|\\Sigma|^m$.",
+      "edition": "extended"
     },
     {
       "id": "8",
@@ -176,18 +181,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$a_i\\in\\Sigma$.",
-        "how": "$(a_1,\\ldots,a_n)$ se escribe $a_1\\cdots a_n$.",
-        "mean": "La escritura representa una secuencia; no un producto numérico.",
-        "when": "Al escribir una secuencia sin comas.",
+        "who": "Sean $n\\in\\mathbb N$ y $a_i\\in\\Sigma$ para $i\\in[n]$.",
+        "how": "$$\\boxed{(a_1,\\ldots,a_n)\\ \\equiv_{\\mathrm{not}}\\ a_1\\cdots a_n}$$\nPara n=0 se usa $\\varepsilon$.",
+        "mean": "La yuxtaposición elimina delimitadores de una secuencia de símbolos ya identificados; no denota un producto numérico. Si las etiquetas de símbolos ocupan varios caracteres, puede ser necesario usar separadores o una representación sin ambigüedad. El signo de equivalencia notacional aquí expresa una convención, no un teorema de igualdad entre representaciones concretas.",
+        "when": "Al escribir palabras compactamente sin alterar su orden.",
         "cause": "Def. 1.18",
         "which": "Conceptos básicos",
-        "where": "$a_i\\in\\Sigma$.",
-        "what": "Yuxtaposición",
+        "where": "La notación representa un elemento de $\\Sigma^n$.",
+        "what": "Convención que representa una tupla ordenada de símbolos mediante su escritura consecutiva.",
         "for": "Abreviar las cadenas.",
         "why": "La convención elimina notación redundante."
       },
-      "recap": "$(a_1,\\ldots,a_n)$ se escribe $a_1\\cdots a_n$."
+      "recap": "$(a_1,\\ldots,a_n)$ se escribe $a_1\\cdots a_n$.",
+      "edition": "extended"
     },
     {
       "id": "9",
@@ -199,18 +205,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto.",
-        "how": "$\\Sigma^*=\\bigcup_{n\\ge0}\\Sigma^n$.",
-        "mean": "Todas las cadenas finitas, incluida $\\varepsilon$; unión disjunta por longitud.",
-        "when": "Al considerar cualquier longitud finita.",
+        "who": "Sea $\\Sigma$ un alfabeto; para $n\\in\\mathbb N$, $\\Sigma^n$ es la capa de longitud n.",
+        "how": "$$\\boxed{\\Sigma^*=\\bigcup_{n\\in\\mathbb N}\\Sigma^n}$$\n$$w\\in\\Sigma^*\\iff \\exists!n\\in\\mathbb N:\\ w\\in\\Sigma^n.$$",
+        "mean": "La estrella admite cualquier longitud finita, no secuencias infinitas. Contiene ε y todas las palabras de longitud positiva. Dado que $\\Sigma$ es no vacío, las palabras $a^n$ para un símbolo a fijo muestran que el conjunto es infinito. Al ser unión numerable de conjuntos finitos, es numerablemente infinito.",
+        "when": "Al fijar el universo común de todas las entradas finitas.",
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ alfabeto.",
-        "what": "Estrella de un alfabeto",
+        "where": "$\\Sigma^*$ es la unión disjunta de todas las capas finitas; $\\Sigma^n\\subseteq\\Sigma^*$.",
+        "what": "Universo de todas las secuencias finitas sobre un alfabeto fijo.",
         "for": "Fijar el universo de lenguajes.",
         "why": "La unión por longitudes agota las cadenas."
       },
-      "recap": "$\\Sigma^*=\\bigcup_{n\\ge0}\\Sigma^n$."
+      "recap": "$\\Sigma^*=\\bigcup_{n\\ge0}\\Sigma^n$.",
+      "edition": "extended"
     },
     {
       "id": "10",
@@ -222,18 +229,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$\\Sigma$ alfabeto.",
-        "how": "$\\Sigma^+=\\bigcup_{n\\ge1}\\Sigma^n=\\Sigma^*\\setminus\\{\\varepsilon\\}$.",
-        "mean": "$\\Sigma^+=\\Sigma\\Sigma^*$ identificando símbolos con cadenas unitarias.",
-        "when": "Cuando se exige consumo positivo.",
+        "who": "Sea $\\Sigma$ un alfabeto, con cadena vacía $\\varepsilon$.",
+        "how": "$$\\boxed{\\Sigma^+=\\bigcup_{n\\ge1}\\Sigma^n=\\Sigma^*\\setminus\\{\\varepsilon\\}}$$\n$$w\\in\\Sigma^+\\iff w\\in\\Sigma^*\\land |w|>0.$$",
+        "mean": "La única palabra excluida de la estrella es ε. La concatenación de dos palabras no vacías sigue siendo no vacía, pero $\\Sigma^+$ no contiene el neutro del monoide de palabras. La notación permite imponer consumo positivo sin escoger una longitud específica.",
+        "when": "Al exigir que un bloque tenga al menos un símbolo, por ejemplo en el bombeo.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ alfabeto.",
-        "what": "Cadenas no vacías",
+        "where": "$\\Sigma^+\\subsetneq\\Sigma^*$.",
+        "what": "Subuniverso de palabras con longitud estrictamente positiva.",
         "for": "Excluir el caso vacío.",
         "why": "La cadena vacía es la única de longitud cero."
       },
-      "recap": "$\\Sigma^+=\\bigcup_{n\\ge1}\\Sigma^n=\\Sigma^*\\setminus\\{\\varepsilon\\}$."
+      "recap": "$\\Sigma^+=\\bigcup_{n\\ge1}\\Sigma^n=\\Sigma^*\\setminus\\{\\varepsilon\\}$.",
+      "edition": "extended"
     },
     {
       "id": "11",
@@ -245,18 +253,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$w\\in\\Sigma^*$.",
-        "how": "$|w|\\in\\mathbb N$ es la cantidad de símbolos; $|w|=0\\iff w=\\varepsilon$.",
-        "mean": "La longitud no cuenta bytes ni caracteres de una codificación externa.",
-        "when": "Cuando importa el número de símbolos.",
+        "who": "Sea $\\Sigma$ un alfabeto y $w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{|w|=n\\iff w\\in\\Sigma^n\\quad(n\\in\\mathbb N)}$$\n$$|w|=0\\iff w=\\varepsilon.$$",
+        "mean": "La longitud está bien definida porque las capas de longitudes diferentes son disjuntas. Es una función total; es sobreyectiva porque para cada n existe $a^n$ si a es un símbolo fijo. Si el alfabeto tiene más de un símbolo, no es inyectiva: diferentes palabras pueden tener igual longitud. Cuenta símbolos abstractos, no bytes ni caracteres de la representación.",
+        "when": "Al medir tamaño de una instancia o razonar por inducción sobre palabras.",
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
-        "where": "$w\\in\\Sigma^*$.",
-        "what": "Longitud",
+        "where": "$|-|:\\Sigma^*\\to\\mathbb N$.",
+        "what": "Función que asigna a cada cadena el número de posiciones que contiene.",
         "for": "Medir consumo, inducción y complejidad.",
         "why": "La medida es independiente de la representación gráfica."
       },
-      "recap": "$|w|\\in\\mathbb N$ es la cantidad de símbolos; $|w|=0\\iff w=\\varepsilon$."
+      "recap": "$|w|\\in\\mathbb N$ es la cantidad de símbolos; $|w|=0\\iff w=\\varepsilon$.",
+      "edition": "extended"
     },
     {
       "id": "12",
@@ -268,18 +277,19 @@
       "chapter": "1",
       "section": "Alfabetos y cadenas",
       "ontology": {
-        "who": "$a\\in\\Sigma$.",
-        "how": "Identificación convencional $a\\leftrightarrow(a)\\in\\Sigma^1$.",
-        "mean": "La biyección natural justifica abusar de la notación, no confundir tipos.",
-        "when": "Al usar un símbolo como cadena de longitud uno.",
+        "who": "Sea $a\\in\\Sigma$, con $\\Sigma$ alfabeto.",
+        "how": "$$\\boxed{\\iota:\\Sigma\\to\\Sigma^1,\\quad\\iota(a)=(a)}$$\nLa aplicación $\\iota$ es biyectiva. Adoptamos la abreviación $a$ para $\\iota(a)$ en contextos de cadenas.",
+        "mean": "La inversa extrae el único símbolo de una cadena unitaria. La convención permite escribir $a\\in\\Sigma^*$ y $|a|=1$ sin repetir paréntesis, pero no autoriza confundir el símbolo con un lenguaje unitario $\\{a\\}$. Los tres niveles tienen tipos distintos.",
+        "when": "Al usar una letra como palabra, por ejemplo en concatenaciones o ER.",
         "cause": "Obs. 1.5",
         "which": "Conceptos básicos",
-        "where": "$a\\in\\Sigma$.",
-        "what": "Símbolo frente a cadena unitaria",
+        "where": "$a\\in\\Sigma$ y $(a)\\in\\Sigma^1$.",
+        "what": "Identificación convencional de un símbolo con la secuencia que tiene exactamente ese elemento.",
         "for": "Usar símbolos en operaciones sobre cadenas.",
         "why": "Una identificación biyectiva justifica la abreviación."
       },
-      "recap": "Identificación convencional $a\\leftrightarrow(a)\\in\\Sigma^1$."
+      "recap": "Identificación convencional $a\\leftrightarrow(a)\\in\\Sigma^1$.",
+      "edition": "extended"
     },
     {
       "id": "13",
@@ -315,18 +325,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x,y\\in\\Sigma^*$.",
-        "how": "$|xy|=|x|+|y|$.",
-        "mean": "La cantidad de posiciones de cada bloque se suma; $xy=\\varepsilon\\iff x=y=\\varepsilon$.",
-        "when": "Al medir una concatenación.",
+        "who": "Sean $x,y\\in\\Sigma^*$, con $\\Sigma$ alfabeto.",
+        "how": "$$\\boxed{\\forall x,y\\in\\Sigma^*:\\ |xy|=|x|+|y|}$$",
+        "mean": "Si x tiene m símbolos e y tiene n, el dominio de su concatenación es $[m+n]$ por definición. Por tanto la longitud es m+n. Esto prueba además que la longitud preserva la composición y el neutro, es decir, es un homomorfismo de monoides. En particular, $xy=\\varepsilon$ implica $x=y=\\varepsilon$.",
+        "when": "Al contar símbolos de bloques concatenados o acotar el consumo de entrada.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$x,y\\in\\Sigma^*$.",
-        "what": "Aditividad de longitud",
+        "where": "La longitud es una función hacia $(\\mathbb N,+,0)$.",
+        "what": "Ley que convierte concatenación de palabras en suma de sus longitudes.",
         "for": "Acotar consumos y tamaños.",
         "why": "Los dos intervalos de posiciones son disjuntos."
       },
-      "recap": "$|xy|=|x|+|y|$."
+      "recap": "$|xy|=|x|+|y|$.",
+      "edition": "extended"
     },
     {
       "id": "15",
@@ -338,18 +349,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x,y,z\\in\\Sigma^*$.",
-        "how": "$(xy)z=x(yz)$.",
-        "mean": "Ambos enumeran idénticas posiciones en idéntico orden.",
-        "when": "Al agrupar tres o más factores.",
+        "who": "Sean $x,y,z\\in\\Sigma^*$, con $\\Sigma$ alfabeto.",
+        "how": "$$\\boxed{\\forall x,y,z\\in\\Sigma^*:\\ (xy)z=x(yz)}$$",
+        "mean": "Demostración: sean $m=|x|,n=|y|,p=|z|$. Las dos palabras tienen longitud m+n+p. Para cada posición i, ambas contienen x(i) si $i\\le m$, y(i−m) si $m<i\\le m+n$, y z(i−m−n) en las restantes posiciones. Por extensionalidad son iguales. Podemos omitir paréntesis en productos finitos, pero no permutar factores.",
+        "when": "Al descomponer o reagrupar bloques en una demostración.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$x,y,z\\in\\Sigma^*$.",
-        "what": "Asociatividad de concatenación",
+        "where": "La concatenación es una operación binaria total sobre $\\Sigma^*$.",
+        "what": "Ley que garantiza independencia respecto del agrupamiento de concatenaciones, sin alterar el orden.",
         "for": "Omitir paréntesis en productos.",
         "why": "La secuencia resultante no depende de la agrupación."
       },
-      "recap": "$(xy)z=x(yz)$."
+      "recap": "$(xy)z=x(yz)$.",
+      "edition": "extended"
     },
     {
       "id": "16",
@@ -361,18 +373,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x\\in\\Sigma^*$.",
-        "how": "$\\varepsilon x=x\\varepsilon=x$.",
-        "mean": "Único neutro del producto; cero símbolos añadidos.",
-        "when": "Cuando se concatena un bloque sin símbolos.",
+        "who": "Sea $\\Sigma$ un alfabeto y $x\\in\\Sigma^*$.",
+        "how": "$$\\boxed{\\forall x\\in\\Sigma^*:\\ \\varepsilon x=x\\varepsilon=x}$$\nSi $e\\in\\Sigma^*$ es un neutro, necesariamente $e=\\varepsilon$.",
+        "mean": "La concatenación con una secuencia de longitud cero deja todas las posiciones sin modificar. Unicidad: si e es neutro, entonces $e\\varepsilon=\\varepsilon$ por su propiedad y $e\\varepsilon=e$ por la propiedad de ε, de donde e=ε. No es el lenguaje vacío; al pasar a conjuntos de cadenas, el neutro correspondiente es $\\{\\varepsilon\\}$.",
+        "when": "Al simplificar concatenaciones o establecer bases de recursión.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$x\\in\\Sigma^*$.",
-        "what": "Elemento neutro",
+        "where": "$\\varepsilon\\in\\Sigma^*$ es el neutro de la concatenación.",
+        "what": "Identidad bilateral de la concatenación de cadenas, única en su monoide.",
         "for": "Interpretar caminos de cero pasos.",
         "why": "No se incorporan posiciones nuevas."
       },
-      "recap": "$\\varepsilon x=x\\varepsilon=x$."
+      "recap": "$\\varepsilon x=x\\varepsilon=x$.",
+      "edition": "extended"
     },
     {
       "id": "17",
@@ -408,18 +421,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x\\in\\Sigma^*,n\\in\\mathbb N$.",
-        "how": "$x^0=\\varepsilon$, $x^{n+1}=x^nx$.",
-        "mean": "$x^n$ concatena $n$ copias, no multiplica símbolos.",
-        "when": "Cuando se repite un bloque un número fijado de veces.",
+        "who": "Sea $x\\in\\Sigma^*$ y $n\\in\\mathbb N$, para un alfabeto $\\Sigma$.",
+        "how": "$$\\boxed{x^0=\\varepsilon,\\qquad x^{n+1}=x^nx}$$\nEquivalentemente, $x^n$ es el producto de n copias de x.",
+        "mean": "La recursión sobre naturales define una palabra única para cada exponente. Por asociatividad, se puede añadir la copia a izquierda o derecha: ambas expresiones concatenan las mismas n+1 copias. El producto de cero factores es ε, incluso cuando x=ε. Si x es no vacía, sus potencias tienen longitudes distintas.",
+        "when": "Al expresar repeticiones exactas de bloques sin expandirlos.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$x\\in\\Sigma^*,n\\in\\mathbb N$.",
-        "what": "Potencia de una cadena",
+        "where": "Para cada x, la función potencia tiene tipo $\\mathbb N\\to\\Sigma^*$.",
+        "what": "Iteración finita de un mismo factor en el monoide de palabras.",
         "for": "Describir repeticiones.",
         "why": "El caso cero exige el neutro de concatenación."
       },
-      "recap": "$x^0=\\varepsilon$, $x^{n+1}=x^nx$."
+      "recap": "$x^0=\\varepsilon$, $x^{n+1}=x^nx$.",
+      "edition": "extended"
     },
     {
       "id": "19",
@@ -431,18 +445,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x\\in\\Sigma^*,m,n\\in\\mathbb N$.",
-        "how": "$x^mx^n=x^{m+n}$; $(x^m)^n=x^{mn}$; $|x^n|=n|x|$.",
-        "mean": "Inducción sobre el exponente. $(xy)^n=x^ny^n$ si $xy=yx$, no en general.",
-        "when": "Al comparar expresiones con potencias de una cadena.",
+        "who": "Sean $x\\in\\Sigma^*$ y $m,n\\in\\mathbb N$.",
+        "how": "$$\\boxed{\\begin{aligned}x^mx^n&=x^{m+n},\\\\(x^m)^n&=x^{mn},\\\\|x^n|&=n|x|.\\end{aligned}}$$\nSi x no es vacía, $x^m=x^n\\iff m=n$.",
+        "mean": "Prueba por inducción en n. La primera identidad parte de $x^mx^0=x^m$; el paso concatena x a ambos lados y usa asociatividad. Para la segunda, el paso multiplica por $x^m$ y aplica la primera. Para la longitud, el paso suma $|x|$. La última afirmación resulta de comparar longitudes positivas. No se deduce una ley $(xy)^n=x^ny^n$ para palabras arbitrarias.",
+        "when": "Al manipular expresiones de repetición y comparar exponentes.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$x\\in\\Sigma^*,m,n\\in\\mathbb N$.",
-        "what": "Leyes de potencias",
+        "where": "Potencias y productos se calculan en el monoide $(\\Sigma^*,\\circ,\\varepsilon)$.",
+        "what": "Identidades que gobiernan la composición, repetición y longitud de las potencias de una palabra.",
         "for": "Manipular repeticiones en bombeo.",
         "why": "La asociatividad permite contar las copias."
       },
-      "recap": "$x^mx^n=x^{m+n}$; $(x^m)^n=x^{mn}$; $|x^n|=n|x|$."
+      "recap": "$x^mx^n=x^{m+n}$; $(x^m)^n=x^{mn}$; $|x^n|=n|x|$.",
+      "edition": "extended"
     },
     {
       "id": "20",
@@ -454,18 +469,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x=a_1\\cdots a_n$.",
-        "how": "$x^R=a_n\\cdots a_1$, $\\varepsilon^R=\\varepsilon$.",
-        "mean": "Es una biyección involutiva sobre $\\Sigma^*$.",
-        "when": "Cuando se invierte el sentido de lectura.",
+        "who": "Sea $w=a_1\\cdots a_n\\in\\Sigma^n$, con $n\\in\\mathbb N$.",
+        "how": "$$\\boxed{w^R=a_n\\cdots a_1}$$\n$$\\varepsilon^R=\\varepsilon,\\qquad w^R(i)=w(n+1-i)\\ (i\\in[n]).$$",
+        "mean": "La reversa cambia únicamente el orden de los símbolos. La transformación de índices $i\\mapsto n+1-i$ es una biyección e involución de [n], lo cual preserva la longitud y permite recuperar w. Una palabra que coincide con su reversa se llama palíndromo.",
+        "when": "Al analizar restricciones simétricas o invertir el orden de lectura.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$x=a_1\\cdots a_n$.",
-        "what": "Reversa de cadena",
+        "where": "$(-)^R:\\Sigma^*\\to\\Sigma^*$ conserva cada capa $\\Sigma^n$.",
+        "what": "Transformación que invierte el orden de las posiciones de una secuencia.",
         "for": "Invertir orden de lectura.",
         "why": "Invertir dos veces recupera el orden inicial."
       },
-      "recap": "$x^R=a_n\\cdots a_1$, $\\varepsilon^R=\\varepsilon$."
+      "recap": "$x^R=a_n\\cdots a_1$, $\\varepsilon^R=\\varepsilon$.",
+      "edition": "extended"
     },
     {
       "id": "21",
@@ -477,18 +493,19 @@
       "chapter": "1",
       "section": "Operaciones sobre cadenas",
       "ontology": {
-        "who": "$x,y\\in\\Sigma^*$.",
-        "how": "$(x^R)^R=x$, $(xy)^R=y^Rx^R$, $|x^R|=|x|$, $(x^n)^R=(x^R)^n$.",
-        "mean": "Reversa invierte el orden de factores.",
-        "when": "Al invertir una secuencia de bloques.",
+        "who": "Sean $x,y\\in\\Sigma^*$ y $n\\in\\mathbb N$.",
+        "how": "$$\\boxed{\\begin{aligned}(x^R)^R&=x,\\\\(xy)^R&=y^Rx^R,\\\\|x^R|&=|x|,\\\\(x^n)^R&=(x^R)^n.\\end{aligned}}$$",
+        "mean": "Aplicar dos veces el índice inverso devuelve la posición original. En una concatenación, al recorrer desde el final aparecen primero los símbolos de y en orden inverso, y después los de x. De ahí la segunda ley. La última se deduce por inducción usando la ley del producto. La reversa es un antihomomorfismo involutivo, no un homomorfismo en general.",
+        "when": "Al invertir expresiones que contienen concatenaciones o potencias.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$x,y\\in\\Sigma^*$.",
-        "what": "Leyes de reversa",
+        "where": "La reversa es una biyección de $\\Sigma^*$ que invierte el orden de los productos.",
+        "what": "Identidades que caracterizan la reversa como transformación involutiva que invierte productos.",
         "for": "Transformar prefijos en sufijos.",
         "why": "El último factor pasa a ser el primero."
       },
-      "recap": "$(x^R)^R=x$, $(xy)^R=y^Rx^R$, $|x^R|=|x|$, $(x^n)^R=(x^R)^n$."
+      "recap": "$(x^R)^R=x$, $(xy)^R=y^Rx^R$, $|x^R|=|x|$, $(x^n)^R=(x^R)^n$.",
+      "edition": "extended"
     },
     {
       "id": "22",
@@ -500,18 +517,19 @@
       "chapter": "1",
       "section": "Relaciones entre cadenas",
       "ontology": {
-        "who": "$u,w\\in\\Sigma^*$.",
-        "how": "$u\\preceq_p w\\iff\\exists v:w=uv$.",
-        "mean": "$\\varepsilon$ y $w$ son prefijos de $w$; el sufijo complementario es único.",
-        "when": "Cuando un bloque empieza una cadena.",
+        "who": "Sean $u,w\\in\\Sigma^*$, para un alfabeto $\\Sigma$.",
+        "how": "$$\\boxed{u\\preceq_p w\\iff\\exists v\\in\\Sigma^*:\\ w=uv}$$\nEquivalentemente, $|u|\\le |w|$ y los primeros $|u|$ símbolos de w coinciden con u.",
+        "mean": "El testigo v es único si existe, porque es el sufijo que queda después de las primeras $|u|$ posiciones. La relación es reflexiva (v=ε), transitiva (concatenar testigos) y antisimétrica (las longitudes deben ser iguales en ambas direcciones), por tanto es un orden parcial. ε es su mínimo. Una palabra de longitud n tiene exactamente n+1 prefijos, uno por longitud.",
+        "when": "Al describir la parte consumida de una entrada o una condición inicial.",
         "cause": "Def. 1.19",
         "which": "Conceptos básicos",
-        "where": "$u,w\\in\\Sigma^*$.",
-        "what": "Prefijo",
+        "where": "$\\preceq_p\\subseteq\\Sigma^*\\times\\Sigma^*$ es una relación binaria.",
+        "what": "Relación de orden que compara una palabra con los bloques iniciales de otra.",
         "for": "Verificar transiciones aplicables.",
         "why": "La cancelación fija el resto pendiente."
       },
-      "recap": "$u\\preceq_p w\\iff\\exists v:w=uv$."
+      "recap": "$u\\preceq_p w\\iff\\exists v:w=uv$.",
+      "edition": "extended"
     },
     {
       "id": "23",
@@ -523,18 +541,19 @@
       "chapter": "1",
       "section": "Relaciones entre cadenas",
       "ontology": {
-        "who": "$u,w\\in\\Sigma^*$.",
-        "how": "$u\\prec_p w\\iff u\\preceq_p w\\land u\\ne w\\iff\\exists v\\in\\Sigma^+:w=uv$.",
-        "mean": "Equivale a prefijo con longitud estrictamente menor.",
-        "when": "Cuando el prefijo debe ser estrictamente más corto.",
+        "who": "Sean $u,w\\in\\Sigma^*$ y $\\preceq_p$ la relación de prefijo.",
+        "how": "$$\\boxed{\\begin{aligned}u\\prec_p w&\\iff u\\preceq_p w\\land u\\ne w\\\\&\\iff\\exists v\\in\\Sigma^+:\\ w=uv.\\end{aligned}}$$\n$$u\\prec_p w\\iff u\\preceq_p w\\land |u|<|w|.$$",
+        "mean": "El sufijo testigo tiene longitud $|w|-|u|$, por lo que ser no vacío equivale a desigualdad estricta de longitudes. La relación es irreflexiva y transitiva. Una palabra de longitud n tiene n prefijos propios. ε es prefijo propio de toda palabra no vacía, pero no de sí misma.",
+        "when": "Al expresar consumo estricto o estudiar códigos libres de prefijos.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$u,w\\in\\Sigma^*$.",
-        "what": "Prefijo propio",
+        "where": "$\\prec_p$ es la parte estricta del orden de prefijos.",
+        "what": "Relación de prefijo que excluye la igualdad de las palabras.",
         "for": "Distinguir avances estrictos.",
         "why": "El resto no vacío garantiza progreso."
       },
-      "recap": "$u\\prec_p w\\iff u\\preceq_p w\\land u\\ne w\\iff\\exists v\\in\\Sigma^+:w=uv$."
+      "recap": "$u\\prec_p w\\iff u\\preceq_p w\\land u\\ne w\\iff\\exists v\\in\\Sigma^+:w=uv$.",
+      "edition": "extended"
     },
     {
       "id": "24",
@@ -546,18 +565,19 @@
       "chapter": "1",
       "section": "Relaciones entre cadenas",
       "ontology": {
-        "who": "$u,w\\in\\Sigma^*$.",
-        "how": "$u\\preceq_s w\\iff\\exists v:w=vu$.",
-        "mean": "Para cada longitud $0\\le j\\le |w|$ existe exactamente un sufijo de longitud $j$.",
-        "when": "Cuando interesa la parte final de una cadena.",
+        "who": "Sean $u,w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{u\\preceq_s w\\iff\\exists v\\in\\Sigma^*:\\ w=vu}$$\n$$u\\preceq_s w\\iff u^R\\preceq_p w^R.$$",
+        "mean": "El testigo v es el prefijo de longitud $|w|-|u|$, único si existe. La segunda equivalencia resulta de invertir la igualdad $w=vu$ y usar que la reversa es involutiva. Por ello la relación de sufijos hereda las propiedades de orden parcial de los prefijos. Hay n+1 sufijos de una palabra de longitud n, incluido ε.",
+        "when": "Al describir la entrada pendiente de un autómata o una condición terminal.",
         "cause": "Def. 1.19",
         "which": "Conceptos básicos",
-        "where": "$u,w\\in\\Sigma^*$.",
-        "what": "Sufijo",
+        "where": "$\\preceq_s\\subseteq\\Sigma^*\\times\\Sigma^*$ es la relación de sufijo.",
+        "what": "Relación de orden que compara una palabra con los bloques finales de otra.",
         "for": "Representar entrada pendiente.",
         "why": "Cada longitud fija una única frontera de lectura."
       },
-      "recap": "$u\\preceq_s w\\iff\\exists v:w=vu$."
+      "recap": "$u\\preceq_s w\\iff\\exists v:w=vu$.",
+      "edition": "extended"
     },
     {
       "id": "25",
@@ -569,18 +589,19 @@
       "chapter": "1",
       "section": "Relaciones entre cadenas",
       "ontology": {
-        "who": "$u,w\\in\\Sigma^*$.",
-        "how": "$u\\prec_s w\\iff\\exists v\\in\\Sigma^+:w=vu$.",
-        "mean": "El sufijo propio es estrictamente más corto.",
-        "when": "Cuando se ha consumido una parte no vacía.",
+        "who": "Sean $u,w\\in\\Sigma^*$ y $\\preceq_s$ la relación de sufijo.",
+        "how": "$$\\boxed{\\begin{aligned}u\\prec_s w&\\iff u\\preceq_s w\\land u\\ne w\\\\&\\iff\\exists v\\in\\Sigma^+:\\ w=vu.\\end{aligned}}$$",
+        "mean": "Un sufijo es propio exactamente cuando el prefijo eliminado tiene longitud positiva. Esta relación es irreflexiva y transitiva por la relación de prefijos propios bajo reversa. Una palabra de longitud n tiene n sufijos propios. Un paso vacío de AFND no produce necesariamente un sufijo propio de la entrada pendiente.",
+        "when": "Al justificar disminución estricta de entrada restante o terminación.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$u,w\\in\\Sigma^*$.",
-        "what": "Sufijo propio",
+        "where": "$\\prec_s$ es la parte estricta de dicho orden parcial.",
+        "what": "Relación de sufijo que exige eliminar una parte inicial no vacía.",
         "for": "Controlar terminación por consumo.",
         "why": "La longitud disminuye estrictamente."
       },
-      "recap": "$u\\prec_s w\\iff\\exists v\\in\\Sigma^+:w=vu$."
+      "recap": "$u\\prec_s w\\iff\\exists v\\in\\Sigma^+:w=vu$.",
+      "edition": "extended"
     },
     {
       "id": "26",
@@ -592,18 +613,19 @@
       "chapter": "1",
       "section": "Relaciones entre cadenas",
       "ontology": {
-        "who": "$u,w\\in\\Sigma^*$.",
-        "how": "$u$ es subcadena de $w\\iff\\exists x,y:w=xuy$.",
-        "mean": "Los símbolos de la subcadena son contiguos; $\\varepsilon$ siempre es subcadena.",
-        "when": "Cuando interesa una ocurrencia contigua.",
+        "who": "Sean $u,w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{u\\text{ subcadena de }w\\iff\\exists x,y\\in\\Sigma^*:\\ w=xuy}$$\nSi $|u|=m$ y $|w|=n$, equivale a\n$$\\exists j\\in\\{0,\\ldots,n-m\\}:\\ \\forall i\\in[m],\\ u(i)=w(j+i),$$\ninterpretando el conjunto de posiciones como vacío si m>n.",
+        "mean": "Una ocurrencia es un bloque contiguo. El mismo u puede ocurrir en diferentes posiciones; por ello los testigos x,y no tienen por qué ser únicos. Prefijos y sufijos son casos particulares (x=ε o y=ε). La relación es reflexiva y transitiva; si dos palabras son subcadenas mutuas, tienen igual longitud y coinciden, por lo que es antisimétrica. ε es subcadena de toda palabra.",
+        "when": "Al detectar patrones contiguos o analizar factores de una palabra.",
         "cause": "Def. 1.19",
         "which": "Conceptos básicos",
-        "where": "$u,w\\in\\Sigma^*$.",
-        "what": "Subcadena",
+        "where": "La relación de subcadena es un subconjunto de $\\Sigma^*\\times\\Sigma^*$.",
+        "what": "Relación de aparición contigua de una palabra dentro de otra.",
         "for": "Detectar ocurrencias de patrones.",
         "why": "La factorización separa contexto izquierdo y derecho."
       },
-      "recap": "$u$ es subcadena de $w\\iff\\exists x,y:w=xuy$."
+      "recap": "$u$ es subcadena de $w\\iff\\exists x,y:w=xuy$.",
+      "edition": "extended"
     },
     {
       "id": "27",
@@ -615,18 +637,19 @@
       "chapter": "1",
       "section": "Relaciones entre cadenas",
       "ontology": {
-        "who": "$u,w\\in\\Sigma^*$.",
-        "how": "$w=xuy$ con $|x|+|y|>0$.",
-        "mean": "Equivale a subcadena distinta de $w$.",
-        "when": "Cuando se excluye la cadena completa.",
+        "who": "Sean $u,w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{u\\text{ subcadena propia de }w\\iff\\exists x,y\\in\\Sigma^*:\\ w=xuy,\\ |x|+|y|>0}$$\nEquivalentemente, u es subcadena y $|u|<|w|$.",
+        "mean": "La igualdad de longitudes de w y u fuerza x=y=ε; en ese caso u=w. Exigir al menos un símbolo fuera de u excluye precisamente este caso. No se exige que ambos extremos sean no vacíos: un prefijo propio o un sufijo propio también es una subcadena propia.",
+        "when": "Al analizar componentes estrictamente menores de una palabra.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$u,w\\in\\Sigma^*$.",
-        "what": "Subcadena propia",
+        "where": "Parte estricta del orden parcial de subcadenas.",
+        "what": "Aparición contigua que no ocupa la totalidad de la palabra que la contiene.",
         "for": "Razonar sobre factores más cortos.",
         "why": "Alguno de los contextos debe ser no vacío."
       },
-      "recap": "$w=xuy$ con $|x|+|y|>0$."
+      "recap": "$w=xuy$ con $|x|+|y|>0$.",
+      "edition": "extended"
     },
     {
       "id": "28",
@@ -638,18 +661,19 @@
       "chapter": "1",
       "section": "Relaciones entre cadenas",
       "ontology": {
-        "who": "$w=a_1\\cdots a_n$, $u=b_1\\cdots b_m$.",
-        "how": "$u$ subsecuencia de $w\\iff\\exists 1\\le i_1<\\cdots<i_m\\le n:\\ b_j=a_{i_j}$.",
-        "mean": "Permite saltar posiciones; toda subcadena es subsecuencia, no al revés.",
-        "when": "Cuando se permiten saltos entre símbolos.",
+        "who": "Sean $u=b_1\\cdots b_m$ y $w=a_1\\cdots a_n$, con m,n naturales.",
+        "how": "$$\\boxed{u\\preceq_{\\mathrm{subseq}}w\\iff\\exists i_1,\\ldots,i_m:\\ 1\\le i_1<\\cdots<i_m\\le n,\\ \\forall j\\in[m],\\ b_j=a_{i_j}}$$\nPara m=0 se admite la elección vacía de índices.",
+        "mean": "La subsecuencia conserva el orden relativo pero permite omitir símbolos intermedios. Toda subcadena es subsecuencia, pero no al revés: ac es subsecuencia de abc, no subcadena. La relación es un orden parcial: identidad de índices, composición de inyecciones crecientes y, en el caso de longitudes iguales, una inyección creciente de [n] en [n] es la identidad.",
+        "when": "Al comparar palabras permitiendo eliminar símbolos sin reordenar los restantes.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$w=a_1\\cdots a_n$, $u=b_1\\cdots b_m$.",
-        "what": "Subsecuencia",
+        "where": "Una subsecuencia viene dada por una inyección estrictamente creciente $[m]\\to[n]$.",
+        "what": "Relación de aparición mediante selección ordenada, sin exigir contigüidad.",
         "for": "Eliminar símbolos preservando orden.",
         "why": "Los índices crecientes preservan orden, no contigüidad."
       },
-      "recap": "$u$ subsecuencia de $w\\iff\\exists 1\\le i_1<\\cdots<i_m\\le n:\\ b_j=a_{i_j}$."
+      "recap": "$u$ subsecuencia de $w\\iff\\exists 1\\le i_1<\\cdots<i_m\\le n:\\ b_j=a_{i_j}$.",
+      "edition": "extended"
     },
     {
       "id": "29",
@@ -661,7 +685,7 @@
       "chapter": "1",
       "section": "Lenguajes y cardinalidad",
       "ontology": {
-        "who": "Sea $\\Sigma$ un alfabeto fijo, $w\\in\\Sigma^*$ y $L$ un conjunto.",
+        "who": "Sea $\\Sigma$ un alfabeto fijo, $w\\in\\Sigma^*$ y $L$ un conjunto. Para comparar lenguajes, sean también $L_1,L_2\\subseteq\\Sigma^*$.",
         "how": "Para todo conjunto $L$:\n$$\\boxed{L\\text{ es lenguaje sobre }\\Sigma\\iff L\\subseteq\\Sigma^*}$$\nEquivalentemente,\n$$L\\in\\mathcal P(\\Sigma^*)\\iff\\forall w\\in L:\\ w\\in\\Sigma^*.$$\nEn particular:\n$$\\varnothing,\\ \\{\\varepsilon\\},\\ \\Sigma^*\\in\\mathcal P(\\Sigma^*).$$",
         "mean": "Un lenguaje es una colección de cadenas, no una secuencia de símbolos. Su definición extensional no exige que sea finito, que posea una descripción finita ni que la pertenencia sea decidible.\n\nSe debe distinguir $w\\in L$ de $L\\subseteq\\Sigma^*$. La cadena vacía $\\varepsilon$ no es el lenguaje vacío $\\varnothing$; el lenguaje $\\{\\varepsilon\\}$ posee exactamente un elemento. La elección de $\\Sigma$ fija el universo y, en particular, el complemento de un lenguaje.\n\nPor extensionalidad, dos lenguajes sobre el mismo alfabeto son iguales si y solo si toda cadena pertenece a ambos o a ninguno:\n$$L_1=L_2\\iff\\forall w\\in\\Sigma^*:\\ (w\\in L_1\\iff w\\in L_2).$$",
         "when": "Al representar un problema de decisión como un conjunto de instancias positivas.",
@@ -685,18 +709,19 @@
       "chapter": "1",
       "section": "Lenguajes y cardinalidad",
       "ontology": {
-        "who": "$\\Sigma$ fijo.",
-        "how": "$\\mathcal P(\\Sigma^*)$; una clase de lenguajes es $\\mathcal C\\subseteq\\mathcal P(\\Sigma^*)$.",
-        "mean": "$w\\in L$ y $L\\in\\mathcal C$ pertenecen a niveles distintos.",
-        "when": "Al clasificar lenguajes, no palabras.",
+        "who": "Sea $\\Sigma$ un alfabeto fijo y $L\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{\\mathcal U_\\Sigma=\\mathcal P(\\Sigma^*)}$$\n$$L\\in\\mathcal U_\\Sigma\\iff L\\subseteq\\Sigma^*,$$\n$$\\mathcal C\\text{ clase de lenguajes sobre }\\Sigma\\iff\\mathcal C\\subseteq\\mathcal U_\\Sigma.$$",
+        "mean": "Hay tres niveles: palabra w, lenguaje L, clase $\\mathcal C$. Una cadena puede pertenecer a un lenguaje y este a una clase. La inclusión entre clases compara capacidades expresivas; la inclusión entre lenguajes compara palabras. Por ejemplo, REG es una clase, no un lenguaje sobre Σ salvo que se establezca una codificación adicional de sus elementos.",
+        "when": "Al comparar clases descriptivas o interpretar inclusiones de lenguajes.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ fijo.",
-        "what": "Universo de lenguajes",
+        "where": "$\\mathcal P(\\Sigma^*)$ contiene lenguajes; $\\mathcal P(\\mathcal P(\\Sigma^*))$ contiene clases de lenguajes.",
+        "what": "Espacio conjuntista de todos los lenguajes posibles sobre un mismo alfabeto.",
         "for": "Comparar capacidades expresivas.",
         "why": "El conjunto potencia eleva un nivel de abstracción."
       },
-      "recap": "$\\mathcal P(\\Sigma^*)$; una clase de lenguajes es $\\mathcal C\\subseteq\\mathcal P(\\Sigma^*)$."
+      "recap": "$\\mathcal P(\\Sigma^*)$; una clase de lenguajes es $\\mathcal C\\subseteq\\mathcal P(\\Sigma^*)$.",
+      "edition": "extended"
     },
     {
       "id": "31",
@@ -708,18 +733,19 @@
       "chapter": "1",
       "section": "Lenguajes y cardinalidad",
       "ontology": {
-        "who": "$\\Sigma$ finito no vacío.",
-        "how": "$|\\Sigma^*|=\\aleph_0$.",
-        "mean": "Enumerar por longitud y luego por un orden lexicográfico fijo; $a^n$ da inyección de $\\mathbb N$.",
-        "when": "Para un alfabeto finito no vacío.",
+        "who": "Sea $\\Sigma$ un alfabeto finito no vacío, $k=|\\Sigma|$.",
+        "how": "$$\\boxed{0<|\\Sigma|<\\infty\\Rightarrow|\\Sigma^*|=\\aleph_0}$$",
+        "mean": "Demostración: cada capa posee $k^n$ elementos, por tanto es finita. Fijando un orden en los k símbolos, podemos enumerar las cadenas por longitud creciente y, dentro de cada longitud, lexicográficamente. Esto proporciona una enumeración sin repeticiones. Además, para un símbolo a fijo, $n\\mapsto a^n$ es una inyección de $\\mathbb N$ en $\\Sigma^*$. Así, por Cantor–Bernstein, ambas cardinalidades son iguales. Todo lenguaje es a lo sumo numerable, no necesariamente infinito.",
+        "when": "Al enumerar palabras, programas o descripciones finitas.",
         "cause": "Obs. 1.6",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ finito no vacío.",
-        "what": "Numerabilidad de cadenas",
+        "where": "$\\Sigma^*=\\bigcup_{n\\in\\mathbb N}\\Sigma^n$.",
+        "what": "Resultado cardinal que permite enumerar sin repeticiones todas las palabras finitas.",
         "for": "Enumerar entradas y descripciones.",
         "why": "El orden por longitud da una enumeración exhaustiva."
       },
-      "recap": "$|\\Sigma^*|=\\aleph_0$."
+      "recap": "$|\\Sigma^*|=\\aleph_0$.",
+      "edition": "extended"
     },
     {
       "id": "32",
@@ -731,18 +757,19 @@
       "chapter": "1",
       "section": "Lenguajes y cardinalidad",
       "ontology": {
-        "who": "$\\Sigma$ fijo.",
-        "how": "$|\\mathcal P(\\Sigma^*)|=2^{\\aleph_0}>\\aleph_0$.",
-        "mean": "Si $w_i$ enumera cadenas y $L_i$ lenguajes, $D=\\{w_i:w_i\\notin L_i\\}$ difiere de cada $L_i$.",
-        "when": "Al comparar todas las partes con las cadenas.",
+        "who": "Sea $\\Sigma$ un alfabeto finito no vacío y $(w_i)_{i\\in\\mathbb N}$ una enumeración sin repeticiones de $\\Sigma^*$.",
+        "how": "$$\\boxed{|\\mathcal P(\\Sigma^*)|=2^{\\aleph_0}>\\aleph_0}$$",
+        "mean": "Demostración diagonal: supongamos que $(L_i)_{i\\in\\mathbb N}$ enumera todos los lenguajes. Definimos\n$$D=\\{w_i:w_i\\notin L_i\\}.$$\nD es un lenguaje, pero para cada i difiere de $L_i$ en la pertenencia de $w_i$. Luego no aparece en la supuesta enumeración: contradicción. La igualdad de cardinal con $2^{\\aleph_0}$ se obtiene por la biyección entre subconjuntos de un conjunto numerable y secuencias booleanas infinitas. No confundir la cardinalidad de cada lenguaje con la cantidad de lenguajes posibles.",
+        "when": "Al justificar límites de los sistemas de descripción por cardinalidad.",
         "cause": "Obs. 1.6; Teo. 1.2",
         "which": "Conceptos básicos",
-        "where": "$\\Sigma$ fijo.",
-        "what": "No numerabilidad de lenguajes",
+        "where": "Los lenguajes pertenecen a $\\mathcal P(\\Sigma^*)$.",
+        "what": "Separación cardinal entre el universo de palabras y el de sus posibles subconjuntos.",
         "for": "Demostrar límites de la descripción finita.",
         "why": "La diagonal contradice cualquier enumeración completa."
       },
-      "recap": "$|\\mathcal P(\\Sigma^*)|=2^{\\aleph_0}>\\aleph_0$."
+      "recap": "$|\\mathcal P(\\Sigma^*)|=2^{\\aleph_0}>\\aleph_0$.",
+      "edition": "extended"
     },
     {
       "id": "33",
@@ -778,18 +805,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B\\subseteq\\Sigma^*$.",
-        "how": "$AB:=A\\circ B$.",
-        "mean": "El producto de lenguajes no es cartesiano ni intersección; sus elementos son cadenas.",
-        "when": "Al abreviar productos de lenguajes.",
+        "who": "Sean $A,B\\subseteq\\Sigma^*$, con $\\Sigma$ fijo.",
+        "how": "$$\\boxed{AB:=A\\circ B=\\{xy:x\\in A,\\ y\\in B\\}}$$",
+        "mean": "La yuxtaposición de lenguajes denota su concatenación, no intersección, producto cartesiano ni multiplicación numérica. El tipo de los operandos distingue $xy$ (palabras) de AB (lenguajes). La asociatividad permite escribir ABC sin paréntesis.",
+        "when": "Al abreviar productos en fórmulas de lenguajes y semántica de ER.",
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
-        "where": "$A,B\\subseteq\\Sigma^*$.",
-        "what": "Yuxtaposición de lenguajes",
+        "where": "$AB\\in\\mathcal P(\\Sigma^*)$.",
+        "what": "Abreviatura del producto de lenguajes inducido por concatenación de palabras.",
         "for": "Abreviar fórmulas de concatenación.",
         "why": "El resultado sigue siendo conjunto de cadenas."
       },
-      "recap": "$AB:=A\\circ B$."
+      "recap": "$AB:=A\\circ B$.",
+      "edition": "extended"
     },
     {
       "id": "35",
@@ -801,18 +829,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B,C\\subseteq\\Sigma^*$.",
-        "how": "$(AB)C=A(BC)$.",
-        "mean": "Expandiendo pertenencia, ambos lados contienen exactamente $xyz$ con $x\\in A,y\\in B,z\\in C$.",
-        "when": "Al agrupar tres lenguajes.",
+        "who": "Sean $A,B,C\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{\\forall A,B,C\\subseteq\\Sigma^*:\\ (AB)C=A(BC)}$$",
+        "mean": "Por doble pertenencia, para cualquier w:\n$$w\\in(AB)C\\iff\\exists a\\in A,b\\in B,c\\in C:\\ w=(ab)c.$$\nLa asociatividad de cadenas transforma esta igualdad en $w=a(bc)$, equivalente a $w\\in A(BC)$. Extensionalidad da el resultado. No se exige que los lenguajes sean finitos ni no vacíos.",
+        "when": "Al reagrupar factores de un producto de lenguajes.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A,B,C\\subseteq\\Sigma^*$.",
-        "what": "Asociatividad de lenguajes",
+        "where": "La concatenación es una operación binaria en $\\mathcal P(\\Sigma^*)$.",
+        "what": "Independencia del agrupamiento de productos de lenguajes, heredada de las cadenas.",
         "for": "Agrupar factores libremente.",
         "why": "La asociatividad de cadenas se eleva a conjuntos."
       },
-      "recap": "$(AB)C=A(BC)$."
+      "recap": "$(AB)C=A(BC)$.",
+      "edition": "extended"
     },
     {
       "id": "36",
@@ -824,18 +853,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A\\subseteq\\Sigma^*$.",
-        "how": "$A\\{\\varepsilon\\}=\\{\\varepsilon\\}A=A$.",
-        "mean": "La neutralidad de la cadena vacía se transporta a su singleton.",
-        "when": "Cuando un factor solo contiene la cadena vacía.",
+        "who": "Sea $A\\subseteq\\Sigma^*$; $\\varepsilon$ es la cadena vacía.",
+        "how": "$$\\boxed{A\\{\\varepsilon\\}=\\{\\varepsilon\\}A=A}$$",
+        "mean": "Cada elemento del producto derecho tiene forma $a\\varepsilon=a$ con a en A y viceversa. Análogamente a izquierda. El neutro es único, por la ley general de monoides. Esta propiedad justifica $L^0=\\{\\varepsilon\\}$; no se puede usar el conjunto vacío como potencia cero.",
+        "when": "Al simplificar productos o definir la potencia cero de un lenguaje.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A\\subseteq\\Sigma^*$.",
-        "what": "Neutro de concatenación de lenguajes",
+        "where": "El neutro en $\\mathcal P(\\Sigma^*)$ es un lenguaje unitario.",
+        "what": "Identidad bilateral de la concatenación al nivel de conjuntos de palabras.",
         "for": "Tratar potencia cero.",
         "why": "La neutralidad vale para cada elemento."
       },
-      "recap": "$A\\{\\varepsilon\\}=\\{\\varepsilon\\}A=A$."
+      "recap": "$A\\{\\varepsilon\\}=\\{\\varepsilon\\}A=A$.",
+      "edition": "extended"
     },
     {
       "id": "37",
@@ -847,18 +877,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A\\subseteq\\Sigma^*$.",
-        "how": "$A\\varnothing=\\varnothing A=\\varnothing$.",
-        "mean": "No existe el par de factores requerido por la pertenencia.",
-        "when": "Cuando algún factor no tiene elementos.",
+        "who": "Sea $A\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{A\\varnothing=\\varnothing A=\\varnothing}$$",
+        "mean": "Si existiera una palabra en $A\\varnothing$, debería haber un testigo en el conjunto vacío, imposible. Lo mismo para el otro orden. Además, $AB=\\varnothing$ si y solo si A o B es vacío: si ambos son no vacíos, elegir una palabra de cada uno produce un elemento del producto.",
+        "when": "Al simplificar una ER con un factor que denota el lenguaje vacío.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A\\subseteq\\Sigma^*$.",
-        "what": "Absorbente de concatenación",
+        "where": "$\\varnothing\\in\\mathcal P(\\Sigma^*)$ es absorbente del producto.",
+        "what": "Ley que convierte en vacío todo producto con un factor sin elementos.",
         "for": "Detectar productos vacíos.",
         "why": "No existe testigo de concatenación."
       },
-      "recap": "$A\\varnothing=\\varnothing A=\\varnothing$."
+      "recap": "$A\\varnothing=\\varnothing A=\\varnothing$.",
+      "edition": "extended"
     },
     {
       "id": "38",
@@ -870,18 +901,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B\\subseteq\\Sigma^*$.",
-        "how": "En general $AB\\ne BA$; la concatenación es conmutativa para todos los lenguajes sobre $\\Sigma$ si y solo si $|\\Sigma|=1$.",
-        "mean": "Con dos símbolos distintos $\\{a\\}\\{b\\}\\ne\\{b\\}\\{a\\}$; sobre alfabeto unitario la suma de longitudes conmuta.",
-        "when": "Al decidir si se pueden permutar factores.",
+        "who": "Sea $\\Sigma$ un alfabeto; $A,B\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{(\\forall A,B\\subseteq\\Sigma^*:\\ AB=BA)\\iff|\\Sigma|=1}$$",
+        "mean": "Si Σ contiene dos símbolos distintos a,b, tomar A={a}, B={b} produce AB={ab} y BA={ba}, distintos. Si Σ={a}, cualesquiera palabras son potencias de a y concatenarlas suma exponentes, de manera conmutativa. Por tanto cada elemento de AB pertenece a BA y recíprocamente. Que la operación no sea conmutativa en general no impide que ciertos pares sí conmuten.",
+        "when": "Al comprobar si es válido permutar factores en una identidad.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A,B\\subseteq\\Sigma^*$.",
-        "what": "No conmutatividad",
+        "where": "La pregunta es si el monoide de lenguajes es conmutativo.",
+        "what": "Caracterización de los alfabetos sobre los cuales es posible permutar cualquier par de factores de lenguajes.",
         "for": "No permutar factores sin justificación.",
         "why": "Con dos símbolos el orden puede cambiar la palabra."
       },
-      "recap": "En general $AB\\ne BA$; la concatenación es conmutativa para todos los lenguajes sobre $\\Sigma$ si y solo si $|\\Sigma|=1$."
+      "recap": "En general $AB\\ne BA$; la concatenación es conmutativa para todos los lenguajes sobre $\\Sigma$ si y solo si $|\\Sigma|=1$.",
+      "edition": "extended"
     },
     {
       "id": "39",
@@ -893,18 +925,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B\\subseteq\\Sigma^*$.",
-        "how": "$A\\cup B\\subseteq\\Sigma^*$; $w\\in A\\cup B\\iff w\\in A\\lor w\\in B$.",
-        "mean": "También vale para uniones arbitrarias, incluida la vacía. No implica que una subclase sea cerrada.",
-        "when": "Al expresar una disyunción de restricciones.",
+        "who": "Sean $A,B\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{w\\in A\\cup B\\iff w\\in A\\lor w\\in B}$$\n$$\\forall A,B\\subseteq\\Sigma^*:\\ A\\cup B\\subseteq\\Sigma^*.$$",
+        "mean": "Todo elemento de la unión pertenece al menos a uno de los operandos, por lo que es una cadena sobre Σ. La misma prueba sirve para una unión arbitraria de lenguajes sobre un universo fijo, incluida la unión vacía. Esta clausura del universo no implica clausura de cada subclase (por ejemplo, REG no es cerrada bajo uniones arbitrarias).",
+        "when": "Al modelar alternativas o disyunción entre condiciones de pertenencia.",
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
-        "where": "$A,B\\subseteq\\Sigma^*$.",
-        "what": "Clausura bajo unión",
+        "where": "$\\cup:\\mathcal P(\\Sigma^*)^2\\to\\mathcal P(\\Sigma^*)$.",
+        "what": "Clausura conjuntista que reúne palabras admitidas por al menos una condición.",
         "for": "Combinar alternativas.",
         "why": "La unión no requiere satisfacer todas las condiciones."
       },
-      "recap": "$A\\cup B\\subseteq\\Sigma^*$; $w\\in A\\cup B\\iff w\\in A\\lor w\\in B$."
+      "recap": "$A\\cup B\\subseteq\\Sigma^*$; $w\\in A\\cup B\\iff w\\in A\\lor w\\in B$.",
+      "edition": "extended"
     },
     {
       "id": "40",
@@ -916,18 +949,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B\\subseteq\\Sigma^*$.",
-        "how": "$A\\cap B\\subseteq\\Sigma^*$; $w\\in A\\cap B\\iff w\\in A\\land w\\in B$.",
-        "mean": "Intersección vacía de familias se interpreta como $\\Sigma^*$ en este universo.",
-        "when": "Al exigir varias restricciones simultáneas.",
+        "who": "Sean $A,B\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{w\\in A\\cap B\\iff w\\in A\\land w\\in B}$$\n$$\\forall A,B\\subseteq\\Sigma^*:\\ A\\cap B\\subseteq\\Sigma^*.$$",
+        "mean": "La intersección exige que una misma palabra cumpla ambas condiciones. Como $A\\cap B\\subseteq A$, el resultado es lenguaje. Para familias arbitrarias no vacías vale el mismo argumento; para la familia vacía, dentro del universo fijo se define su intersección como $\\Sigma^*$.",
+        "when": "Al imponer simultáneamente varias restricciones de pertenencia.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A,B\\subseteq\\Sigma^*$.",
-        "what": "Clausura bajo intersección",
+        "where": "$\\cap:\\mathcal P(\\Sigma^*)^2\\to\\mathcal P(\\Sigma^*)$.",
+        "what": "Clausura conjuntista que conserva exactamente las palabras compartidas por las condiciones.",
         "for": "Combinar restricciones simultáneas.",
         "why": "La intersección exige todas las condiciones."
       },
-      "recap": "$A\\cap B\\subseteq\\Sigma^*$; $w\\in A\\cap B\\iff w\\in A\\land w\\in B$."
+      "recap": "$A\\cap B\\subseteq\\Sigma^*$; $w\\in A\\cap B\\iff w\\in A\\land w\\in B$.",
+      "edition": "extended"
     },
     {
       "id": "41",
@@ -939,18 +973,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "$L^c=\\Sigma^*\\setminus L$; $w\\in L^c\\iff w\\notin L$ para $w\\in\\Sigma^*$.",
-        "mean": "Depende del alfabeto ambiente; $(L^c)^c=L$.",
-        "when": "Con universo de cadenas fijo.",
+        "who": "Sea $\\Sigma$ un alfabeto fijo y $L\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{L^c=\\Sigma^*\\setminus L}$$\n$$\\forall w\\in\\Sigma^*:\\ w\\in L^c\\iff w\\notin L.$$\n$$L\\cup L^c=\\Sigma^*,\\quad L\\cap L^c=\\varnothing,\\quad (L^c)^c=L.$$",
+        "mean": "Complementar invierte el valor de la pertenencia dentro del universo fijado, no fuera de él. Si se cambia el alfabeto, puede cambiar el complemento de un mismo conjunto L. La doble complementación recupera L por extensionalidad. En modelos determinísticos completos, invertir la condición final permite construir el complemento; en AFND eso no es válido en general.",
+        "when": "Al negar un predicado sobre palabras o transformar una meta de universalidad en vaciedad.",
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "Complemento de lenguaje",
+        "where": "$(-)^c:\\mathcal P(\\Sigma^*)\\to\\mathcal P(\\Sigma^*)$.",
+        "what": "Operación que selecciona las palabras excluidas de un lenguaje dentro de un universo fijo.",
         "for": "Negar pertenencia.",
         "why": "La negación necesita un universo ambiente."
       },
-      "recap": "$L^c=\\Sigma^*\\setminus L$; $w\\in L^c\\iff w\\notin L$ para $w\\in\\Sigma^*$."
+      "recap": "$L^c=\\Sigma^*\\setminus L$; $w\\in L^c\\iff w\\notin L$ para $w\\in\\Sigma^*$.",
+      "edition": "extended"
     },
     {
       "id": "42",
@@ -962,18 +997,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B\\subseteq\\Sigma^*$.",
-        "how": "$A\\setminus B=A\\cap B^c$; $A\\subseteq B\\iff A\\setminus B=\\varnothing$.",
-        "mean": "No conmutativa. Diferencia simétrica: $(A\\setminus B)\\cup(B\\setminus A)$.",
-        "when": "Cuando se excluyen elementos de un lenguaje.",
+        "who": "Sean $A,B\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{A\\setminus B=\\{w\\in A:w\\notin B\\}=A\\cap B^c}$$\n$$A\\subseteq B\\iff A\\setminus B=\\varnothing.$$",
+        "mean": "La diferencia es asimétrica: conserva las palabras de A excluidas por B. La equivalencia de inclusión se prueba observando que una violación de $A\\subseteq B$ es exactamente un elemento de $A\\setminus B$. La igualdad de lenguajes equivale a la vaciedad de ambas diferencias.",
+        "when": "Al demostrar inclusión mediante ausencia de contraejemplos.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A,B\\subseteq\\Sigma^*$.",
-        "what": "Diferencia de lenguajes",
+        "where": "$\\setminus:\\mathcal P(\\Sigma^*)^2\\to\\mathcal P(\\Sigma^*)$.",
+        "what": "Operación asimétrica de exclusión de elementos de un lenguaje respecto de otro.",
         "for": "Reducir inclusión y equivalencia a vaciedad.",
         "why": "La diferencia equivale a conjunción con negación."
       },
-      "recap": "$A\\setminus B=A\\cap B^c$; $A\\subseteq B\\iff A\\setminus B=\\varnothing$."
+      "recap": "$A\\setminus B=A\\cap B^c$; $A\\subseteq B\\iff A\\setminus B=\\varnothing$.",
+      "edition": "extended"
     },
     {
       "id": "43",
@@ -985,18 +1021,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B_i,C\\subseteq\\Sigma^*$.",
-        "how": "$A(\\bigcup_i B_i)=\\bigcup_i AB_i$; $(\\bigcup_i B_i)A=\\bigcup_i B_iA$. $A(B\\cap C)\\subseteq AB\\cap AC$; igualdad para todos $B,C$ sii $A$ no tiene dos elementos distintos comparables por prefijo. Dual para $(B\\cap C)A$ y sufijos.",
-        "mean": "Si dos factorizaciones de una misma cadena tienen primeros factores en $A$, estos son comparables por prefijo. Sin comparabilidad propia deben coincidir; cancelación da el segundo factor común. Si $u,uv\\in A$, $v\\ne\\varepsilon$, elegir $B=\\{v\\}, C=\\{\\varepsilon\\}$ refuta igualdad.",
-        "when": "Al distribuir producto sobre operaciones de conjuntos.",
+        "who": "Sea $\\Sigma$ un alfabeto, A,B,C lenguajes y $(B_i)_{i\\in I}$ una familia de lenguajes sobre Σ.",
+        "how": "$$\\boxed{A(\\bigcup_{i\\in I}B_i)=\\bigcup_{i\\in I}AB_i}$$\n$$\\boxed{(\\bigcup_{i\\in I}B_i)A=\\bigcup_{i\\in I}B_iA}$$\n$$A(B\\cap C)\\subseteq AB\\cap AC.$$\nLa última inclusión es igualdad para todos B,C si y solo si A es libre de prefijos propios. Para producto a derecha, la condición dual es libertad de sufijos propios.",
+        "mean": "Un testigo de pertenencia al producto con la unión consiste en una palabra a de A y una palabra b perteneciente a algún $B_i$; intercambiar los cuantificadores existenciales prueba la primera igualdad, incluida I vacío. La segunda es simétrica.\n\nEn la intersección, una factorización común prueba la inclusión. Para la igualdad inversa, si w=ab=a'c con a,a' en A, ambos son prefijos de w. La libertad de prefijos fuerza a=a'; cancelación de cadenas da b=c. Si A no es libre de prefijos, existen a y av en A con v no vacía. Tomar B={v}, C={ε}: av pertenece a ambos productos, pero la intersección de B,C es vacía. El caso derecho se obtiene por reversa.",
+        "when": "Al distribuir concatenación y comprobar cuándo se puede recuperar un testigo común.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A,B_i,C\\subseteq\\Sigma^*$.",
-        "what": "Distributividad de concatenación",
+        "where": "Los productos y operaciones de conjunto actúan en $\\mathcal P(\\Sigma^*)$.",
+        "what": "Leyes que relacionan concatenación con uniones e intersecciones, distinguiendo igualdades de inclusiones.",
         "for": "Distribuir uniones; justificar intersección con cautela.",
         "why": "La existencia distribuye sobre disyunción; para conjunción se requiere un testigo común."
       },
-      "recap": "$A(\\bigcup_i B_i)=\\bigcup_i AB_i$; $(\\bigcup_i B_i)A=\\bigcup_i B_iA$. $A(B\\cap C)\\subseteq AB\\cap AC$; igualdad para todos $B,C$ sii $A$ no tiene dos elementos distintos comparables por prefijo. Dual para $(B\\cap C)A$ y sufijos."
+      "recap": "$A(\\bigcup_i B_i)=\\bigcup_i AB_i$; $(\\bigcup_i B_i)A=\\bigcup_i B_iA$. $A(B\\cap C)\\subseteq AB\\cap AC$; igualdad para todos $B,C$ sii $A$ no tiene dos elementos distintos comparables por prefijo. Dual para $(B\\cap C)A$ y sufijos.",
+      "edition": "extended"
     },
     {
       "id": "44",
@@ -1008,18 +1045,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$A,B,C,D\\subseteq\\Sigma^*$.",
-        "how": "$A\\subseteq B\\land C\\subseteq D\\Rightarrow AC\\subseteq BD$. Si $C\\ne\\varnothing$ es libre de sufijos propios, $AC\\subseteq BC\\Rightarrow A\\subseteq B$; dual para factor izquierdo libre de prefijos propios.",
-        "mean": "La concatenación preserva inclusión; no la refleja en general. Un singleton fijo permite cancelación.",
-        "when": "Al comparar productos por inclusión.",
+        "who": "Sean $A,B,C,D\\subseteq\\Sigma^*$.",
+        "how": "$$\\boxed{A\\subseteq B\\land C\\subseteq D\\Rightarrow AC\\subseteq BD}$$\nSi $C\\ne\\varnothing$ es libre de sufijos propios,\n$$AC\\subseteq BC\\Rightarrow A\\subseteq B.$$\nSi $C\\ne\\varnothing$ es libre de prefijos propios,\n$$CA\\subseteq CB\\Rightarrow A\\subseteq B.$$",
+        "mean": "Monotonía: cada producto de testigos de A y C también es producto de testigos de B y D.\n\nPara reflexión de inclusión a derecha, fijar $c\\in C$. Si $a\\in A$, ac pertenece a BC, luego ac=bc' para ciertos $b\\in B,c'\\in C$. Ambos c,c' son sufijos comparables de la misma palabra. La condición fuerza c=c', luego a=b por cancelación de cadenas. El caso izquierdo es dual. Si C es vacío no se puede reflejar inclusión. Sin la condición, por ejemplo C={ε,a}, A={a}, B={ε,aa} satisface AC⊆BC pero A no está contenido en B.",
+        "when": "Al justificar una inclusión mediante testigos o cancelar un factor bajo condiciones suficientes.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$A,B,C,D\\subseteq\\Sigma^*$.",
-        "what": "Monotonía y cancelación de lenguajes",
+        "where": "El orden de inclusión vive en $\\mathcal P(\\Sigma^*)$.",
+        "what": "Preservación del orden de inclusión por concatenación y condiciones suficientes para reflejarlo.",
         "for": "Probar inclusiones sin asumir cancelación arbitraria.",
         "why": "Una factorización única permite recuperar el factor variable."
       },
-      "recap": "$A\\subseteq B\\land C\\subseteq D\\Rightarrow AC\\subseteq BD$. Si $C\\ne\\varnothing$ es libre de sufijos propios, $AC\\subseteq BC\\Rightarrow A\\subseteq B$; dual para factor izquierdo libre de prefijos propios."
+      "recap": "$A\\subseteq B\\land C\\subseteq D\\Rightarrow AC\\subseteq BD$. Si $C\\ne\\varnothing$ es libre de sufijos propios, $AC\\subseteq BC\\Rightarrow A\\subseteq B$; dual para factor izquierdo libre de prefijos propios.",
+      "edition": "extended"
     },
     {
       "id": "45",
@@ -1031,18 +1069,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*, n\\in\\mathbb N$.",
-        "how": "$L^0=\\{\\varepsilon\\}$, $L^{n+1}=L^nL$; $w\\in L^n\\iff\\exists w_1,\\dots,w_n\\in L:w=w_1\\cdots w_n$.",
-        "mean": "Incluso $\\varnothing^0=\\{\\varepsilon\\}$.",
-        "when": "Cuando se exige un número fijo de bloques de L.",
+        "who": "Sea $L\\subseteq\\Sigma^*$ y $n\\in\\mathbb N$.",
+        "how": "$$\\boxed{L^0=\\{\\varepsilon\\},\\qquad L^{n+1}=L^nL}$$\n$$w\\in L^n\\iff\\exists x_1,\\ldots,x_n\\in L:\\ w=x_1\\cdots x_n.$$",
+        "mean": "La caracterización por testigos se prueba por inducción. Para n=0 el único producto vacío es ε. El paso separa el último factor y usa la hipótesis inductiva. Los n factores no tienen necesariamente longitud positiva ni igual. Si L=∅, todas las potencias positivas son vacías. Si ε pertenece a L, se puede rellenar una factorización con factores vacíos.",
+        "when": "Al imponer una cantidad exacta de bloques de un lenguaje.",
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
-        "where": "$L\\subseteq\\Sigma^*, n\\in\\mathbb N$.",
-        "what": "Potencia de un lenguaje",
+        "where": "La potencia es una función $\\mathbb N\\to\\mathcal P(\\Sigma^*)$ para cada L.",
+        "what": "Producto finito de un lenguaje consigo mismo, con la identidad como potencia cero.",
         "for": "Expresar número de bloques.",
         "why": "La potencia cero representa la concatenación sin factores."
       },
-      "recap": "$L^0=\\{\\varepsilon\\}$, $L^{n+1}=L^nL$; $w\\in L^n\\iff\\exists w_1,\\dots,w_n\\in L:w=w_1\\cdots w_n$."
+      "recap": "$L^0=\\{\\varepsilon\\}$, $L^{n+1}=L^nL$; $w\\in L^n\\iff\\exists w_1,\\dots,w_n\\in L:w=w_1\\cdots w_n$.",
+      "edition": "extended"
     },
     {
       "id": "46",
@@ -1054,18 +1093,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$L,A,B\\subseteq\\Sigma^*,m,n\\in\\mathbb N$.",
-        "how": "$L^mL^n=L^{m+n}$; $(L^m)^n=L^{mn}$; $A\\subseteq B\\Rightarrow A^n\\subseteq B^n$. $\\forall n:L^n\\subseteq L^{n+1}\\iff\\varepsilon\\in L$.",
-        "mean": "La última equivalencia usa $n=0$; $(AB)^n=A^nB^n$ si $AB=BA$.",
-        "when": "Al reorganizar repeticiones de lenguajes.",
+        "who": "Sean $L,A,B\\subseteq\\Sigma^*$ y $m,n\\in\\mathbb N$.",
+        "how": "$$\\boxed{\\begin{aligned}L^mL^n&=L^{m+n},\\\\(L^m)^n&=L^{mn},\\\\A\\subseteq B&\\Rightarrow A^n\\subseteq B^n.\\end{aligned}}$$\n$$\\boxed{(\\forall n\\in\\mathbb N:\\ L^n\\subseteq L^{n+1})\\iff\\varepsilon\\in L}$$",
+        "mean": "Las primeras leyes siguen por inducción sobre n y asociatividad del producto. La monotonía se prueba transportando cada testigo de una factorización de A a B. Para la última equivalencia, si ε pertenece a L, añadirlo a los n factores preserva cada palabra. En sentido contrario, el caso n=0 obliga $\\{\\varepsilon\\}\\subseteq L$. No confundir crecimiento del exponente con crecimiento de un conjunto: sin ε la inclusión puede fallar.",
+        "when": "Al reorganizar productos de potencias o comparar lenguajes por inclusión.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$L,A,B\\subseteq\\Sigma^*,m,n\\in\\mathbb N$.",
-        "what": "Leyes de potencias de lenguajes",
+        "where": "Las potencias se calculan en el monoide de lenguajes.",
+        "what": "Leyes algebraicas de las potencias de conjuntos de palabras, incluida su monotonía condicionada.",
         "for": "Agrupar y acotar bloques.",
         "why": "La cantidad de bloques se combina por suma o producto."
       },
-      "recap": "$L^mL^n=L^{m+n}$; $(L^m)^n=L^{mn}$; $A\\subseteq B\\Rightarrow A^n\\subseteq B^n$. $\\forall n:L^n\\subseteq L^{n+1}\\iff\\varepsilon\\in L$."
+      "recap": "$L^mL^n=L^{m+n}$; $(L^m)^n=L^{mn}$; $A\\subseteq B\\Rightarrow A^n\\subseteq B^n$. $\\forall n:L^n\\subseteq L^{n+1}\\iff\\varepsilon\\in L$.",
+      "edition": "extended"
     },
     {
       "id": "47",
@@ -1101,18 +1141,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "$L^+=\\bigcup_{n\\ge1}L^n=LL^*=L^*L$; $L^*=L^+\\cup\\{\\varepsilon\\}$.",
-        "mean": "$\\varepsilon\\in L^+\\iff\\varepsilon\\in L$. Es el menor superlenguaje cerrado bajo concatenación, sin exigir neutro.",
-        "when": "Cuando se exige al menos un bloque.",
+        "who": "Sea $L\\subseteq\\Sigma^*$ y $n\\in\\mathbb N$.",
+        "how": "$$\\boxed{L^+=\\bigcup_{n\\ge1}L^n=LL^*=L^*L}$$\n$$L^*=L^+\\cup\\{\\varepsilon\\},\\qquad \\varepsilon\\in L^+\\iff\\varepsilon\\in L.$$",
+        "mean": "Una factorización positiva permite separar el primer o último factor, dando las dos igualdades. Si un producto de al menos una palabra es vacío, la suma de longitudes es cero y cada factor debe ser ε. Por eso la clausura positiva puede contener ε, pero solo si ya estaba en L. Es el menor lenguaje que contiene L y es cerrado por concatenación, sin exigir el neutro. En particular $\\varnothing^+=\\varnothing$.",
+        "when": "Al distinguir repeticiones positivas de repeticiones que permiten cero bloques.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "Clausura positiva",
+        "where": "$(-)^+:\\mathcal P(\\Sigma^*)\\to\\mathcal P(\\Sigma^*)$.",
+        "what": "Cierre de un lenguaje por concatenaciones de uno o más factores.",
         "for": "Describir una o más repeticiones.",
         "why": "Un bloque puede ser vacío aunque su cantidad sea positiva."
       },
-      "recap": "$L^+=\\bigcup_{n\\ge1}L^n=LL^*=L^*L$; $L^*=L^+\\cup\\{\\varepsilon\\}$."
+      "recap": "$L^+=\\bigcup_{n\\ge1}L^n=LL^*=L^*L$; $L^*=L^+\\cup\\{\\varepsilon\\}$.",
+      "edition": "extended"
     },
     {
       "id": "49",
@@ -1124,18 +1165,19 @@
       "chapter": "1",
       "section": "Álgebra de lenguajes",
       "ontology": {
-        "who": "$L,A,B\\subseteq\\Sigma^*$.",
-        "how": "$L\\subseteq L^*$, $A\\subseteq B\\Rightarrow A^*\\subseteq B^*$, $(L^*)^*=L^*$. Análogamente para $+$. $(L^+)^*=L^*$; $(L^*)^+=L^*$. $(L\\setminus\\{\\varepsilon\\})^*=L^*$.",
-        "mean": "$L=L^*$ sii es submonoide; $L=L^+$ sii es cerrado bajo concatenación. $A^*=B^*$ sii $A\\subseteq B^*$ y $B\\subseteq A^*$.",
-        "when": "Al comparar lenguajes generados por repeticiones.",
+        "who": "Sean $L,A,B\\subseteq\\Sigma^*$.",
+        "how": "Sean $C_\\star(L)=L^*$ y $C_+(L)=L^+$. Para cada $C\\in\\{C_\\star,C_+\\}$:\n$$\\boxed{\\begin{aligned}L&\\subseteq C(L),\\\\A\\subseteq B&\\Rightarrow C(A)\\subseteq C(B),\\\\C(C(L))&=C(L).\\end{aligned}}$$\n$$\\begin{aligned}(L^+)^*&=L^*,\\\\(L^*)^+&=L^*,\\\\(L\\setminus\\{\\varepsilon\\})^*&=L^*.\\end{aligned}$$",
+        "mean": "Extensividad usa la potencia uno. Monotonía se obtiene de la monotonía de potencias. Idempotencia: concatenar bloques que son a su vez concatenaciones de elementos de L produce una sola concatenación finita de elementos de L; para positiva se conserva al menos un factor. El recíproco de inclusión usa extensividad. Las identidades mixtas resultan de que $L^*=L^+\\cup\\{\\varepsilon\\}$ y de la clausura por producto. Quitar factores ε no altera el producto final, incluido el caso de cero factores.",
+        "when": "Al simplificar cierres anidados o probar igualdad mediante inclusión de generadores.",
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
-        "where": "$L,A,B\\subseteq\\Sigma^*$.",
-        "what": "Operadores de clausura",
+        "where": "Los operadores estrella y positiva son operadores de clausura sobre el orden de inclusión.",
+        "what": "Caracterización de la estrella y la positiva como operadores extensivos, monótonos e idempotentes.",
         "for": "Probar igualdades mediante generadores.",
         "why": "Los generadores y el cierre determinan el menor conjunto cerrado."
       },
-      "recap": "$L\\subseteq L^*$, $A\\subseteq B\\Rightarrow A^*\\subseteq B^*$, $(L^*)^*=L^*$. Análogamente para $+$. $(L^+)^*=L^*$; $(L^*)^+=L^*$. $(L\\setminus\\{\\varepsilon\\})^*=L^*$."
+      "recap": "Para cada $C\\in\\{L\\mapsto L^*, L\\mapsto L^+\\}$: $L\\subseteq C(L)$, $A\\subseteq B\\Rightarrow C(A)\\subseteq C(B)$ y $C(C(L))=C(L)$. $(L^+)^*=L^*$; $(L^*)^+=L^*$; $(L\\setminus\\{\\varepsilon\\})^*=L^*$.",
+      "edition": "extended"
     },
     {
       "id": "50",
@@ -1147,18 +1189,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$D\\subseteq\\Gamma^*$, $\\Gamma$ alfabeto.",
-        "how": "$\\mathrm{sem}:D\\to\\mathcal P(\\Sigma^*)$ función semántica total. $|\\mathrm{sem}(D)|\\le\\aleph_0$.",
-        "mean": "No todas las partes de $\\Sigma^*$ poseen descripción en un sistema fijo. Especificar no implica decidir pertenencia.",
-        "when": "Cuando la sintaxis usa cadenas finitas.",
+        "who": "Sean $\\Gamma,\\Sigma$ alfabetos y $D\\subseteq\\Gamma^*$ un conjunto de descripciones válidas.",
+        "how": "$$\\boxed{\\mathcal C_D=\\{\\mathrm{sem}(d):d\\in D\\}}$$\n$$|\\mathcal C_D|\\le |D|\\le\\aleph_0<|\\mathcal P(\\Sigma^*)|.$$",
+        "mean": "El sistema debe fijar qué cadenas son descripciones y cuál es su significado. No se presupone que la sintaxis válida sea decidible, ni que la función semántica sea computable, ni que el significado tenga un decisor de pertenencia. Como D es a lo sumo numerable, también lo es su imagen; no puede representar todos los lenguajes. La especificación mediante un predicado informal puede ocultar información en la interpretación, por lo que debe fijarse el sistema antes de comparar expresividad.",
+        "when": "Al distinguir descripción finita de existencia matemática y decidibilidad.",
         "cause": "§1.5",
         "which": "Conceptos básicos",
-        "where": "$D\\subseteq\\Gamma^*$, $\\Gamma$ alfabeto.",
-        "what": "Especificación finita de lenguajes",
+        "where": "$\\mathrm{sem}:D\\to\\mathcal P(\\Sigma^*)$ es una función semántica total.",
+        "what": "Modelo abstracto de descripción finita de lenguajes mediante una asignación semántica fijada.",
         "for": "Distinguir sintaxis, semántica y computabilidad.",
         "why": "Hay más lenguajes que descripciones posibles."
       },
-      "recap": "$\\mathrm{sem}:D\\to\\mathcal P(\\Sigma^*)$ función semántica total. $|\\mathrm{sem}(D)|\\le\\aleph_0$."
+      "recap": "$\\mathrm{sem}:D\\to\\mathcal P(\\Sigma^*)$ función semántica total. $|\\mathrm{sem}(D)|\\le\\aleph_0$.",
+      "edition": "extended"
     },
     {
       "id": "50-1",
@@ -1170,18 +1213,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$P:X\\to\\mathbb B=\\{0,1\\}$.",
-        "how": "$X_P=P^{-1}(\\{1\\})$; biyección $\\mathbb B^X\\cong\\mathcal P(X)$ por $P\\mapsto X_P$ e inversa $A\\mapsto\\chi_A$.",
-        "mean": "$X_P\\subseteq X_Q\\iff\\forall x:P(x)\\Rightarrow Q(x)$. Filtro $A\\mapsto A\\cap X_P$ contractivo, monótono e idempotente.",
-        "when": "Al expresar una condición con valor booleano.",
+        "who": "Sea X un conjunto y $\\mathbb B=\\{0,1\\}$. Sea $P:X\\to\\mathbb B$.",
+        "how": "$$\\boxed{X_P=P^{-1}(\\{1\\})=\\{x\\in X:P(x)=1\\}}$$\n$$\\chi_A(x)=\\begin{cases}1&x\\in A,\\\\0&x\\notin A.\\end{cases}$$\n$$P\\mapsto X_P,\\quad A\\mapsto\\chi_A$$\nson biyecciones inversas entre $\\mathbb B^X$ y $\\mathcal P(X)$.",
+        "mean": "Para todo x, $\\chi_{X_P}(x)=P(x)$ porque ambos valores son booleanos y coinciden en el caso verdadero. Además $X_{\\chi_A}=A$. Por eso las operaciones lógicas punto a punto corresponden a las operaciones conjuntistas sobre extensiones. Un predicado semántico es una función total abstracta, no necesariamente un algoritmo ni una fórmula de un lenguaje lógico concreto.",
+        "when": "Al expresar rigurosamente una condición de pertenencia o filtrar un conjunto.",
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
-        "where": "$P:X\\to\\mathbb B=\\{0,1\\}$.",
-        "what": "Predicado semántico",
+        "where": "Los predicados pertenecen a $\\mathbb B^X$; sus extensiones pertenecen a $\\mathcal P(X)$.",
+        "what": "Función booleana total cuyo conjunto de casos verdaderos determina una extensión conjuntista.",
         "for": "Formalizar condiciones como conjuntos.",
         "why": "La preimagen del uno convierte verdad en pertenencia."
       },
-      "recap": "$X_P=P^{-1}(\\{1\\})$; biyección $\\mathbb B^X\\cong\\mathcal P(X)$ por $P\\mapsto X_P$ e inversa $A\\mapsto\\chi_A$."
+      "recap": "$X_P=P^{-1}(\\{1\\})$; biyección $\\mathbb B^X\\cong\\mathcal P(X)$ por $P\\mapsto X_P$ e inversa $A\\mapsto\\chi_A$.",
+      "edition": "extended"
     },
     {
       "id": "50-2",
@@ -1193,18 +1237,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$\\Gamma$ alfabeto; $D\\subseteq\\Gamma^*$; $X$ conjunto.",
-        "how": "$\\mathfrak S=(\\Gamma,D,X,\\mathrm{sem})$, $\\mathrm{sem}:D\\to X$. $d\\sim d'\\iff\\mathrm{sem}(d)=\\mathrm{sem}(d')$.",
-        "mean": "Una fórmula necesita interpretación y asignación de variables; no asumir que una interpretación arbitraria es computable. Validez sintáctica, equivalencia semántica y evaluación son problemas distintos.",
-        "when": "Cuando se fija una interpretación para descripciones.",
+        "who": "Sean $\\Gamma$ alfabeto, $D\\subseteq\\Gamma^*$ y X un conjunto de objetos a describir.",
+        "how": "$$\\boxed{\\mathfrak S=(\\Gamma,D,X,\\mathrm{sem}),\\quad\\mathrm{sem}:D\\to X\\text{ total}}$$\n$$d\\sim d'\\iff\\mathrm{sem}(d)=\\mathrm{sem}(d').$$",
+        "mean": "La sintaxis especifica objetos válidos como cadenas; la semántica les asigna un significado único. Puede haber varias descripciones del mismo objeto, así como objetos sin descripción. La relación de equivalencia semántica es reflexiva, simétrica y transitiva por igualdad en X. El cociente $D/{\\sim}$ es biyectivo con la imagen de sem. Para lenguajes, $X=\\mathcal P(\\Sigma^*)$. La decidibilidad de la sintaxis, pertenencia y equivalencia son problemas diferentes.",
+        "when": "Al comparar sintaxis y significado de autómatas, gramáticas o ER.",
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
-        "where": "$\\Gamma$ alfabeto; $D\\subseteq\\Gamma^*$; $X$ conjunto.",
-        "what": "Sistema sintáctico y semántico",
+        "where": "Las descripciones viven en D y los significados en X.",
+        "what": "Sistema que separa descripciones válidas de los objetos que estas denotan.",
         "for": "Definir modelos descriptivos sin información oculta.",
         "why": "El significado no se deduce de la sintaxis sin semántica."
       },
-      "recap": "$\\mathfrak S=(\\Gamma,D,X,\\mathrm{sem})$, $\\mathrm{sem}:D\\to X$. $d\\sim d'\\iff\\mathrm{sem}(d)=\\mathrm{sem}(d')$."
+      "recap": "$\\mathfrak S=(\\Gamma,D,X,\\mathrm{sem})$, $\\mathrm{sem}:D\\to X$. $d\\sim d'\\iff\\mathrm{sem}(d)=\\mathrm{sem}(d')$.",
+      "edition": "extended"
     },
     {
       "id": "50-3",
@@ -1216,18 +1261,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$\\mathfrak S_1,\\mathfrak S_2$ con mismo $X$.",
-        "how": "$\\mathcal C_i=\\mathrm{sem}_i(D_i)$. $\\mathcal C_1\\subseteq\\mathcal C_2\\iff\\forall d_1\\exists d_2:\\mathrm{sem}_2(d_2)=\\mathrm{sem}_1(d_1)$; equivale a existir traducción $T:D_1\\to D_2$ que preserve semántica (elegir primer representante en orden corto-lexicográfico).",
-        "mean": "Existencia de traducción no implica efectividad. Igualdad de clases por traducciones en ambas direcciones.",
-        "when": "Al comparar sistemas que denotan el mismo tipo de objetos.",
+        "who": "Sean $\\mathfrak S_i=(\\Gamma_i,D_i,X,\\mathrm{sem}_i)$ dos sistemas con el mismo espacio semántico.",
+        "how": "$$\\boxed{\\mathcal C_1\\subseteq\\mathcal C_2\\iff\\forall d_1\\in D_1\\ \\exists d_2\\in D_2:\\ \\mathrm{sem}_1(d_1)=\\mathrm{sem}_2(d_2)}$$\nEquivalentemente, existe $T:D_1\\to D_2$ tal que\n$$\\mathrm{sem}_2\\circ T=\\mathrm{sem}_1.$$",
+        "mean": "La primera equivalencia es la definición de inclusión entre imágenes. Para obtener T, fijar un orden corto-lexicográfico de $\\Gamma_2^*$ y elegir para cada $d_1$ la primera descripción equivalente; existe por inclusión. La dirección inversa es inmediata aplicando T. No se concluye que T sea computable. Igual expresividad exige ambas inclusiones; no implica igualdad de tamaño de descripciones, eficiencia ni facilidad de traducción.",
+        "when": "Al demostrar equivalencias o inclusiones entre clases de lenguajes.",
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
-        "where": "$\\mathfrak S_1,\\mathfrak S_2$ con mismo $X$.",
-        "what": "Definibilidad y capacidad expresiva",
+        "where": "$\\mathcal C_i=\\mathrm{sem}_i(D_i)\\subseteq X$.",
+        "what": "Comparación de sistemas de descripción mediante inclusión de sus imágenes semánticas.",
         "for": "Probar equivalencia expresiva.",
         "why": "La traducción preserva valores, no necesariamente costo ni efectividad."
       },
-      "recap": "$\\mathcal C_i=\\mathrm{sem}_i(D_i)$. $\\mathcal C_1\\subseteq\\mathcal C_2\\iff\\forall d_1\\exists d_2:\\mathrm{sem}_2(d_2)=\\mathrm{sem}_1(d_1)$; equivale a existir traducción $T:D_1\\to D_2$ que preserve semántica (elegir primer representante en orden corto-lexicográfico)."
+      "recap": "$\\mathcal C_i=\\mathrm{sem}_i(D_i)$. $\\mathcal C_1\\subseteq\\mathcal C_2\\iff\\forall d_1\\exists d_2:\\mathrm{sem}_2(d_2)=\\mathrm{sem}_1(d_1)$; equivale a existir traducción $T:D_1\\to D_2$ que preserve semántica (elegir primer representante en orden corto-lexicográfico).",
+      "edition": "extended"
     },
     {
       "id": "51",
@@ -1239,18 +1285,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$P:X\\to\\mathbb B$, $e:X\\hookrightarrow\\Sigma^*$.",
-        "how": "$L_P=\\{e(x):P(x)=1\\}$; $P(x)=1\\iff e(x)\\in L_P$.",
-        "mean": "Con $V=e(X)$, las instancias válidas negativas son $V\\setminus L_P$, no necesariamente $L_P^c$.",
-        "when": "Al codificar instancias de un problema binario.",
+        "who": "Sea X un conjunto de instancias, $P:X\\to\\mathbb B$ y $e:X\\to\\Sigma^*$ una codificación inyectiva.",
+        "how": "$$\\boxed{L_P=\\{e(x):x\\in X,\\ P(x)=1\\}}$$\n$$\\forall x\\in X:\\ P(x)=1\\iff e(x)\\in L_P.$$\n$$L_{\\neg P}=V\\setminus L_P.$$",
+        "mean": "La implicación directa se sigue de la definición. Para la inversa, si $e(x)=e(y)$ con P(y)=1, la inyectividad da x=y. Por tanto la pregunta binaria se transporta a pertenencia. El complemento relativo a $\\Sigma^*$ incluye también cadenas inválidas, mientras que $L_{\\neg P}$ solo incluye códigos válidos negativos. La transformación matemática no asegura por sí misma que codificar, validar o decidir pertenencia sea efectivo.",
+        "when": "Al traducir problemas de decisión sobre objetos a problemas sobre cadenas.",
         "cause": "§1.5; complemento",
         "which": "Conceptos básicos",
-        "where": "$P:X\\to\\mathbb B$, $e:X\\hookrightarrow\\Sigma^*$.",
-        "what": "Problema de decisión como lenguaje",
+        "where": "$V=e(X)\\subseteq\\Sigma^*$ son los códigos válidos; $L_P\\subseteq V$.",
+        "what": "Representación de una pregunta binaria sobre instancias como pertenencia a un lenguaje de códigos.",
         "for": "Convertir problemas en pertenencia.",
         "why": "El código transporta el predicado a pertenencia."
       },
-      "recap": "$L_P=\\{e(x):P(x)=1\\}$; $P(x)=1\\iff e(x)\\in L_P$."
+      "recap": "$L_P=\\{e(x):P(x)=1\\}$; $P(x)=1\\iff e(x)\\in L_P$.",
+      "edition": "extended"
     },
     {
       "id": "51-1",
@@ -1262,18 +1309,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$e:X\\to\\Sigma^*$, $V=e(X)$.",
-        "how": "Existe $d:V\\to X$ con $d\\circ e=\\mathrm{id}_X$ sii $e$ es inyectiva. Entonces $e\\circ d=\\mathrm{id}_V$. Codificación inyectiva posible sii $|X|\\le\\aleph_0$.",
-        "mean": "Para dos códigos biyectivos sobre sus imágenes, $e_2\\circ d_1$ traduce. Especificación sobreyectiva admite sección; su computabilidad no es automática.",
-        "when": "Cuando se requiere recuperar la instancia original.",
+        "who": "Sea X un conjunto, e una función $X\\to\\Sigma^*$, con Σ alfabeto, y $V=e(X)$.",
+        "how": "$$\\boxed{e\\text{ inyectiva}\\iff\\exists d:V\\to X:\\ d\\circ e=\\mathrm{id}_X}$$\nEn ese caso d es única y $e\\circ d=\\mathrm{id}_V$ (restringiendo el codominio de e a V).\n$$\\exists e:X\\hookrightarrow\\Sigma^*\\iff |X|\\le\\aleph_0.$$",
+        "mean": "Si e es inyectiva, cada elemento de V posee una preimagen única, que define d. Si existe d con la identidad indicada, $e(x)=e(y)$ implica $d(e(x))=d(e(y))$ y por ello x=y. La caracterización cardinal resulta de la numerabilidad de $\\Sigma^*$. Ninguna de estas afirmaciones garantiza algoritmos para codificar o decodificar. Una especificación semántica puede ser no inyectiva; una codificación sin pérdida exige recuperar la instancia.",
+        "when": "Al escoger una representación que preserve exactamente la identidad del objeto.",
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
-        "where": "$e:X\\to\\Sigma^*$, $V=e(X)$.",
-        "what": "Codificación y decodificación",
+        "where": "La decodificación tiene tipo $d:V\\to X$.",
+        "what": "Representación inyectiva de objetos mediante cadenas y recuperación unívoca desde códigos válidos.",
         "for": "Transportar instancias y operaciones.",
         "why": "Una inversa izquierda existe exactamente si no se pierde identidad."
       },
-      "recap": "Existe $d:V\\to X$ con $d\\circ e=\\mathrm{id}_X$ sii $e$ es inyectiva. Entonces $e\\circ d=\\mathrm{id}_V$. Codificación inyectiva posible sii $|X|\\le\\aleph_0$."
+      "recap": "Existe $d:V\\to X$ con $d\\circ e=\\mathrm{id}_X$ sii $e$ es inyectiva. Entonces $e\\circ d=\\mathrm{id}_V$. Codificación inyectiva posible sii $|X|\\le\\aleph_0$.",
+      "edition": "extended"
     },
     {
       "id": "51-2",
@@ -1285,18 +1333,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$P:X\\to\\mathbb B$, $e:X\\to\\Sigma^*$ no necesariamente inyectiva.",
-        "how": "$L_P=e(P^{-1}(\\{1\\}))$. $P=\\chi_{L_P}\\circ e\\iff\\forall x,y:e(x)=e(y)\\Rightarrow P(x)=P(y)$.",
-        "mean": "Necesidad por composición; suficiencia porque ninguna fibra contiene positivos y negativos a la vez. $e$ preserva todos los predicados sii es inyectiva. Preservar verdad no implica computabilidad.",
-        "when": "Cuando distintos objetos comparten código.",
+        "who": "Sean $P:X\\to\\mathbb B$, $e:X\\to\\Sigma^*$ y $L_P=e(P^{-1}(\\{1\\}))$.",
+        "how": "$$\\boxed{P=\\chi_{L_P}\\circ e\\iff\\forall x,y\\in X:\\ e(x)=e(y)\\Rightarrow P(x)=P(y)}$$\nEquivalentemente, existe una única función $\\widehat P:e(X)\\to\\mathbb B$ con $P=\\widehat P\\circ e$.",
+        "mean": "Si P factoriza, necesariamente es constante en cada fibra. En sentido contrario, si $e(x)\\in L_P$, existe y con P(y)=1 e igual código; la constancia en fibras da P(x)=1. La otra implicación vale siempre. La función sobre la imagen queda forzada por cualquier representante de la fibra y es bien definida. La inyectividad de e equivale a preservar todos los predicados, porque si dos objetos distintos colapsan se puede elegir uno que los distinga. Preservar un predicado no asegura computabilidad de e.",
+        "when": "Al comprobar que una representación con pérdida conserva la información necesaria para una pregunta binaria.",
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
-        "where": "$P:X\\to\\mathbb B$, $e:X\\to\\Sigma^*$ no necesariamente inyectiva.",
-        "what": "Transporte de predicados",
+        "where": "Las fibras de e son conjuntos de instancias con el mismo código.",
+        "what": "Caracterización de cuándo una representación preserva un predicado aun identificando instancias.",
         "for": "Preparar reducciones $A=f^{-1}(B)$.",
         "why": "La respuesta debe ser constante en cada fibra."
       },
-      "recap": "$L_P=e(P^{-1}(\\{1\\}))$. $P=\\chi_{L_P}\\circ e\\iff\\forall x,y:e(x)=e(y)\\Rightarrow P(x)=P(y)$."
+      "recap": "$L_P=e(P^{-1}(\\{1\\}))$. $P=\\chi_{L_P}\\circ e\\iff\\forall x,y:e(x)=e(y)\\Rightarrow P(x)=P(y)$.",
+      "edition": "extended"
     },
     {
       "id": "52",
@@ -1308,18 +1357,19 @@
       "chapter": "1",
       "section": "Especificación y codificación",
       "ontology": {
-        "who": "$D$ descripciones finitas de programas; $D_d$ programas que siempre terminan y responden binariamente.",
-        "how": "$|\\{\\mathcal L(p):p\\in D_d\\}|\\le\\aleph_0<2^{\\aleph_0}=|\\mathcal P(\\Sigma^*)|$.",
-        "mean": "Diagonal: enumerando (no necesariamente efectivamente) $p_i$ y $w_i$, $L=\\{w_i:p_i(w_i)=0\\}$ difiere del lenguaje de cada programa. Análogo para funciones $\\mathbb N\\to\\mathbb N$ (Teo. 1.3).",
-        "when": "Para cualquier sistema finito de programas fijado.",
+        "who": "Sean $\\Sigma,\\Gamma$ alfabetos. Sea $D_d\\subseteq\\Gamma^*$ el conjunto de programas válidos que terminan con respuesta booleana para toda entrada de $\\Sigma^*$.",
+        "how": "$$\\boxed{|\\{L_p:p\\in D_d\\}|\\le\\aleph_0<2^{\\aleph_0}=|\\mathcal P(\\Sigma^*)|}$$\n$$\\exists L\\subseteq\\Sigma^*:\\ \\forall p\\in D_d,\\ L\\ne L_p.$$",
+        "mean": "La primera desigualdad se debe a que los programas son cadenas finitas de un alfabeto fijo. La última cardinalidad es la del conjunto potencia de un conjunto numerablemente infinito. Por tanto la función semántica de los programas totales no puede cubrir todos los lenguajes.\n\nAlternativamente, si se enumeran los programas totales y las palabras, se construye un lenguaje que difiere del programa i en la palabra i. La enumeración es una operación conjuntista, no necesariamente efectiva. El argumento prueba existencia de problemas no decidibles en el sistema fijado; no identifica por sí solo uno concreto.",
+        "when": "Al establecer que una representación finita de programas tiene límites expresivos.",
         "cause": "Teos. 1.3–1.4",
         "which": "Conceptos básicos",
-        "where": "$D$ descripciones finitas de programas; $D_d$ programas que siempre terminan y responden binariamente.",
-        "what": "Existencia de problemas no decidibles",
+        "where": "Cada programa de $D_d$ determina un lenguaje $L_p\\subseteq\\Sigma^*$; la clase decidida es la imagen de esta asignación.",
+        "what": "Resultado cardinal de existencia de lenguajes que no pueden decidirse mediante descripciones finitas de programas.",
         "for": "Establecer existencia de límites algorítmicos.",
         "why": "La numerabilidad impide cubrir todos los predicados sobre cadenas."
       },
-      "recap": "$|\\{\\mathcal L(p):p\\in D_d\\}|\\le\\aleph_0<2^{\\aleph_0}=|\\mathcal P(\\Sigma^*)|$."
+      "recap": "$|\\{\\mathcal L(p):p\\in D_d\\}|\\le\\aleph_0<2^{\\aleph_0}=|\\mathcal P(\\Sigma^*)|$.",
+      "edition": "extended"
     }
   ]
 }

@@ -13,18 +13,19 @@
       "chapter": "4",
       "section": "Modelo y protocolos",
       "ontology": {
-        "who": "$K,\\Sigma$ finitos, $s\\in K$, $h\\notin K$, blanco $\\#\\in\\Sigma$, $\\leftarrow,\\rightarrow\\notin\\Sigma$.",
-        "how": "$M=(K,\\Sigma,\\delta,s)$, $\\delta:K\\times\\Sigma\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})$.",
-        "mean": "Cinta semiinfinita a derecha, inicialmente finitamente no blanca; cabezal lee/escribe/mueve. Una acción es escritura O movimiento, no ambas. $h$ es estado detenido, no conjunto $F$.",
-        "when": "Cuando se necesita memoria modificable no acotada.",
+        "who": "Sean K un conjunto finito no vacío de estados y $\\Sigma$ un alfabeto finito. Sean $s\\in K$, $h\\notin K$ y $\\#\\in\\Sigma$ (blanco). Los símbolos de acción $\\leftarrow,\\rightarrow$ no pertenecen a Σ.",
+        "how": "Una máquina de Turing determinística es\n$$\\boxed{M=(K,\\Sigma,\\delta,s)}$$\n$$\\delta:K\\times\\Sigma\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})$$\nuna función total. Si $\\delta(q,a)=(p,b)$, cambia el estado a p y ejecuta exactamente una acción b: escribir un símbolo o desplazar el cabezal una celda.",
+        "mean": "La cinta es simultáneamente soporte de entrada, memoria de trabajo y salida. La transición depende solo del estado y símbolo leído. En la variante de Navarro, escritura y movimiento son acciones separadas; no es la variante usual que realiza ambas en un mismo paso. El estado h es distinguido y no tiene transiciones. La totalidad de δ no implica que todas las ejecuciones terminen: pueden ser infinitas o quedar colgadas al intentar salir del extremo izquierdo. El significado operacional se precisa mediante configuraciones.",
+        "when": "Al formalizar algoritmos con memoria de trabajo no acotada.",
         "cause": "Def. 4.1",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$K,\\Sigma$ finitos, $s\\in K$, $h\\notin K$, blanco $\\#\\in\\Sigma$, $\\leftarrow,\\rightarrow\\notin\\Sigma$.",
-        "what": "Máquina de Turing determinística (MTD)",
+        "where": "El control pertenece a $K\\cup\\{h\\}$. La cinta es semiinfinita hacia la derecha, con contenido finitamente no blanco.",
+        "what": "Modelo de computación de control finito con una cinta modificable y una función de transición local.",
         "for": "Modelar algoritmos de memoria no acotada y acceso modificable.",
         "why": "El cabezal y la cinta permiten simular operaciones de algoritmos."
       },
-      "recap": "$M=(K,\\Sigma,\\delta,s)$, $\\delta:K\\times\\Sigma\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})$."
+      "recap": "$M=(K,\\Sigma,\\delta,s)$, $\\delta:K\\times\\Sigma\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})$.",
+      "edition": "extended"
     },
     {
       "id": "110",
@@ -36,18 +37,19 @@
       "chapter": "4",
       "section": "Modelo y protocolos",
       "ontology": {
-        "who": "$q\\in K\\cup\\{h\\},u,v\\in\\Sigma^*,a\\in\\Sigma$.",
-        "how": "$C_M=(K\\cup\\{h\\})\\times\\Sigma^*\\times\\Sigma\\times(\\Sigma^*\\setminus\\Sigma^*\\{\\#\\})$. $(q,u,a,v)$: $u$ izquierda, $a$ bajo cabezal, $v$ derecha hasta último no blanco.",
-        "mean": "Abreviar $(q,u\\underline a v)$. $v=\\varepsilon$ o termina en no blanco. Los blancos omitidos a derecha son implícitos; no omitir los de la izquierda, pues codifican posición. Detenida sii $q=h$.",
-        "when": "Al describir una situación instantánea de una MT.",
+        "who": "Sea M una MT, $q\\in K\\cup\\{h\\}$, $u,v\\in\\Sigma^*$ y $a\\in\\Sigma$.",
+        "how": "$$\\boxed{\\mathcal C_M=(K\\cup\\{h\\})\\times\\Sigma^*\\times\\Sigma\\times(\\Sigma^*\\setminus\\Sigma^*\\{\\#\\})}$$\n$$C=(q,u,a,v)\\in\\mathcal C_M.$$\nSe puede escribir $(q,u\\underline a v)$. La posición del cabezal es $|u|$ si se empieza a numerar en cero.",
+        "mean": "u contiene todas las celdas a la izquierda, incluidos blancos; a es la celda bajo el cabezal; v contiene las celdas de la derecha hasta el último símbolo distinto de blanco, o ε si todas son blancas. Eliminar blancos finales de v evita que múltiples cadenas representen el mismo contenido físico. No se eliminan blancos de u porque hacerlo cambiaría la posición del cabezal. Una configuración con q=h es detenida; una configuración sin sucesor pero con q∈K es colgada, no detenida.",
+        "when": "Al describir de manera finita y no ambigua la información de la cinta.",
         "cause": "Def. 4.2",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$q\\in K\\cup\\{h\\},u,v\\in\\Sigma^*,a\\in\\Sigma$.",
-        "what": "Configuración de MT",
+        "where": "El universo de configuraciones es un producto de estados, secuencias finitas y el símbolo leído.",
+        "what": "Representación finita y canónica del contenido relevante de la cinta, cabezal y estado de una MT.",
         "for": "Capturar estado, contenido y posición.",
         "why": "Los blancos finales son implícitos, pero la posición del cabezal es información."
       },
-      "recap": "$C_M=(K\\cup\\{h\\})\\times\\Sigma^*\\times\\Sigma\\times(\\Sigma^*\\setminus\\Sigma^*\\{\\#\\})$. $(q,u,a,v)$: $u$ izquierda, $a$ bajo cabezal, $v$ derecha hasta último no blanco."
+      "recap": "$C_M=(K\\cup\\{h\\})\\times\\Sigma^*\\times\\Sigma\\times(\\Sigma^*\\setminus\\Sigma^*\\{\\#\\})$. $(q,u,a,v)$: $u$ izquierda, $a$ bajo cabezal, $v$ derecha hasta último no blanco.",
+      "edition": "extended"
     },
     {
       "id": "111",
@@ -59,18 +61,19 @@
       "chapter": "4",
       "section": "Modelo y protocolos",
       "ontology": {
-        "who": "$q\\in K$, $\\delta(q,a)=(p,b)$.",
-        "how": "Escritura $b\\in\\Sigma$: $(p,u,b,v)$. Izquierda: si $u=u'a'$, destino $(p,u',a',\\mathrm{trim}(av))$. Derecha: $u'=ua$; si $v=a'v'$ usar $(p,u',a',v')$, si $v=\\varepsilon$ usar $(p,u',\\#,\\varepsilon)$. $\\mathrm{trim}$ quita blancos finales.",
-        "mean": "Si intenta izquierda con $u=\\varepsilon$, queda colgada sin llegar a $h$ (convención Navarro). $C\\vdash_M^n D$ cadena de $n$ pasos, $\\vdash_M^*$ unión. Puede detener, colgarse o ejecutar infinitamente.",
-        "when": "Si el estado no es detenido y la acción es aplicable.",
+        "who": "Sea M una MTD, $C=(q,u,a,v)\\in\\mathcal C_M$ con $q\\in K$ y $\\delta(q,a)=(p,b)$.",
+        "how": "$$\\boxed{C\\vdash_M C'\\iff C'\\text{ satisface el caso de acción correspondiente}}$$\nEscritura, $b\\in\\Sigma$:\n$$C'=(p,u,b,v).$$\nIzquierda, $b=\\leftarrow$ y $u=u'a'$:\n$$C'=(p,u',a',\\mathrm{trim}(av)).$$\nDerecha, $b=\\rightarrow$:\n$$C'=\\begin{cases}(p,ua,a',v')&v=a'v',\\\\(p,ua,\\#,\\varepsilon)&v=\\varepsilon.\\end{cases}$$\nSi $q=h$, o si $b=\\leftarrow$ y $u=\\varepsilon$, no existe sucesor.\n$$\\vdash_M^*=\\bigcup_{n\\in\\mathbb N}\\vdash_M^n.$$",
+        "mean": "Cada caso reproduce la escritura o el desplazamiento sin modificar celdas distintas de las prescritas. La eliminación de blancos finales en el movimiento izquierdo coincide con el caso especial av=# de Navarro, porque v ya está normalizada. Para un estado no detenido, la función δ selecciona una única acción; la única falta de sucesor es un movimiento izquierdo fuera de la cinta. La clausura representa recorridos finitos, no presupone terminación. Una ejecución maximal puede llegar a h, quedar colgada o prolongarse indefinidamente. Solo el primer caso es detención según este modelo.",
+        "when": "Al calcular pasos, verificar un protocolo de salida o distinguir detención de bloqueo.",
         "cause": "Defs. 4.3–4.4; Obs. 4.1",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$q\\in K$, $\\delta(q,a)=(p,b)$.",
-        "what": "Lleva en un paso y computación MT",
+        "where": "$\\vdash_M\\subseteq\\mathcal C_M^2$ es la relación de un paso. Definimos trim como eliminación de blancos finales de una cadena.",
+        "what": "Relación operacional que actualiza una configuración según la escritura o el movimiento seleccionado.",
         "for": "Simular con precisión el cabezal y los blancos.",
         "why": "La transición modifica localmente la cinta o desplaza el cabezal."
       },
-      "recap": "Escritura $b\\in\\Sigma$: $(p,u,b,v)$. Izquierda: si $u=u'a'$, destino $(p,u',a',\\mathrm{trim}(av))$. Derecha: $u'=ua$; si $v=a'v'$ usar $(p,u',a',v')$, si $v=\\varepsilon$ usar $(p,u',\\#,\\varepsilon)$. $\\mathrm{trim}$ quita blancos finales."
+      "recap": "Escritura $b\\in\\Sigma$: $(p,u,b,v)$. Izquierda: si $u=u'a'$, destino $(p,u',a',\\mathrm{trim}(av))$. Derecha: $u'=ua$; si $v=a'v'$ usar $(p,u',a',v')$, si $v=\\varepsilon$ usar $(p,u',\\#,\\varepsilon)$. $\\mathrm{trim}$ quita blancos finales.",
+      "edition": "extended"
     },
     {
       "id": "112",
@@ -82,18 +85,19 @@
       "chapter": "4",
       "section": "Modelo y protocolos",
       "ontology": {
-        "who": "$f:\\Sigma_0^*\\to\\Sigma_1^*$, $\\#\\notin\\Sigma_0\\cup\\Sigma_1$.",
-        "how": "$M$ computa $f\\iff\\forall w\\in\\Sigma_0^*:(s,\\#w\\underline\\#)\\vdash_M^*(h,\\#f(w)\\underline\\#)$. Para varios argumentos separar con $\\#$.",
-        "mean": "Cabezal inicial y final al final de la cadena; resto limpio. Función total exige terminar para toda entrada válida, sin colgarse. Función parcial (complemento): salida definida solo si termina según protocolo.",
-        "when": "Para funciones totales de cadenas válidas.",
+        "who": "Sean $\\Sigma_0,\\Sigma_1\\subseteq\\Sigma\\setminus\\{\\#\\}$ alfabetos de entrada y salida, y $f:\\Sigma_0^*\\to\\Sigma_1^*$ una función total. Sea M una MT.",
+        "how": "$$\\boxed{M\\text{ computa }f\\iff\\forall w\\in\\Sigma_0^*:\\ (s,\\#w\\underline{\\#})\\vdash_M^*(h,\\#f(w)\\underline{\\#})}$$\nPara k argumentos:\n$$(s,\\#w_1\\#\\cdots\\#w_k\\underline{\\#})\\vdash_M^*(h,\\#f(w_1,\\ldots,w_k)\\underline{\\#}).$$\n$$f\\text{ computable}\\iff\\exists M\\text{ MT que computa }f.$$",
+        "mean": "La exigencia universal obliga a terminar para todas las entradas válidas con la salida correcta y el cabezal en la posición convenida. La cinta restante queda limpia. Detenerse en h con una cadena distinta o un cabezal en otra posición no cumple el protocolo. Como los argumentos no contienen blanco, los delimitadores permiten separar incluso argumentos vacíos cuando k es conocido. Computar una función total es más exigente que aceptar un lenguaje, donde no se obliga a terminar en todas las entradas.",
+        "when": "Al diseñar una MT que transforma datos o componer máquinas mediante contratos de entrada y salida.",
         "cause": "Def. 4.5; Obs. 4.2",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$f:\\Sigma_0^*\\to\\Sigma_1^*$, $\\#\\notin\\Sigma_0\\cup\\Sigma_1$.",
-        "what": "Protocolo para computar funciones",
+        "where": "La entrada y salida se representan delimitadas por blancos, con el cabezal sobre el blanco posterior.",
+        "what": "Contrato que define cuándo una máquina calcula una función total de palabras en palabras.",
         "for": "Fijar dominio y contrato de salida de subrutinas.",
         "why": "Un protocolo fijo convierte contenido de cinta en valor de función."
       },
-      "recap": "$M$ computa $f\\iff\\forall w\\in\\Sigma_0^*:(s,\\#w\\underline\\#)\\vdash_M^*(h,\\#f(w)\\underline\\#)$. Para varios argumentos separar con $\\#$."
+      "recap": "$M$ computa $f\\iff\\forall w\\in\\Sigma_0^*:(s,\\#w\\underline\\#)\\vdash_M^*(h,\\#f(w)\\underline\\#)$. Para varios argumentos separar con $\\#$.",
+      "edition": "extended"
     },
     {
       "id": "113",
@@ -105,18 +109,19 @@
       "chapter": "4",
       "section": "Modelo y protocolos",
       "ontology": {
-        "who": "$f:\\mathbb N^k\\to\\mathbb N$.",
-        "how": "Usar unario $n\\mapsto I^n$; $g(I^{n_1},\\dots,I^{n_k})=I^{f(n_1,\\dots,n_k)}$. $f$ computable sii $g$ computable.",
-        "mean": "Codificación binaria y unaria efectivamente interconvertibles preservan computabilidad, pero pueden cambiar complejidad medida por longitud.",
-        "when": "Al transportar funciones numéricas a cadenas.",
+        "who": "Sea $k\\ge1$ y $f:\\mathbb N^k\\to\\mathbb N$. Sea I un símbolo y $\\eta(n)=I^n$.",
+        "how": "Definimos $g:(\\{I\\}^*)^k\\to\\{I\\}^*$ mediante\n$$\\boxed{g(I^{n_1},\\ldots,I^{n_k})=I^{f(n_1,\\ldots,n_k)}}$$\n$$\\boxed{f\\text{ computable}\\iff g\\text{ computable por MT}.}$$",
+        "mean": "La codificación unaria permite transportar funciones numéricas al modelo de palabras sin introducir operaciones aritméticas primitivas. La inversa de η es la longitud. Los argumentos se delimitan mediante blancos y la salida debe satisfacer el protocolo de funciones. Otras codificaciones efectivamente convertibles, como binario, dan la misma noción de computabilidad; no necesariamente la misma complejidad, porque el tamaño de una representación puede ser exponencial respecto de otra.",
+        "when": "Al expresar operaciones aritméticas y comparar modelos de computación de funciones numéricas.",
         "cause": "Def. 4.6",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$f:\\mathbb N^k\\to\\mathbb N$.",
-        "what": "Computar funciones numéricas",
+        "where": "$\\eta:\\mathbb N\\to\\{I\\}^*$ es una biyección; $\\eta(0)=\\varepsilon$.",
+        "what": "Transporte de la computabilidad de funciones de naturales a funciones sobre representaciones unarias.",
         "for": "Traducir cálculo numérico a cálculo de cadenas.",
         "why": "La codificación separa valor matemático de longitud de representación."
       },
-      "recap": "Usar unario $n\\mapsto I^n$; $g(I^{n_1},\\dots,I^{n_k})=I^{f(n_1,\\dots,n_k)}$. $f$ computable sii $g$ computable."
+      "recap": "Usar unario $n\\mapsto I^n$; $g(I^{n_1},\\dots,I^{n_k})=I^{f(n_1,\\dots,n_k)}$. $f$ computable sii $g$ computable.",
+      "edition": "extended"
     },
     {
       "id": "114",
@@ -128,18 +133,19 @@
       "chapter": "4",
       "section": "Modelo y protocolos",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma_0^*$, $\\#\\notin\\Sigma_0$.",
-        "how": "Decidir: computar función total $f_L(w)=S$ si $w\\in L$, $N$ si no. Aceptar: $w\\in L\\iff\\exists u,a,v:(s,\\#w\\underline\\#)\\vdash_M^*(h,u,a,v)$.",
-        "mean": "Navarro usa detención como aceptación, sin estado de rechazo. Decisor termina siempre, aceptador puede no detenerse fuera de $L$. No confundir con aceptación por estado final de AP/AFD.",
-        "when": "Al diferenciar un decisor total de un semidecisor.",
+        "who": "Sea $\\Sigma_0$ un alfabeto que no contiene blanco y $L\\subseteq\\Sigma_0^*$. Sean S,N símbolos de respuesta distintos y no blancos.",
+        "how": "Definimos la función característica en el protocolo de Navarro:\n$$f_L(w)=\\begin{cases}S&w\\in L,\\\\N&w\\notin L.\\end{cases}$$\n$$\\boxed{L\\in\\mathrm{DEC}\\iff f_L\\text{ es computable por MT}}$$\n$$\\boxed{L\\in\\mathrm{RE}\\iff\\exists M\\ \\forall w\\in\\Sigma_0^*:\\ (w\\in L\\iff\\exists u,a,v:\\ (s,\\#w\\underline{\\#})\\vdash_M^*(h,u,a,v))}$$\nAquí u,a,v deben formar una configuración válida.",
+        "mean": "Un decisor responde correctamente sí o no y se detiene siempre. Un aceptador de Navarro se detiene exactamente en las palabras del lenguaje, sin exigir salida particular. Para las no pertenecientes puede ejecutar indefinidamente o quedar colgado, pero no llegar a h. Por ello no se puede interpretar toda falta de detención como respuesta negativa obtenida en tiempo finito. DEC está incluida en RE: tras decidir, detenerse solo si la respuesta es S; en otro caso ejecutar un ciclo infinito. Esta definición equivale a la variante estándar de semidecisión con estado aceptante y eventual estado de rechazo, si se reemplaza el rechazo por un ciclo.",
+        "when": "Al escoger si la meta exige decidir pertenencia o solamente certificar los casos positivos.",
         "cause": "Defs. 4.7–4.8; Obs. 4.3",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$L\\subseteq\\Sigma_0^*$, $\\#\\notin\\Sigma_0$.",
-        "what": "Decidibilidad y aceptabilidad",
+        "where": "$\\mathrm{DEC}(\\Sigma_0)$ y $\\mathrm{RE}(\\Sigma_0)$ son clases de lenguajes.",
+        "what": "Distinción formal entre reconocer los casos positivos y decidir correctamente todos los casos.",
         "for": "Identificar qué debe demostrarse sobre entradas positivas y negativas.",
         "why": "La detención certifica pertenencia, no necesariamente la ausencia de ella."
       },
-      "recap": "Decidir: computar función total $f_L(w)=S$ si $w\\in L$, $N$ si no. Aceptar: $w\\in L\\iff\\exists u,a,v:(s,\\#w\\underline\\#)\\vdash_M^*(h,u,a,v)$."
+      "recap": "Decidir: computar función total $f_L(w)=S$ si $w\\in L$, $N$ si no. Aceptar: $w\\in L\\iff\\exists u,a,v:(s,\\#w\\underline\\#)\\vdash_M^*(h,u,a,v)$.",
+      "edition": "extended"
     },
     {
       "id": "115",
@@ -151,18 +157,19 @@
       "chapter": "4",
       "section": "Modelo y protocolos",
       "ontology": {
-        "who": "Módulos con estados disjuntos, entrada y salida convenidas.",
-        "how": "Acciones primitivas: $\\leftarrow$, $\\rightarrow$, escribir $b\\in\\Sigma$ (cada una termina en $h$ local). Componer módulos reemplazando salidas por entrada del siguiente; aristas condicionales según símbolo leído; bucles por composición.",
-        "mean": "Máquinas de búsqueda izquierda/derecha de símbolo o conjunto, borrar $B$, desplazamientos $S_{\\leftarrow}, S_{\\rightarrow}$, copiar y comparar: implementables con control finito y movimientos. Toda prueba de módulo debe declarar pre/postcondición, posición de cabezal y terminación.",
-        "when": "Al componer algoritmos de cinta con contratos de entrada/salida.",
+        "who": "Sean $M_1,M_2$ máquinas con estados renombrados disjuntamente, alfabeto común y protocolos compatibles.",
+        "how": "Primitivas: escribir $b\\in\\Sigma$, mover izquierda o mover derecha y pasar al estado de detención local.\nComposición secuencial: redirigir cada transición de $M_1$ cuyo destino es h hacia el inicial de $M_2$; conservar las acciones y las transiciones restantes.\n$$\\boxed{C\\vdash_{M_1}^*(h,u,a,v),\\ (s_2,u,a,v)\\vdash_{M_2}^*D\\Rightarrow C\\vdash_{M_1;M_2}^*D}$$\nLa notación supone identificados los estados de las copias correspondientes.\nPara una bifurcación por símbolo, usar un estado de control cuya transición selecciona el módulo según la celda leída.",
+        "mean": "La composición no requiere copiar toda la cinta: se conserva la configuración de datos y cambia el control. Un salto sin modificación de cinta puede escribir de nuevo el símbolo leído. Los bucles se representan redirigiendo salidas a estados anteriores. El diagrama modular es correcto si cada módulo satisface su contrato, las salidas coinciden con las entradas siguientes y se demuestra la terminación cuando se requiere una función total. Las macros no aumentan la capacidad expresiva porque se expanden a una tabla de transiciones finita.",
+        "when": "Al construir máquinas grandes mediante subrutinas legibles.",
         "cause": "Defs. 4.9–4.12; Obs. 4.4–4.5",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "Módulos con estados disjuntos, entrada y salida convenidas.",
-        "what": "Notación modular de MT",
+        "where": "Los módulos son abreviaciones de MT finitas, no operaciones primitivas nuevas.",
+        "what": "Abstracción de construcción de máquinas mediante composición de módulos con contratos de cinta.",
         "for": "Diseñar MT a alto nivel sin listar todas las celdas de $\\delta$.",
         "why": "El renombramiento y las conexiones conservan el comportamiento modular."
       },
-      "recap": "Acciones primitivas: $\\leftarrow$, $\\rightarrow$, escribir $b\\in\\Sigma$ (cada una termina en $h$ local). Componer módulos reemplazando salidas por entrada del siguiente; aristas condicionales según símbolo leído; bucles por composición."
+      "recap": "Acciones primitivas: $\\leftarrow$, $\\rightarrow$, escribir $b\\in\\Sigma$ (cada una termina en $h$ local). Componer módulos reemplazando salidas por entrada del siguiente; aristas condicionales según símbolo leído; bucles por composición.",
+      "edition": "extended"
     },
     {
       "id": "116",
@@ -174,18 +181,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "$k>0$ fijo, $M=(K,\\Sigma,\\delta,s)$.",
-        "how": "$\\delta:K\\times\\Sigma^k\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})^k$. Configuración $(q,(u_i,a_i,v_i)_{i=1}^k)$; cada cinta se actualiza según regla de una cinta.",
-        "mean": "Arranca cinta 1 con $\\#w\\underline\\#$, otras en blanco; al terminar salida en cinta 1, ignorar restantes. Se pueden simular acciones de un solo cabezal manteniendo los demás símbolos.",
-        "when": "Cuando varias cintas de trabajo facilitan el algoritmo.",
+        "who": "Sea $k\\ge1$ fijo. Sean K, Σ, s, h y # como en una MTD.",
+        "how": "$$\\boxed{M=(K,\\Sigma,\\delta,s)}$$\n$$\\delta:K\\times\\Sigma^k\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})^k.$$\n$$C=(q,(u_1,a_1,v_1),\\ldots,(u_k,a_k,v_k)).$$\nSi $\\delta(q,(a_i)_i)=(p,(b_i)_i)$, cada cinta cambia por su acción $b_i$ según las reglas de una cinta, y el estado común pasa a p.",
+        "mean": "La función consulta simultáneamente los k símbolos bajo los cabezales. Si una acción intenta salir por la izquierda de alguna cinta, no se obtiene configuración sucesora válida. El número de cintas es un parámetro fijo de la máquina, no una función de la entrada. La entrada se coloca inicialmente en la primera cinta y las restantes se inician blancas bajo el convenio de trabajo; para funciones se usa un protocolo de salida acordado. Varias cintas pueden simplificar el diseño y reducir tiempo, pero no permiten calcular funciones no computables en una cinta.",
+        "when": "Al separar entrada, almacenamiento auxiliar y salida para diseñar un algoritmo.",
         "cause": "Defs. 4.13–4.16",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$k>0$ fijo, $M=(K,\\Sigma,\\delta,s)$.",
-        "what": "MT de k cintas",
+        "where": "Cada cinta posee su cabezal y contenido finito representado por $(u_i,a_i,v_i)$.",
+        "what": "Variante de MT con un número fijo de cintas, cada una con cabezal independiente.",
         "for": "Separar memoria de entrada, trabajo y salida.",
         "why": "La función de transición observa un número fijo de cabezales."
       },
-      "recap": "$\\delta:K\\times\\Sigma^k\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})^k$. Configuración $(q,(u_i,a_i,v_i)_{i=1}^k)$; cada cinta se actualiza según regla de una cinta."
+      "recap": "$\\delta:K\\times\\Sigma^k\\to(K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})^k$. Configuración $(q,(u_i,a_i,v_i)_{i=1}^k)$; cada cinta se actualiza según regla de una cinta.",
+      "edition": "extended"
     },
     {
       "id": "117",
@@ -197,18 +205,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "$M$ MT de $k$ cintas fijo.",
-        "how": "Existe MT de una cinta que simula $M$, preserva función/aceptación.",
-        "mean": "Codificar las $k$ cintas y marcas de cabezal en segmentos o pistas de una sola cinta; explorar para leer símbolos marcados, determinar acción, actualizar marcas y ampliar si necesario; cada paso se simula en tiempo finito. Cinta bidimensional y doblemente infinita también simulables por codificación efectiva.",
-        "when": "Para un número fijo de cintas.",
+        "who": "Sea M una MTD de k cintas, con k fijo y finito.",
+        "how": "$$\\boxed{\\forall M\\text{ de k cintas}\\ \\exists M'\\text{ de una cinta que simula }M}$$\nEn particular, para el protocolo correspondiente,\n$$\\mathcal L(M')=\\mathcal L(M),$$\ny si M computa una función f, M' puede computar f.",
+        "mean": "Esquema constructivo: representar las cintas como k pistas o como bloques delimitados, marcando la posición de cada cabezal. En cada ciclo, recorrer la representación para recoger los k símbolos leídos en el control finito, consultar δ de M y efectuar otra pasada que actualiza símbolos y marcas, ampliando el espacio codificado cuando se necesita. Como k y el alfabeto son fijos, el control puede almacenar esa tupla de símbolos. Un ciclo finito reproduce exactamente un paso de M; por inducción la representación permanece correcta. Al detenerse la máquina simulada, decodificar la salida y restaurar el protocolo. Si la máquina simulada no se detiene, el simulador no debe producir una falsa detención. Esto demuestra equivalencia computacional, no igualdad de tiempo.",
+        "when": "Al demostrar computabilidad usando una máquina con varias cintas más fácil de diseñar.",
         "cause": "Lema 4.1; §4.4",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$M$ MT de $k$ cintas fijo.",
-        "what": "Equivalencia de una y varias cintas",
+        "where": "La simulación codifica sus configuraciones sobre una sola cinta con símbolos auxiliares finitos.",
+        "what": "Teorema de simulación que conserva capacidad de cómputo al reemplazar varias cintas por una.",
         "for": "Usar la variante más cómoda sin alterar computabilidad.",
         "why": "Una sola cinta puede codificar y actualizar todas las cintas simuladas."
       },
-      "recap": "Existe MT de una cinta que simula $M$, preserva función/aceptación."
+      "recap": "Existe MT de una cinta que simula $M$, preserva función/aceptación.",
+      "edition": "extended"
     },
     {
       "id": "118",
@@ -220,18 +229,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "$K,\\Sigma,s$ como MTD.",
-        "how": "$M=(K,\\Sigma,\\Delta,s)$, $\\Delta\\subseteq(K\\times\\Sigma)\\times((K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\}))$. Misma configuración y reglas de acción, con relación en vez de función.",
-        "mean": "Acepta sii existe camino finito a $h$. Puede haber múltiples resultados y ramas infinitas; no adecuada para función unívoca sin condición extra.",
-        "when": "Cuando una configuración admite varias acciones válidas.",
+        "who": "Sean K,Σ,s,h,# como en una MT determinística.",
+        "how": "$$\\boxed{M=(K,\\Sigma,\\Delta,s)}$$\n$$\\Delta\\subseteq(K\\times\\Sigma)\\times((K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\})).$$\n$$C\\vdash_M C'\\iff\\exists((q,a),(p,b))\\in\\Delta$$\ncompatible con C y cuya acción b produce C' según las reglas de MT.\n$$w\\in\\mathcal L(M)\\iff\\exists C'\\text{ con estado }h:\\ C_{\\mathrm{ini}}(w)\\vdash_M^*C'.$$",
+        "mean": "Una configuración puede tener ninguna, una o varias transiciones válidas. El árbol de cómputos posee ramificación finita porque Δ es finita. La aceptación exige una rama finita detenida, no que todas las ramas terminen. Una rama infinita o colgada no impide aceptar si otra alcanza h. Una MTD se obtiene como caso particular usando el grafo de δ. La equivalencia con MTD para aceptabilidad se demuestra mediante búsqueda justa de ramas; una elección arbitraria de una rama no es suficiente.",
+        "when": "Al expresar una búsqueda de testigos o describir un reconocedor con alternativas.",
         "cause": "Def. 4.17; Obs. 4.6",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$K,\\Sigma,s$ como MTD.",
-        "what": "MT no determinística (MTND)",
+        "where": "$\\Delta$ es una relación finita de pares estado/símbolo y destino/acción. Las configuraciones son las de la MTD.",
+        "what": "Variante de MT cuya relación de transición admite alternativas y aceptación por existencia de rama.",
         "for": "Modelar búsqueda y elecciones existenciales.",
         "why": "La relación genera un árbol de elecciones computacionales."
       },
-      "recap": "$M=(K,\\Sigma,\\Delta,s)$, $\\Delta\\subseteq(K\\times\\Sigma)\\times((K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\}))$. Misma configuración y reglas de acción, con relación en vez de función."
+      "recap": "$M=(K,\\Sigma,\\Delta,s)$, $\\Delta\\subseteq(K\\times\\Sigma)\\times((K\\cup\\{h\\})\\times(\\Sigma\\cup\\{\\leftarrow,\\rightarrow\\}))$. Misma configuración y reglas de acción, con relación en vez de función.",
+      "edition": "extended"
     },
     {
       "id": "119",
@@ -243,18 +253,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "$M$ MTND con ramificación finita.",
-        "how": "Existe MTD $M'$ con $\\mathcal L(M')=\\mathcal L(M)$.",
-        "mean": "Enumerar caminos por profundidad (BFS o profundización iterativa), simular cada secuencia finita de elecciones desde entrada original, detener al alcanzar $h$. Si existe camino aceptante se alcanza a profundidad finita; si no, jamás aceptar. DFS ingenuo puede quedarse en rama infinita.",
-        "when": "Para MTND de ramificación finita.",
+        "who": "Sea M una MTND finitamente ramificada. Sea $C_{\\mathrm{ini}}(w)$ su configuración inicial.",
+        "how": "$$\\boxed{\\forall M\\text{ MTND}\\ \\exists D\\text{ MTD}:\\mathcal L(D)=\\mathcal L(M)}$$\nDefinimos niveles de búsqueda:\n$$B_0=\\{C_{\\mathrm{ini}}(w)\\},\\qquad B_{j+1}=\\bigcup_{C\\in B_j}\\mathrm{Suc}_M(C).$$\n$$w\\in\\mathcal L(M)\\iff\\exists j\\in\\mathbb N:\\ B_j\\text{ contiene una configuración detenida}.$$",
+        "mean": "El simulador enumera los niveles por anchura, almacenando configuraciones finitas. Cada nivel se calcula en tiempo finito, ya que la ramificación es finita y cada transición es efectiva. Si hay un camino aceptante de largo j, se descubre tras explorar niveles hasta j. Si ninguno existe, nunca se detiene aceptando; si un nivel se agota, entra a un ciclo deliberado para respetar el protocolo. La búsqueda en profundidad no es válida sin una estrategia justa: puede quedarse para siempre en la primera rama infinita. La simulación conserva qué lenguajes son aceptables, no el costo temporal.",
+        "when": "Al reemplazar no determinismo por una búsqueda determinística exhaustiva.",
         "cause": "Lema 4.2; §4.5",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$M$ MTND con ramificación finita.",
-        "what": "Simulación determinística de MTND",
+        "where": "El árbol de cómputos contiene caminos finitos de configuraciones; cada nivel es finito y efectivamente generable.",
+        "what": "Teorema de simulación que elimina el no determinismo para aceptabilidad mediante exploración justa.",
         "for": "Conservar aceptabilidad; analizar costo aparte.",
         "why": "La enumeración por profundidad alcanza toda rama aceptante finita."
       },
-      "recap": "Existe MTD $M'$ con $\\mathcal L(M')=\\mathcal L(M)$."
+      "recap": "Existe MTD $M'$ con $\\mathcal L(M')=\\mathcal L(M)$.",
+      "edition": "extended"
     },
     {
       "id": "120",
@@ -266,18 +277,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "$K=\\{q_1,\\ldots,q_m\\}$, $\\Sigma=\\{a_1=\\#,a_2,\\ldots,a_l\\}$.",
-        "how": "$\\lambda(h)=I,\\lambda(q_i)=I^{i+1},\\lambda(\\leftarrow)=I,\\lambda(\\rightarrow)=I^2,\\lambda(a_i)=I^{i+2}$. Celda $S_{ij}=c\\lambda(q_i)c\\lambda(a_j)c\\lambda(p)c\\lambda(b)c$ para $\\delta(q_i,a_j)=(p,b)$. $\\rho(M)=c\\lambda(s)cS_{11}\\cdots S_{ml}c$ en orden de tabla. $\\rho(w)=c\\lambda(w_1)c\\cdots\\lambda(w_n)c$; $\\rho(\\varepsilon)=c$.",
-        "mean": "$\\lambda$ no inyectiva globalmente: posición del campo distingue tipos. Renombrar cualquier máquina a forma codificable; verificar sintaxis y tabla completa efectivamente.",
-        "when": "Al representar una máquina mediante un alfabeto común.",
+        "who": "Sea M codificable, $K=\\{q_1,\\ldots,q_m\\}$, $\\Sigma=\\{a_1,\\ldots,a_\\ell\\}$, $a_1=\\#$. Sea el alfabeto descriptivo $\\{I,c\\}$.",
+        "how": "Asignación de códigos según Navarro:\n$$\\lambda(h)=I,\\quad\\lambda(q_i)=I^{i+1},$$\n$$\\lambda(\\leftarrow)=I,\\quad\\lambda(\\rightarrow)=I^2,\\quad\\lambda(a_j)=I^{j+2}.$$\nSi $\\delta(q_i,a_j)=(p,b)$:\n$$S_{ij}=c\\lambda(q_i)c\\lambda(a_j)c\\lambda(p)c\\lambda(b)c.$$\nEn orden por estado y luego símbolo:\n$$\\boxed{\\rho(M)=c\\lambda(s)cS_{11}S_{12}\\cdots S_{m\\ell}c}$$\n$$\\boxed{\\rho(w)=c\\lambda(w_1)c\\cdots\\lambda(w_n)c,\\quad\\rho(\\varepsilon)=c.}$$",
+        "mean": "Cada celda codifica cuatro campos; los separadores permiten recuperar su estructura. Los mismos códigos pueden representar objetos distintos en campos de tipos diferentes: I representa h en un campo de estado y movimiento izquierdo en un campo de acción. Para validar una descripción se comprueba que la tabla sea completa, que los índices sean coherentes y que s esté entre los estados. Las máquinas arbitrarias se renombrarán en un repertorio común antes de codificarse. Los códigos válidos permiten manipular programas como palabras y construir una máquina universal. La asignación de estados y símbolos concretos es una convención de representación, no una propiedad intrínseca de la computación.",
+        "when": "Al transformar máquinas y entradas en datos de una MT universal o de una reducción.",
         "cause": "Defs. 4.18–4.22",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$K=\\{q_1,\\ldots,q_m\\}$, $\\Sigma=\\{a_1=\\#,a_2,\\ldots,a_l\\}$.",
-        "what": "Codificación de MT de Navarro",
+        "where": "$\\rho(M),\\rho(w)\\in\\{I,c\\}^*$. Los códigos unarios se interpretan según la posición del campo.",
+        "what": "Codificación efectiva de tablas de MT y palabras en un alfabeto común de dos símbolos.",
         "for": "Representar programas y datos como cadenas del mismo alfabeto.",
         "why": "Los delimitadores y posiciones de campos permiten decodificar la tabla."
       },
-      "recap": "$\\lambda(h)=I,\\lambda(q_i)=I^{i+1},\\lambda(\\leftarrow)=I,\\lambda(\\rightarrow)=I^2,\\lambda(a_i)=I^{i+2}$. Celda $S_{ij}=c\\lambda(q_i)c\\lambda(a_j)c\\lambda(p)c\\lambda(b)c$ para $\\delta(q_i,a_j)=(p,b)$. $\\rho(M)=c\\lambda(s)cS_{11}\\cdots S_{ml}c$ en orden de tabla. $\\rho(w)=c\\lambda(w_1)c\\cdots\\lambda(w_n)c$; $\\rho(\\varepsilon)=c$."
+      "recap": "$\\lambda(h)=I,\\lambda(q_i)=I^{i+1},\\lambda(\\leftarrow)=I,\\lambda(\\rightarrow)=I^2,\\lambda(a_i)=I^{i+2}$. Celda $S_{ij}=c\\lambda(q_i)c\\lambda(a_j)c\\lambda(p)c\\lambda(b)c$ para $\\delta(q_i,a_j)=(p,b)$. $\\rho(M)=c\\lambda(s)cS_{11}\\cdots S_{ml}c$ en orden de tabla. $\\rho(w)=c\\lambda(w_1)c\\cdots\\lambda(w_n)c$; $\\rho(\\varepsilon)=c$.",
+      "edition": "extended"
     },
     {
       "id": "121",
@@ -289,18 +301,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "$M$ codificable, $w$ entrada válida.",
-        "how": "MUT recibe $\\rho(M)\\rho(w)$ delimitados; simula $M$ sobre $w$, deteniéndose sii $M$ llega a $h$ y reproduce $(h,\\#\\rho(u)\\lambda(a)\\rho(v))$ con cabezal en primera $c$ de $\\rho(v)$ cuando $M$ se detiene en $(h,u,a,v)$. Si $M$ se cuelga, la MUT se cuelga.",
-        "mean": "Intérprete: conservar descripción de $\\delta$, estado y cinta simulada; buscar celda correspondiente al par actual, ejecutar acción, repetir. Validar código si se desea reconocer lenguaje de pares.",
-        "when": "Cuando programa y entrada se entregan como cadenas.",
+        "who": "Sea M una MT codificable y $w\\in(\\Sigma\\setminus\\{\\#\\})^*$; sean $\\rho,\\lambda$ las codificaciones de Navarro.",
+        "how": "Configuración inicial de U:\n$$(s_U,\\#\\rho(M)\\rho(w)\\underline{\\#}).$$\nSi $(s,\\#w\\underline{\\#})\\vdash_M^*(h,u,a,v)$, U termina con cinta\n$$\\boxed{\\#\\rho(u)\\lambda(a)\\rho(v)}$$\ny cabezal en la primera c de $\\rho(v)$.\n$$\\boxed{U\\text{ se detiene en }h\\iff M\\text{ se detiene en }h\\text{ frente a }w.}$$\nLa Def. 4.23 distingue además ejecución infinita y máquina colgada.",
+        "mean": "Esquema: almacenar por separado la cinta simulada codificada, la tabla de M y el estado actual codificado. Consultar la tabla buscando la pareja de estado y símbolo leído, y modificar la representación de la cinta según la acción. Se actualiza también el código del estado. Cada ciclo realiza un paso simulado, y la inducción sobre ciclos prueba conservación de la configuración. Al alcanzar h se produce la representación de salida. Si M se cuelga, se puede producir un bloqueo equivalente; si sigue indefinidamente, U no alcanza h. La definición supone entradas válidas: para aceptar un lenguaje de códigos, se añade una validación y se trata el código inválido como no aceptado.",
+        "when": "Al ejecutar una máquina descrita como entrada o establecer propiedades del problema de detención.",
         "cause": "Def. 4.23; §4.6",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$M$ codificable, $w$ entrada válida.",
-        "what": "Máquina universal de Turing (MUT)",
+        "where": "La máquina universal U trabaja sobre un alfabeto que contiene I,c y símbolos auxiliares, con un protocolo de representación de la configuración simulada.",
+        "what": "Máquina que interpreta descripciones de otras MT y simula sus cómputos sobre datos codificados.",
         "for": "Fundamentar programas como datos y problema de detención.",
         "why": "Un intérprete de tabla puede reproducir cada transición."
       },
-      "recap": "MUT recibe $\\rho(M)\\rho(w)$ delimitados; simula $M$ sobre $w$, deteniéndose sii $M$ llega a $h$ y reproduce $(h,\\#\\rho(u)\\lambda(a)\\rho(v))$ con cabezal en primera $c$ de $\\rho(v)$ cuando $M$ se detiene en $(h,u,a,v)$. Si $M$ se cuelga, la MUT se cuelga."
+      "recap": "MUT recibe $\\rho(M)\\rho(w)$ delimitados; simula $M$ sobre $w$, deteniéndose sii $M$ llega a $h$ y reproduce $(h,\\#\\rho(u)\\lambda(a)\\rho(v))$ con cabezal en primera $c$ de $\\rho(v)$ cuando $M$ se detiene en $(h,u,a,v)$. Si $M$ se cuelga, la MUT se cuelga.",
+      "edition": "extended"
     },
     {
       "id": "122",
@@ -312,18 +325,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "Noción informal de procedimiento efectivo.",
-        "how": "Toda función efectivamente computable es computable por MT (y viceversa en la interpretación habitual).",
-        "mean": "No es teorema formal sobre un concepto matemático previamente fijado: relaciona intuición de algoritmo con modelo. Equivalencias entre modelos formales sí son teoremas.",
-        "when": "Al pasar de un procedimiento informal a un modelo formal.",
+        "who": "Sea f una función sobre objetos efectivamente representados como palabras o naturales. La noción de procedimiento efectivo es intuitiva y no se ha definido como un conjunto matemático independiente.",
+        "how": "Tesis de Church–Turing:\n$$\\boxed{f\\text{ efectivamente calculable}\\Longleftrightarrow f\\text{ computable por MT}}$$\nEl bicondicional expresa la identificación habitual entre una noción informal y el modelo formal, no un teorema derivado de axiomas sobre la primera.",
+        "mean": "La dirección de que una MT representa un procedimiento efectivo se apoya en que cada paso es una regla finita, local y mecánica. La tesis afirma que la noción intuitiva no excede este poder. Las equivalencias entre modelos formales (MT, RAM razonables, cálculo lambda, sistemas de reescritura) son teoremas y constituyen evidencia de robustez, pero no demuestran por sí solas una tesis sobre una noción no formalizada. No confundir computabilidad con eficiencia: un procedimiento puede ser computable y necesitar recursos enormes.",
+        "when": "Al justificar que un algoritmo descrito de manera suficientemente precisa puede implementarse en una MT.",
         "cause": "Def. 4.24",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "Noción informal de procedimiento efectivo.",
-        "what": "Tesis de Church–Turing",
+        "where": "La computabilidad por MT sí tiene una definición formal; la efectividad intuitiva pertenece al plano metamatemático.",
+        "what": "Tesis metamatemática que identifica procedimiento efectivo con computabilidad por máquina de Turing.",
         "for": "Justificar pseudocódigo algorítmico en pruebas de computabilidad.",
         "why": "La tesis conecta la intuición de efectividad con computación de MT."
       },
-      "recap": "Toda función efectivamente computable es computable por MT (y viceversa en la interpretación habitual)."
+      "recap": "Toda función efectivamente computable es computable por MT (y viceversa en la interpretación habitual).",
+      "edition": "extended"
     },
     {
       "id": "123",
@@ -335,18 +349,19 @@
       "chapter": "4",
       "section": "Variantes, universalidad y tesis de Church",
       "ontology": {
-        "who": "Máquina de acceso aleatorio con registros/celdas de enteros, programa finito.",
-        "how": "Operaciones de lectura, escritura, aritmética y saltos, direccionamiento directo/indirecto. RAM y MT son equivalentes computacionalmente.",
-        "mean": "MT simula registros con codificaciones finitas y búsqueda; RAM simula cinta mediante celdas indexadas y cabeza como índice. Para complejidad debe fijarse costo de operar enteros (no asumir aritmética arbitraria de costo constante).",
-        "when": "Al cambiar entre memoria de acceso aleatorio y cinta.",
+        "who": "Sea una RAM con programa finito, contador de instrucción, celdas de memoria indexadas por naturales y operaciones efectivas sobre enteros.",
+        "how": "En el modelo de Navarro se disponen operaciones de lectura/escritura, aritmética y saltos; el direccionamiento puede ser directo o indirecto.\n$$\\boxed{\\mathrm{Comp}_{\\mathrm{RAM}}=\\mathrm{Comp}_{\\mathrm{MT}}}$$\nLa igualdad se refiere a funciones computables con codificaciones efectivas compatibles.",
+        "mean": "MT→RAM: guardar los símbolos de la cinta en celdas, el índice del cabezal en un registro y el control en el programa; cada transición se traduce en operaciones finitas. RAM→MT: representar en cinta un listado finito de direcciones y valores, buscar una dirección por recorrido y simular las operaciones aritméticas mediante algoritmos sobre sus representaciones. Una instrucción se traduce en una cantidad finita de pasos y se conserva el contador de programa. La equivalencia presupone operaciones básicas computables y no oráculos; la igualdad de funciones no implica igualdad de costos. Para complejidad, se debe fijar si las operaciones sobre enteros cobran por bits o por instrucción.",
+        "when": "Al usar algoritmos convencionales de memoria indexada para demostrar computabilidad.",
         "cause": "Def. 4.25; Lema 4.3",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "Máquina de acceso aleatorio con registros/celdas de enteros, programa finito.",
-        "what": "Modelo RAM y equivalencia",
+        "where": "Una configuración RAM incluye el contador, registros y contenido de memoria con soporte finito.",
+        "what": "Modelo de memoria indexada y resultado de equivalencia de funciones computables con las MT.",
         "for": "Abstraer del modelo al diseñar algoritmos.",
         "why": "Las representaciones finitas permiten simulación mutua."
       },
-      "recap": "Operaciones de lectura, escritura, aritmética y saltos, direccionamiento directo/indirecto. RAM y MT son equivalentes computacionalmente."
+      "recap": "Operaciones de lectura, escritura, aritmética y saltos, direccionamiento directo/indirecto. RAM y MT son equivalentes computacionalmente.",
+      "edition": "extended"
     },
     {
       "id": "124",
@@ -358,18 +373,19 @@
       "chapter": "4",
       "section": "Gramáticas dependientes del contexto",
       "ontology": {
-        "who": "$G=(V,\\Sigma,R,S)$, $V,\\Sigma$ finitos disjuntos.",
-        "how": "$R\\subseteq(V\\cup\\Sigma)^*\\times(V\\cup\\Sigma)^*$ finito, lado izquierdo no vacío y con al menos un no terminal. $xuy\\Rightarrow_G xvy$ si $u\\to v\\in R$. $\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}$.",
-        "mean": "Navarro usa GDC sin restricción de no acortamiento (tipo 0 en terminología estándar). No confundir con gramáticas tipo 1 sensibles al contexto, que tienen condición de longitud.",
-        "when": "Cuando las reglas sustituyen subcadenas con variables.",
+        "who": "Sean V,Σ conjuntos finitos disjuntos de no terminales y terminales, $S\\in V$. Sea $D=V\\cup\\Sigma$.",
+        "how": "Una GDC (irrestricta, en la terminología de Navarro) es\n$$\\boxed{G=(V,\\Sigma,R,S)}$$\n$$R\\subseteq(D^+\\setminus\\Sigma^*)\\times D^*,\\quad|R|<\\infty.$$\nPara $u,v\\in D^*$ y $x\\to z\\in R$:\n$$uxv\\Rightarrow_G uzv.$$\n$$\\boxed{\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}.}$$",
+        "mean": "El lado izquierdo debe contener al menos un no terminal; el derecho puede ser vacío. A diferencia de GLC, una regla puede examinar y sustituir varios símbolos consecutivos, incluidos vecinos terminales. No se impone que las reglas preserven o aumenten longitud. Por eso no se debe confundir GDC irrestricta con gramática sensible al contexto en el sentido no contractivo de Chomsky. La clausura de derivación conserva el significado de camino finito. La inclusión de GLC en GDC es inmediata por las formas de sus reglas.",
+        "when": "Al representar reescrituras que inspeccionan contexto o simulan configuraciones de MT.",
         "cause": "Defs. 4.26–4.30",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$G=(V,\\Sigma,R,S)$, $V,\\Sigma$ finitos disjuntos.",
-        "what": "Gramática dependiente del contexto (GDC)",
+        "where": "Las formas sentenciales pertenecen a $D^*$ y el lenguaje generado a $\\mathcal P(\\Sigma^*)$.",
+        "what": "Sistema de reescritura irrestricta con producciones que pueden sustituir bloques que contienen variables.",
         "for": "Modelar reescritura general, con contexto.",
         "why": "El contexto permite simular modificaciones locales arbitrarias."
       },
-      "recap": "$R\\subseteq(V\\cup\\Sigma)^*\\times(V\\cup\\Sigma)^*$ finito, lado izquierdo no vacío y con al menos un no terminal. $xuy\\Rightarrow_G xvy$ si $u\\to v\\in R$. $\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}$."
+      "recap": "$R\\subseteq(V\\cup\\Sigma)^*\\times(V\\cup\\Sigma)^*$ finito, lado izquierdo no vacío y con al menos un no terminal. $xuy\\Rightarrow_G xvy$ si $u\\to v\\in R$. $\\mathcal L(G)=\\{w\\in\\Sigma^*:S\\Rightarrow_G^*w\\}$.",
+      "edition": "extended"
     },
     {
       "id": "125",
@@ -381,18 +397,19 @@
       "chapter": "4",
       "section": "Gramáticas dependientes del contexto",
       "ontology": {
-        "who": "$f:\\Sigma_0^*\\to\\Sigma_1^*$.",
-        "how": "Existen $x,y,x\\prime,y\\prime\\in(V\\cup\\Sigma)^*$ tales que, para toda entrada $u$ y salida candidata $v$, $xuy\\Rightarrow_G^*x\\prime vy\\prime\\iff v=f(u)$. Toda MT admite GDC que simula sus configuraciones y pasos.",
-        "mean": "Codificar cabezal y estado junto a símbolo leído; reglas locales para escritura, derecha e izquierda; usar marcadores de frontera y extender blanco cuando necesario. Solo limpiar marcas al alcanzar $h$. Recíproco: MT busca y aplica reglas, explorando derivaciones si necesario.",
-        "when": "Al calcular una función mediante reescritura.",
+        "who": "Sea $f:\\Sigma_0^*\\to\\Sigma_1^*$ total y G una GDC cuyos símbolos permiten representar entrada y salida.",
+        "how": "$$\\boxed{G\\text{ computa }f\\iff\\exists x,y,x',y'\\in(V\\cup\\Sigma)^*\\ \\forall u\\in\\Sigma_0^*,v\\in\\Sigma_1^*:\\ (xuy\\Rightarrow_G^*x'vy'\\iff v=f(u))}$$\n$$\\boxed{f\\text{ gramaticalmente computable}\\iff f\\text{ computable por MT}.}$$",
+        "mean": "Esquema MT→GDC: representar el estado actual mediante un único símbolo no terminal colocado junto al símbolo bajo el cabezal, y usar delimitadores de cinta. Para escritura, una regla reemplaza estado y símbolo leído; para movimientos, una regla que incluye el símbolo vecino desplaza el marcador. En el borde derecho se inserta un blanco adicional si hace falta. Reglas de inicialización y limpieza, habilitadas por marcadores exclusivos, implementan el protocolo y evitan obtener una salida antes de la detención. Así las derivaciones válidas reproducen los pasos de la MT.\n\nGDC→MT: enumerar por niveles todas las derivaciones desde la forma de entrada. En cada nivel hay una cantidad finita de reglas y posiciones posibles. Si se alcanza una forma de salida válida, se extrae v. La existencia y unicidad de f(u) en la hipótesis garantizan terminación con salida correcta. No se presupone terminación de todas las derivaciones. Este es un esquema de construcción del Teo. 4.1, no la tabla completa de reglas de una máquina concreta.",
+        "when": "Al demostrar equivalencia de cómputo funcional entre reescritura y máquinas.",
         "cause": "Def. 4.31; Lema 4.4; Teo. 4.1",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$f:\\Sigma_0^*\\to\\Sigma_1^*$.",
-        "what": "Funciones por gramáticas y simulación de MT",
+        "where": "Se usan formas sentenciales delimitadas con cursores o símbolos auxiliares que distinguen los estados de procesamiento.",
+        "what": "Caracterización equivalente de funciones computables por máquinas de Turing o sistemas de reescritura.",
         "for": "Preservar cálculo de funciones por reescritura.",
         "why": "Las configuraciones y transiciones de MT admiten codificación por palabras y reglas."
       },
-      "recap": "Existen $x,y,x\\prime,y\\prime\\in(V\\cup\\Sigma)^*$ tales que, para toda entrada $u$ y salida candidata $v$, $xuy\\Rightarrow_G^*x\\prime vy\\prime\\iff v=f(u)$. Toda MT admite GDC que simula sus configuraciones y pasos."
+      "recap": "Existen $x,y,x\\prime,y\\prime\\in(V\\cup\\Sigma)^*$ tales que, para toda entrada $u$ y salida candidata $v$, $xuy\\Rightarrow_G^*x\\prime vy\\prime\\iff v=f(u)$. Toda MT admite GDC que simula sus configuraciones y pasos.",
+      "edition": "extended"
     },
     {
       "id": "126",
@@ -404,18 +421,19 @@
       "chapter": "4",
       "section": "Gramáticas dependientes del contexto",
       "ontology": {
-        "who": "$G$ GDC, $w\\in\\Sigma^*$.",
-        "how": "Existe MTND que acepta $w$ sii $S\\Rightarrow_G^*w$.",
-        "mean": "Guardar $w$ en una cinta, forma sentencial inicialmente $S$ en otra; elegir regla y ocurrencia, reescribir, comprobar igualdad con $w$; detener solo si coincide. Cada derivación finita tiene rama simuladora.",
-        "when": "Dada una GDC y una entrada terminal.",
+        "who": "Sea G una GDC y $w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{\\forall G\\text{ GDC}\\ \\exists M\\text{ MTND}:\\mathcal L(M)=\\mathcal L(G)}$$\nEl reconocedor busca una derivación finita\n$$S=\\alpha_0\\Rightarrow_G\\cdots\\Rightarrow_G\\alpha_n=w.$$\nPor simulación de MTND, también existe una MTD aceptadora.",
+        "mean": "Guardar w en una cinta y una forma sentencial en otra. Comenzar con S; en cada ciclo, comparar la forma actual con w. Si coinciden, detenerse; si no, elegir no determinísticamente una regla y una posición donde su lado izquierdo coincide y ejecutar el reemplazo. Una rama que no puede continuar no acepta. Si w se deriva, existe una rama que reproduce exactamente sus pasos y llega a la comparación positiva. Si la máquina se detiene, cada cambio fue una producción válida, por lo que w se deriva. La búsqueda determinística por niveles constituye una alternativa directa. La recíproca de la equivalencia de lenguajes se obtiene simulando una MT aceptadora mediante reglas y generando las entradas aceptadas.",
+        "when": "Al convertir una descripción por reescritura irrestricta en un semidecisor.",
         "cause": "Teo. 4.2",
         "which": "Máquinas de Turing y tesis de Church",
-        "where": "$G$ GDC, $w\\in\\Sigma^*$.",
-        "what": "GDC a MTND",
+        "where": "Las formas alcanzables pueden ser infinitas, pero cada forma tiene un número finito y efectivamente calculable de sucesores.",
+        "what": "Construcción de un reconocedor de las palabras generadas por una gramática irrestricta.",
         "for": "Relacionar generación ilimitada con aceptabilidad.",
         "why": "Una rama de MTND puede reproducir cualquier derivación finita."
       },
-      "recap": "Existe MTND que acepta $w$ sii $S\\Rightarrow_G^*w$."
+      "recap": "Existe MTND que acepta $w$ sii $S\\Rightarrow_G^*w$.",
+      "edition": "extended"
     }
   ]
 }

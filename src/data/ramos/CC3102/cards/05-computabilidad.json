@@ -13,18 +13,19 @@
       "chapter": "5",
       "section": "Decidibilidad y aceptabilidad",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$, DEC decidibles, RE aceptables.",
-        "how": "$L\\in\\mathrm{DEC}\\Rightarrow L^c\\in\\mathrm{DEC}$ (invertir S/N). $L\\in\\mathrm{DEC}\\Rightarrow L\\in\\mathrm{RE}$ (detener en S, bucle en N). $L\\in\\mathrm{RE}\\land L^c\\in\\mathrm{RE}\\Rightarrow L\\in\\mathrm{DEC}$.",
-        "mean": "Para última implicación, simular ambos aceptadores alternando pasos hasta que uno llegue a $h$; exactamente uno acepta cada entrada. Así $\\mathrm{DEC}=\\mathrm{RE}\\cap\\mathrm{coRE}$. RE cerrada por unión e intersección mediante simulaciones intercaladas; no por complemento.",
-        "when": "Al combinar aceptadores de un lenguaje y su complemento.",
+        "who": "Sea $\\Sigma$ un alfabeto, $L\\subseteq\\Sigma^*$ y $L^c=\\Sigma^*\\setminus L$. DEC denota decidibles y RE aceptables.",
+        "how": "$$\\boxed{\\begin{aligned}L\\in\\mathrm{DEC}&\\Rightarrow L^c\\in\\mathrm{DEC},\\\\L\\in\\mathrm{DEC}&\\Rightarrow L\\in\\mathrm{RE},\\\\L,L^c\\in\\mathrm{RE}&\\Rightarrow L\\in\\mathrm{DEC}.\\end{aligned}}$$\n$$\\mathrm{coRE}=\\{L:L^c\\in\\mathrm{RE}\\},$$\n$$\\boxed{\\mathrm{DEC}=\\mathrm{RE}\\cap\\mathrm{coRE}}$$",
+        "mean": "La primera propiedad se prueba invirtiendo las respuestas S/N de un decisor total; la segunda, transformando la respuesta negativa en un bucle no aceptante. Para la tercera, ejecutar de manera intercalada un aceptador de L y otro de su complemento. Exactamente uno de ellos debe alcanzar h para cada entrada válida. Si un aceptador se cuelga, mantener su estado sin avance y continuar el otro; no interpretar el bloqueo como aceptación. Cuando uno alcanza h, devolver la respuesta correspondiente. Esto es un decisor porque necesariamente termina. La equivalencia no afirma que todo aceptable tenga complemento aceptable.",
+        "when": "Al demostrar decidibilidad a partir de dos semidecisores o refutar aceptabilidad de un complemento.",
         "cause": "Lemas 5.1–5.3; complemento",
         "which": "Computabilidad",
-        "where": "$L\\subseteq\\Sigma^*$, DEC decidibles, RE aceptables.",
-        "what": "Clausuras básicas de decidibilidad",
+        "where": "$\\mathrm{DEC}(\\Sigma),\\mathrm{RE}(\\Sigma),\\mathrm{coRE}(\\Sigma)\\subseteq\\mathcal P(\\Sigma^*)$.",
+        "what": "Leyes de complemento e intersección de clases de aceptabilidad que caracterizan decidibilidad.",
         "for": "Combinar semidecisores, no esperar secuencialmente a una rama que puede no parar.",
         "why": "La ejecución intercalada garantiza que alguna respuesta aparece."
       },
-      "recap": "$L\\in\\mathrm{DEC}\\Rightarrow L^c\\in\\mathrm{DEC}$ (invertir S/N). $L\\in\\mathrm{DEC}\\Rightarrow L\\in\\mathrm{RE}$ (detener en S, bucle en N). $L\\in\\mathrm{RE}\\land L^c\\in\\mathrm{RE}\\Rightarrow L\\in\\mathrm{DEC}$."
+      "recap": "$L\\in\\mathrm{DEC}\\Rightarrow L^c\\in\\mathrm{DEC}$ (invertir S/N). $L\\in\\mathrm{DEC}\\Rightarrow L\\in\\mathrm{RE}$ (detener en S, bucle en N). $L\\in\\mathrm{RE}\\land L^c\\in\\mathrm{RE}\\Rightarrow L\\in\\mathrm{DEC}$.",
+      "edition": "extended"
     },
     {
       "id": "128",
@@ -36,18 +37,19 @@
       "chapter": "5",
       "section": "Decidibilidad y aceptabilidad",
       "ontology": {
-        "who": "$M$ MT, $w$ entrada válida.",
-        "how": "$K_0=\\{\\rho(M)\\rho(w):M\\text{ se detiene frente a }w\\}\\subseteq\\{I,c\\}^*$.",
-        "mean": "La MUT con validación sintáctica acepta exactamente $K_0$. Fuera de códigos válidos se rechaza semánticamente (no detener bajo protocolo de aceptación). Si $K_0$ fuese decidible, todo aceptable sería decidible mediante codificación y consulta; recíproco por aceptabilidad de $K_0$.",
-        "when": "Cuando la entrada codifica una máquina y sus datos.",
+        "who": "Sea M una MT codificable y w una entrada válida de M. Sean $\\rho(M)$ y $\\rho(w)$ los códigos de Navarro.",
+        "how": "$$\\boxed{K_0=\\{\\rho(M)\\rho(w):M\\text{ se detiene en }h\\text{ sobre }w\\}}$$\n$$K_0\\in\\mathrm{RE}.$$\n$$\\boxed{K_0\\in\\mathrm{DEC}\\iff\\mathrm{RE}\\subseteq\\mathrm{DEC}}$$",
+        "mean": "El aceptador de K₀ valida primero el código y simula M sobre w mediante la MUT. Acepta exactamente si se alcanza h. Si M no se detiene o el código es inválido, no acepta. La validez de la codificación de una tabla finita es decidible.\n\nPara la equivalencia, si K₀ es decidible, dado cualquier aceptador fijo M de L se transforma w en $\\rho(M)\\rho(w)$ mediante un procedimiento total y se consulta el decisor de K₀. Eso decide L. El recíproco se sigue de K₀∈RE. La diagonalización posterior establece que K₀ no es decidible. Detención aquí no significa simplemente ausencia de sucesor: una máquina colgada no alcanza h.",
+        "when": "Al representar una pregunta sobre terminación como un lenguaje de códigos y utilizarla como origen de reducciones.",
         "cause": "Defs. 5.1–5.2; Lemas 5.4–5.5",
         "which": "Computabilidad",
-        "where": "$M$ MT, $w$ entrada válida.",
-        "what": "Problema de la detención y K0",
+        "where": "$K_0\\subseteq\\{I,c\\}^*$. Los códigos inválidos no pertenecen a K₀.",
+        "what": "Lenguaje de códigos de máquinas y entradas para las cuales se alcanza el estado de detención.",
         "for": "Usar problema universal como fuente de reducciones.",
         "why": "La simulación universal reconoce exactamente las detenciones."
       },
-      "recap": "$K_0=\\{\\rho(M)\\rho(w):M\\text{ se detiene frente a }w\\}\\subseteq\\{I,c\\}^*$."
+      "recap": "$K_0=\\{\\rho(M)\\rho(w):M\\text{ se detiene frente a }w\\}\\subseteq\\{I,c\\}^*$.",
+      "edition": "extended"
     },
     {
       "id": "129",
@@ -59,18 +61,19 @@
       "chapter": "5",
       "section": "Decidibilidad y aceptabilidad",
       "ontology": {
-        "who": "$M$ codificable, entrada sobre alfabeto adecuado.",
-        "how": "$K_1=\\{\\rho(M):M\\text{ se detiene frente a }\\rho(M)\\}$. $K_1^c$ incluye códigos inválidos.",
-        "mean": "Reducción $\\rho(M)\\mapsto\\rho(M)\\rho(\\rho(M))$ (interpretar codificación de entrada según convención de Navarro); validar códigos y mapear inválidos a instancia negativa fija. $K_0$ aceptable/decidible implica $K_1$ aceptable/decidible.",
-        "when": "Cuando un programa recibe su propio código.",
+        "who": "Sea M una MT codificable capaz de recibir cadenas del alfabeto de códigos $\\{I,c\\}$; $\\rho(M)$ es su descripción válida.",
+        "how": "$$\\boxed{K_1=\\{\\rho(M):M\\text{ se detiene en }h\\text{ frente a }\\rho(M)\\}}$$\n$$K_1^c=\\{I,c\\}^*\\setminus K_1.$$\n$$K_1\\in\\mathrm{RE},\\qquad K_1\\le_m K_0.$$",
+        "mean": "Se valida el código, se recupera M y se simula sobre su propia descripción. La transformación a K₀ es $x\\mapsto x\\rho(x)$, donde el segundo término codifica la palabra x como entrada de M, no como tabla de máquina. Para códigos inválidos se produce una instancia negativa fija. Esto es efectivo porque el repertorio de códigos se ha fijado. El complemento incluye máquinas que no se detienen sobre sí mismas y cadenas que ni siquiera son descripciones válidas. No confundir autoaplicación con una máquina que deba contener físicamente su propio programa en su tabla: la descripción se entrega como dato de entrada.",
+        "when": "Al formular la diagonalización de autodetención.",
         "cause": "Def. 5.3; Lema 5.6; Obs. 5.2",
         "which": "Computabilidad",
-        "where": "$M$ codificable, entrada sobre alfabeto adecuado.",
-        "what": "Autodetención y K1",
+        "where": "$K_1\\subseteq\\{I,c\\}^*$; el complemento se toma respecto de $\\{I,c\\}^*$.",
+        "what": "Restricción del problema de detención a máquinas ejecutadas sobre su propia descripción.",
         "for": "Formalizar autoaplicación sin confundir máquina y código.",
         "why": "La autoaplicación transforma detención general en diagonal."
       },
-      "recap": "$K_1=\\{\\rho(M):M\\text{ se detiene frente a }\\rho(M)\\}$. $K_1^c$ incluye códigos inválidos."
+      "recap": "$K_1=\\{\\rho(M):M\\text{ se detiene frente a }\\rho(M)\\}$. $K_1^c$ incluye códigos inválidos.",
+      "edition": "extended"
     },
     {
       "id": "130",
@@ -82,18 +85,19 @@
       "chapter": "5",
       "section": "Decidibilidad y aceptabilidad",
       "ontology": {
-        "who": "Supongamos aceptador $D$ de $K_1^c$.",
-        "how": "$\\rho(D)\\in K_1^c\\iff D\\text{ no acepta }\\rho(D)\\iff\\rho(D)\\notin K_1^c$. Contradicción.",
-        "mean": "$K_1^c\\notin\\mathrm{RE}$; $K_1\\in\\mathrm{RE}\\setminus\\mathrm{DEC}$. Como $K_1$ reduce a $K_0$, $K_0\\in\\mathrm{RE}\\setminus\\mathrm{DEC}$ y $K_0^c\\notin\\mathrm{RE}$. No existe decisor de detención general. Paradoja del barbero ilustra autoaplicación, no sustituye prueba.",
-        "when": "Si se supone aceptable el complemento de la autodetención.",
+        "who": "Supongamos, para contradicción, que D es una MT aceptadora de $K_1^c$ sobre $\\{I,c\\}^*$. Puede renombrarse como máquina codificable con dicho alfabeto de entrada.",
+        "how": "Si $\\mathcal L(D)=K_1^c$, entonces\n$$\\begin{aligned}\\rho(D)\\in K_1^c&\\iff D\\text{ no se detiene sobre }\\rho(D)\\\\&\\iff \\rho(D)\\notin\\mathcal L(D)\\\\&\\iff \\rho(D)\\notin K_1^c.\\end{aligned}$$\nContradicción.\n$$\\boxed{K_1^c\\notin\\mathrm{RE},\\quad K_1\\in\\mathrm{RE}\\setminus\\mathrm{DEC}}$$\n$$\\boxed{K_0\\in\\mathrm{RE}\\setminus\\mathrm{DEC}}$$",
+        "mean": "La primera equivalencia usa la definición de K₁ para un código válido; la segunda, el protocolo de aceptación por llegada a h; la tercera, la hipótesis sobre D. No se supone que D decida, solo que acepte el complemento. Si K₁ fuera decidible, su complemento también lo sería y por tanto sería aceptable, contradicción. Si K₀ fuera decidible, la reducción de K₁ a K₀ daría un decisor de K₁. La prueba establece simultáneamente un lenguaje aceptable no decidible y otro no aceptable.",
+        "when": "Al demostrar un límite concreto de la computabilidad y obtener un problema base de indecidibilidad.",
         "cause": "Def. 5.4; Lema 5.7; Teo. 5.1",
         "which": "Computabilidad",
-        "where": "Supongamos aceptador $D$ de $K_1^c$.",
-        "what": "Diagonalización de detención",
+        "where": "La palabra $\\rho(D)$ es un código válido y pertenece al universo sobre el que D opera.",
+        "what": "Prueba de imposibilidad que construye una contradicción al autoaplicar un supuesto aceptador del complemento.",
         "for": "Demostrar indecidibilidad por contradicción diagonal.",
         "why": "La aplicación del aceptador a su propio código invierte su respuesta."
       },
-      "recap": "$\\rho(D)\\in K_1^c\\iff D\\text{ no acepta }\\rho(D)\\iff\\rho(D)\\notin K_1^c$. Contradicción."
+      "recap": "$\\rho(D)\\in K_1^c\\iff D\\text{ no acepta }\\rho(D)\\iff\\rho(D)\\notin K_1^c$. Contradicción.",
+      "edition": "extended"
     },
     {
       "id": "131",
@@ -105,18 +109,19 @@
       "chapter": "5",
       "section": "Decidibilidad y aceptabilidad",
       "ontology": {
-        "who": "Sistema de funciones $\\mathbb N\\to\\mathbb N$ con sintaxis decidible, evaluación computable y siempre total, suficientes descripciones para enumeración.",
-        "how": "Enumerar códigos válidos $f_0,f_1,\\dots$; $g(n)=f_n(n)+1$.",
-        "mean": "$g$ es computable por enumerar, evaluar y sumar, pero no pertenece al sistema porque difiere de $f_i$ en $i$. Si hay finitos códigos, repetirlos o usar diagonal finita. No hay enumeración efectiva uniforme de todas las funciones computables totales con evaluador total.",
-        "when": "Si hay enumeración efectiva y evaluador siempre total.",
+        "who": "Sea un sistema de descripciones efectivamente enumerable de funciones totales $\\mathbb N\\to\\mathbb N$, con evaluación uniforme computable. Supongamos una enumeración total $(d_n)_{n\\in\\mathbb N}$ que contiene toda descripción válida.",
+        "how": "$$g:\\mathbb N\\to\\mathbb N,\\qquad\\boxed{g(n)=F(n,n)+1}$$\n$$\\forall j\\in\\mathbb N:\\ g(j)\\ne F(j,j).$$\nPor tanto, g es computable total pero no está representada por ningún dⱼ.",
+        "mean": "La computabilidad de g se sigue de la enumeración efectiva, la evaluación uniforme total y la suma de uno. Si existiera una descripción dⱼ de g, al evaluarla en j se obtendría g(j)=g(j)+1, contradicción. Un sistema que garantice terminación mediante una sintaxis decidible y un evaluador efectivo no puede contener todas las funciones totales computables. Se exige uniformidad: saber de manera no efectiva que cada función particular es computable no basta para que el evaluador común lo sea.",
+        "when": "Al estudiar límites de lenguajes de programación con terminación garantizada.",
         "cause": "Teo. 5.2",
         "which": "Computabilidad",
-        "where": "Sistema de funciones $\\mathbb N\\to\\mathbb N$ con sintaxis decidible, evaluación computable y siempre total, suficientes descripciones para enumeración.",
-        "what": "Límite de sistemas efectivamente totales",
+        "where": "$F(n,x)=\\mathrm{eval}(d_n,x)$ es una función computable total de dos argumentos.",
+        "what": "Argumento diagonal contra la posibilidad de enumerar efectivamente y evaluar uniformemente todas las funciones totales computables.",
         "for": "Distinguir enumerabilidad de programas y de funciones totales efectivas.",
         "why": "La función diagonal computable difiere de cada función enumerada."
       },
-      "recap": "Enumerar códigos válidos $f_0,f_1,\\dots$; $g(n)=f_n(n)+1$."
+      "recap": "Enumerar códigos válidos $f_0,f_1,\\dots$; $g(n)=f_n(n)+1$.",
+      "edition": "extended"
     },
     {
       "id": "132",
@@ -128,18 +133,19 @@
       "chapter": "5",
       "section": "Decidibilidad y aceptabilidad",
       "ontology": {
-        "who": "$M$ MT.",
-        "how": "$\\mathrm{Out}(M)=\\{w:\\exists u:(s,\\#u\\underline\\#)\\vdash_M^*(h,\\#w\\underline\\#)\\}$. Enumerable: MT arrancada en blanco emite sucesivas palabras de $L$ al pasar por estado especial $q$, pudiendo repetir y guardar memoria de trabajo.",
-        "mean": "No confundir cardinal numerable con efectivamente enumerable. $L$ puede ser vacío; enumerador no necesita terminar ni emitir en orden.",
-        "when": "Al describir un lenguaje por resultados emitidos.",
+        "who": "Sea M una MT con alfabetos de entrada y salida sin blanco. Sea $\\Sigma_1$ el alfabeto de salida.",
+        "how": "$$\\boxed{\\mathrm{Out}(M)=\\{w\\in\\Sigma_1^*:\\exists u,\\ (s,\\#u\\underline{\\#})\\vdash_M^*(h,\\#w\\underline{\\#})\\}}$$\nUn lenguaje L es enumerable por MT si existe una máquina que, iniciada en blanco, emite exclusivamente palabras de L y emite cada palabra de L en algún instante finito.\n$$\\boxed{w\\in L\\iff w\\text{ aparece en la secuencia de emisiones}}$$",
+        "mean": "Out toma todos los resultados válidos de los cómputos que terminan; no requiere que M compute una función total. Un enumerador puede repetir palabras y no tiene que emitirlas ordenadas. Puede haber pausas arbitrariamente largas, y si el lenguaje es vacío no debe emitir ninguna palabra. Enumerar no equivale a decidir pertenencia: esperar que aparezca una palabra ausente puede durar para siempre. Si la enumeración es finita, tampoco se presupone una señal de fin.",
+        "when": "Al describir un lenguaje mediante generación efectiva de resultados.",
         "cause": "Defs. 5.5–5.6",
         "which": "Computabilidad",
-        "where": "$M$ MT.",
-        "what": "Lenguaje de salida y enumerabilidad",
+        "where": "$\\mathrm{Out}(M)\\subseteq\\Sigma_1^*$. Un enumerador tiene un protocolo para emitir palabras finitas mientras conserva memoria de trabajo.",
+        "what": "Dos mecanismos de descripción efectiva de lenguajes mediante resultados válidos o emisiones sucesivas.",
         "for": "Caracterizar lenguajes aceptables desde generación.",
         "why": "La generación efectiva certifica pertenencias positivas."
       },
-      "recap": "$\\mathrm{Out}(M)=\\{w:\\exists u:(s,\\#u\\underline\\#)\\vdash_M^*(h,\\#w\\underline\\#)\\}$. Enumerable: MT arrancada en blanco emite sucesivas palabras de $L$ al pasar por estado especial $q$, pudiendo repetir y guardar memoria de trabajo."
+      "recap": "$\\mathrm{Out}(M)=\\{w:\\exists u:(s,\\#u\\underline\\#)\\vdash_M^*(h,\\#w\\underline\\#)\\}$. Enumerable: MT arrancada en blanco emite sucesivas palabras de $L$ al pasar por estado especial $q$, pudiendo repetir y guardar memoria de trabajo.",
+      "edition": "extended"
     },
     {
       "id": "133",
@@ -151,18 +157,19 @@
       "chapter": "5",
       "section": "Decidibilidad y aceptabilidad",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "$L\\in\\mathrm{RE}\\iff L$ es lenguaje de salida de MT $\\iff L$ es enumerable por MT $\\iff L$ es generado por GDC.",
-        "mean": "Aceptador a salida: preservar entrada, simular y emitirla si acepta. Salida a aceptador: adivinar entrada y simular, comparar salida; determinizar. Aceptador a enumerador: dovetail de todas las entradas y tiempos. Enumerador a aceptador: esperar emisión de $w$. MT a GDC: generar entrada, simular aceptación y emitir solo copia de entrada al detener; GDC a MTND por 126.",
-        "when": "Para lenguajes aceptables o generados efectivamente.",
+        "who": "Sea $\\Sigma$ un alfabeto y $L\\subseteq\\Sigma^*$. Usamos los protocolos de aceptación, salida y enumeración de Navarro.",
+        "how": "$$\\boxed{\\begin{gathered}L\\in\\mathrm{RE}(\\Sigma)\\\\\\iff L=\\mathrm{Out}(M)\\text{ para alguna MT }M\\\\\\iff L\\text{ es enumerable por una MT}\\\\\\iff L=\\mathcal L(G)\\text{ para alguna GDC }G.\\end{gathered}}$$",
+        "mean": "RE→salida: dada una entrada w, simular su aceptador conservando una copia; al aceptar, emitir w con el protocolo de salida. Salida→enumerable: enumerar entradas por longitud y orden lexicográfico; intercalar las simulaciones y emitir toda salida válida encontrada. Enumerable→RE: sobre w, ejecutar el enumerador hasta que aparezca w; entonces detenerse. Si w no pertenece, no se acepta.\n\nGDC→RE: buscar una derivación finita por niveles. RE→GDC: generar no determinísticamente todas las entradas posibles, conservar una copia de cada candidata y simular una MT aceptadora mediante reglas de reescritura. Solo cuando el marcador de estado llega a h se habilita una fase que elimina la cinta de trabajo y los delimitadores, dejando la copia terminal. Las reglas se organizan con marcadores de fase para impedir que una derivación produzca una palabra terminal sin aceptación. Esta última es la idea constructiva del teorema, no una enumeración de todas las reglas.",
+        "when": "Al escoger entre un reconocedor, generador, enumerador o GDC según la meta de una prueba.",
         "cause": "Lemas 5.8–5.9; Teo. 5.3",
         "which": "Computabilidad",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "Equivalencias de lenguajes aceptables",
+        "where": "Las clases de lenguajes aceptables, enumerables, de salida y generados por GDC se comparan como subconjuntos de $\\mathcal P(\\Sigma^*)$.",
+        "what": "Caracterización de los lenguajes aceptables mediante enumeración, salidas y gramáticas irrestrictas.",
         "for": "Elegir certificación efectiva de pertenencia positiva.",
         "why": "Enumerar pruebas finitas, simular y comparar preserva aceptación."
       },
-      "recap": "$L\\in\\mathrm{RE}\\iff L$ es lenguaje de salida de MT $\\iff L$ es enumerable por MT $\\iff L$ es generado por GDC."
+      "recap": "$L\\in\\mathrm{RE}\\iff L$ es lenguaje de salida de MT $\\iff L$ es enumerable por MT $\\iff L$ es generado por GDC.",
+      "edition": "extended"
     },
     {
       "id": "134",
@@ -174,18 +181,19 @@
       "chapter": "5",
       "section": "Reducciones e indecidibilidad",
       "ontology": {
-        "who": "$A\\subseteq\\Sigma_0^*,B\\subseteq\\Sigma_1^*$.",
-        "how": "$A\\le_m B\\iff\\exists f:\\Sigma_0^*\\to\\Sigma_1^*$ total computable con $x\\in A\\iff f(x)\\in B$, es decir $A=f^{-1}(B)$.",
-        "mean": "$A\\le_m B$ y $B$ decidible/aceptable implican respectivamente $A$ decidible/aceptable por composición. Contrapositiva: si $A$ no es decidible/aceptable, tampoco $B$. Transitiva por composición; mismo $f$ reduce complementos.",
-        "when": "Si una transformación total preserva pertenencia en ambos sentidos.",
+        "who": "Sean $\\Sigma_0,\\Sigma_1$ alfabetos, $A\\subseteq\\Sigma_0^*$ y $B\\subseteq\\Sigma_1^*$.",
+        "how": "$$\\boxed{A\\le_m B\\iff\\exists f\\text{ total computable}:\\forall x\\in\\Sigma_0^*,\\ (x\\in A\\iff f(x)\\in B)}$$\n$$A=f^{-1}(B).$$\n$$\\begin{aligned}A\\le_m B,\\ B\\in\\mathrm{DEC}&\\Rightarrow A\\in\\mathrm{DEC},\\\\A\\le_m B,\\ B\\in\\mathrm{RE}&\\Rightarrow A\\in\\mathrm{RE}.\\end{aligned}$$\nPor contraposición, la dificultad de A se transfiere a B.",
+        "mean": "Un decisor o aceptador de B se compone con el cálculo total de f para reconocer A. La equivalencia de pertenencia exige preservar respuestas positivas y negativas. Es importante la dirección: para probar que B es indecidible se reduce un problema ya indecidible A hacia B, no al revés. La reducción es reflexiva por identidad y transitiva por composición de funciones computables totales. Si A≤ₘB por f, entonces Aᶜ≤ₘBᶜ por la misma f. Una reducción de un problema a la negación de otro puede bastar para indecidibilidad, pero debe distinguirse de una reducción many-one al lenguaje original.",
+        "when": "Al transportar decidibilidad, aceptabilidad o imposibilidad algorítmica entre problemas.",
         "cause": "Fundamento de §5.3; formalización complementaria",
         "which": "Computabilidad",
-        "where": "$A\\subseteq\\Sigma_0^*,B\\subseteq\\Sigma_1^*$.",
-        "what": "Reducción computable many-one",
+        "where": "La reducción es una función total computable $f:\\Sigma_0^*\\to\\Sigma_1^*$.",
+        "what": "Transformación total computable que preserva pertenencia y no pertenencia entre problemas de decisión.",
         "for": "Fuente difícil conocida $\\to$ objetivo nuevo; probar iff, efectividad y validez del código.",
         "why": "La composición transfiere algoritmos y sus límites."
       },
-      "recap": "$A\\le_m B\\iff\\exists f:\\Sigma_0^*\\to\\Sigma_1^*$ total computable con $x\\in A\\iff f(x)\\in B$, es decir $A=f^{-1}(B)$."
+      "recap": "$A\\le_m B\\iff\\exists f:\\Sigma_0^*\\to\\Sigma_1^*$ total computable con $x\\in A\\iff f(x)\\in B$, es decir $A=f^{-1}(B)$.",
+      "edition": "extended"
     },
     {
       "id": "135",
@@ -197,18 +205,19 @@
       "chapter": "5",
       "section": "Reducciones e indecidibilidad",
       "ontology": {
-        "who": "Instancia $\\langle M,w\\rangle$ del problema de detención.",
-        "how": "A detención en blanco: $M'$ escribe $w$ y ejecuta $M$. A alguna/toda entrada: $M'$ ignora entrada y simula $M$ en $w$. A equivalencia de lenguajes: comparar $M'$ con máquina que acepta vacío o todo, invirtiendo respuesta si necesario. A igualdad de funciones totales: $g(n)=[M(w)\\text{ se detuvo en }\\le n\\text{ pasos}]$ versus cero.",
-        "mean": "Para finitud, regularidad, LC, decidibilidad del lenguaje de una MT, construir $N$ que primero simula $M(w)$ y solo si se detiene ejecuta MUT en entrada real. $L(N)=\\varnothing$ o $K_0$, respectivamente. Decidir propiedad decidiría detención (posible inversión).",
-        "when": "Al reducir desde una instancia fija de detención.",
+        "who": "Sea $\\langle M,w\\rangle$ una instancia válida de detención y $\\mathsf{HALT}$ el lenguaje correspondiente. Las transformaciones producen descripciones finitas efectivamente.",
+        "how": "Construir $N_{M,w}$ que ignora su entrada y simula M sobre w.\n$$\\mathcal L(N_{M,w})=\\begin{cases}\\Sigma^*&M\\text{ se detiene sobre }w,\\\\\\varnothing&\\text{en otro caso}.\\end{cases}$$\n$$\\boxed{\\begin{gathered}\\mathsf{HALT}\\le_m\\mathsf{HALT}_{\\mathrm{blanco}},\\\\\\mathsf{HALT}\\le_m\\mathsf{HALT}_{\\exists},\\\\\\mathsf{HALT}\\le_m\\mathsf{HALT}_{\\forall}.\\end{gathered}}$$\nEquivalencia de lenguajes: comparar N con una máquina universalmente aceptante.\nPara igualdad de funciones totales, construir\n$$g(n)=[M(w)\\text{ alcanza }h\\text{ en a lo sumo }n\\text{ pasos}],\\quad z(n)=0.$$\n$$g=z\\iff M\\text{ no se detiene sobre }w.$$",
+        "mean": "La máquina N puede escribirse efectivamente a partir de M,w: borra la entrada, coloca el dato fijo w y ejecuta una copia de M. Sobre cinta vacía funciona igual que sobre cualquier entrada. Esto prueba las tres reducciones de detención. Compararla con una máquina que acepta todo produce equivalencia si y solo si M se detiene; compararla con una que nunca acepta invierte la respuesta. Para funciones, la simulación acotada a n pasos siempre termina, incluso si M se cuelga o no se detiene. Ambas funciones son totales, pero decidir su igualdad resolvería la no detención, y por negación la detención. Los casos de código inválido se manejan con una instancia negativa fija (o positiva en reducciones al complemento). La dificultad no depende de que las máquinas de destino sean difíciles de ejecutar: depende de una propiedad cuantificada sobre todas sus entradas.",
+        "when": "Al construir reducciones que incorporan una instancia fija dentro de una nueva máquina.",
         "cause": "Lema 5.10",
         "which": "Computabilidad",
-        "where": "Instancia $\\langle M,w\\rangle$ del problema de detención.",
-        "what": "Reducciones sobre máquinas de Turing",
+        "where": "Los problemas de destino viven en lenguajes de códigos de máquinas o parejas de máquinas.",
+        "what": "Familia de construcciones que convierte detención en propiedades indecidibles de otras máquinas o funciones.",
         "for": "Construir máquina dependiente de instancia, sin ejecutar la simulación durante la reducción.",
         "why": "La máquina producida puede depender sintácticamente de la instancia sin resolverla."
       },
-      "recap": "A detención en blanco: $M'$ escribe $w$ y ejecuta $M$. A alguna/toda entrada: $M'$ ignora entrada y simula $M$ en $w$. A equivalencia de lenguajes: comparar $M'$ con máquina que acepta vacío o todo, invirtiendo respuesta si necesario. A igualdad de funciones totales: $g(n)=[M(w)\\text{ se detuvo en }\\le n\\text{ pasos}]$ versus cero."
+      "recap": "A detención en blanco: $M'$ escribe $w$ y ejecuta $M$. A alguna/toda entrada: $M'$ ignora entrada y simula $M$ en $w$. A equivalencia de lenguajes: comparar $M'$ con máquina que acepta vacío o todo, invirtiendo respuesta si necesario. A igualdad de funciones totales: $g(n)=[M(w)\\text{ se detuvo en }\\le n\\text{ pasos}]$ versus cero.",
+      "edition": "extended"
     },
     {
       "id": "136",
@@ -220,18 +229,19 @@
       "chapter": "5",
       "section": "Reducciones e indecidibilidad",
       "ontology": {
-        "who": "$\\mathcal P$ propiedad no trivial de lenguajes RE (complemento: teorema de Rice).",
-        "how": "Si $\\varnothing$ no tiene propiedad y $L_1$ sí, fijar aceptador de $L_1$; construir $N_x$ con $L(N_x)=L_1$ si $x\\in K_0$, vacío si no. Si vacío tiene propiedad, usar su negación.",
-        "mean": "La transformación es computable; cada máquina resultante representa un lenguaje, no es necesario saber cuál. Propiedades sintácticas como número de estados quedan fuera. Aplicaciones GDC: pertenencia, vaciedad/universalidad, equivalencia, derivabilidad son indecidibles mediante equivalencia MT–GDC y codificación de configuraciones.",
-        "when": "Para propiedades semánticas no triviales de lenguajes RE.",
+        "who": "Sea $\\mathcal P$ una propiedad de lenguajes aceptables sobre un alfabeto fijo. Supongamos que es no trivial: existen lenguajes RE con y sin la propiedad.",
+        "how": "$$\\mathrm{Index}(\\mathcal P)=\\{\\langle M\\rangle:\\mathcal L(M)\\in\\mathcal P\\}.$$\nTeorema de Rice (formulación complementaria): si $\\mathcal P\\subsetneq\\mathrm{RE}$ y $\\mathcal P\\ne\\varnothing$,\n$$\\boxed{\\mathrm{Index}(\\mathcal P)\\notin\\mathrm{DEC}.}$$\nSi $\\varnothing\\notin\\mathcal P$ y $L_1\\in\\mathcal P$, construir Nₓ tal que\n$$\\mathcal L(N_x)=\\begin{cases}L_1&x\\in K_0,\\\\\\varnothing&x\\notin K_0.\\end{cases}$$",
+        "mean": "Nₓ sobre una entrada y primero simula la instancia de detención x (validando su código); si esta alcanza h, ejecuta un aceptador fijo de L₁ sobre y. Si no, nunca acepta. Por tanto x∈K₀ si y solo si Nₓ tiene la propiedad. La construcción es total como transformación de descripciones, aunque la máquina construida pueda no terminar. Si el vacío posee la propiedad, aplicar el argumento a su negación relativa a RE; un decisor de la propiedad decidiría su negación entre códigos válidos. Esto prueba el teorema. Finitud, regularidad, libertad de contexto y decidibilidad son ejemplos de propiedades semánticas no triviales cuando existen testigos adecuados sobre el alfabeto considerado. Una propiedad puramente sintáctica, como cantidad de estados, no satisface la hipótesis semántica.",
+        "when": "Al demostrar indecidibilidad de propiedades de lenguajes aceptados sin diseñar una reducción distinta para cada una.",
         "cause": "Lemas 5.10–5.11; Rice como complemento",
         "which": "Computabilidad",
-        "where": "$\\mathcal P$ propiedad no trivial de lenguajes RE (complemento: teorema de Rice).",
-        "what": "Indecidibilidad de propiedades semánticas",
+        "where": "La propiedad de códigos depende solo del lenguaje aceptado, no del número de estados o de la sintaxis de la máquina.",
+        "what": "Teorema que impide decidir propiedades semánticas no triviales de los lenguajes aceptados por MT.",
         "for": "Probar indecidibilidad por cambio condicional de semántica.",
         "why": "Una simulación condicional conmuta entre dos lenguajes de respuestas opuestas."
       },
-      "recap": "Si $\\varnothing$ no tiene propiedad y $L_1$ sí, fijar aceptador de $L_1$; construir $N_x$ con $L(N_x)=L_1$ si $x\\in K_0$, vacío si no. Si vacío tiene propiedad, usar su negación."
+      "recap": "Si $\\varnothing$ no tiene propiedad y $L_1$ sí, fijar aceptador de $L_1$; construir $N_x$ con $L(N_x)=L_1$ si $x\\in K_0$, vacío si no. Si vacío tiene propiedad, usar su negación.",
+      "edition": "extended"
     },
     {
       "id": "137",
@@ -243,18 +253,19 @@
       "chapter": "5",
       "section": "Reducciones e indecidibilidad",
       "ontology": {
-        "who": "$P=\\{(u_i,v_i):1\\le i\\le n\\}$, $u_i,v_i\\in\\Sigma^+$.",
-        "how": "$P$ tiene solución sii $\\exists k\\ge1, i_1,\\ldots,i_k:\\ u_{i_1}\\cdots u_{i_k}=v_{i_1}\\cdots v_{i_k}$. PCP modificado exige índice inicial prescrito.",
-        "mean": "Se permiten repeticiones; las dos filas usan la misma secuencia de índices. Aceptable por enumerar secuencias finitas.",
-        "when": "Cuando dos listas de bloques deben producir la misma cadena.",
+        "who": "Sea $P=((u_i,v_i))_{i=1}^n$ una lista finita no vacía de pares de palabras no vacías sobre un alfabeto $\\Sigma$.",
+        "how": "$$\\boxed{P\\text{ tiene solución}\\iff\\exists k\\ge1,\\ i_1,\\ldots,i_k\\in\\{1,\\ldots,n\\}:\\ u_{i_1}\\cdots u_{i_k}=v_{i_1}\\cdots v_{i_k}}$$\nPCP modificado: se añade un índice inicial obligatorio i₀ y se exige $i_1=i_0$.",
+        "mean": "Los índices pueden repetirse y la longitud de la solución no está acotada por n. Se elige la misma secuencia de pares arriba y abajo, no dos secuencias independientes. Exigir k≥1 evita la solución trivial de cero pares. El problema es aceptable: enumerar por longitud todas las secuencias finitas de índices y comparar ambas concatenaciones. Si hay solución, se encontrará; si no hay, la búsqueda no tiene por qué terminar. La indecidibilidad se establece por reducción desde derivabilidad de GDC.",
+        "when": "Al codificar problemas de igualdad de cadenas mediante elecciones finitas repetibles.",
         "cause": "Defs. 5.7–5.8",
         "which": "Computabilidad",
-        "where": "$P=\\{(u_i,v_i):1\\le i\\le n\\}$, $u_i,v_i\\in\\Sigma^+$.",
-        "what": "Correspondencia de Post (PCP)",
+        "where": "Una solución es una secuencia de índices de longitud positiva en $\\{1,\\ldots,n\\}^+$.",
+        "what": "Problema de existencia de una secuencia no vacía de pares cuyas dos concatenaciones coinciden.",
         "for": "Modelar sincronización de dos concatenaciones.",
         "why": "La secuencia de índices común sincroniza las dos filas."
       },
-      "recap": "$P$ tiene solución sii $\\exists k\\ge1, i_1,\\ldots,i_k:\\ u_{i_1}\\cdots u_{i_k}=v_{i_1}\\cdots v_{i_k}$. PCP modificado exige índice inicial prescrito."
+      "recap": "$P$ tiene solución sii $\\exists k\\ge1, i_1,\\ldots,i_k:\\ u_{i_1}\\cdots u_{i_k}=v_{i_1}\\cdots v_{i_k}$. PCP modificado exige índice inicial prescrito.",
+      "edition": "extended"
     },
     {
       "id": "138",
@@ -266,18 +277,19 @@
       "chapter": "5",
       "section": "Reducciones e indecidibilidad",
       "ontology": {
-        "who": "GDC con RHS no vacíos; $w,z$ formas sentenciales.",
-        "how": "Reducir derivabilidad indecidible $w\\Rightarrow_G^*z$ a PCP modificado. Con separador fresco $\\ast$, par inicial $(\\ast,\\ast w\\ast)$; copias $(a,a)$ para cada símbolo (incluido separador), pares $(u,v)$ por $u\\to v\\in R$, y cierre $(z\\ast\\ast,\\ast)$.",
-        "mean": "La fila inferior adelanta una forma sentencial; copiar contexto y aplicar reglas construye la siguiente. El cierre sincroniza al llegar a $z$. Para quitar inicio forzado, definir $\\ell(w)=\\ast w_1\\cdots\\ast w_n$, $r(w)=w_1\\ast\\cdots w_n\\ast$ con separadores nuevos. Añadir $(\\ell(x)\\ast,\\ell(y))$ para par inicial, $(r(u),\\ell(v))$ por cada par y $(\\$,\\ast\\$)$ de cierre. Desfase fuerza el inicio y el fin (considerar segmento hasta primer cierre).",
-        "when": "Al codificar una derivación como sistema de Post.",
-        "cause": "Lema 5.12; Teo. 5.4",
+        "who": "Sea G una GDC con lados derechos no vacíos, y sean w,z formas sentenciales. Sean $\\ast$ y d separadores frescos.",
+        "how": "Para derivabilidad $w\\Rightarrow_G^*z$, construir los pares:\n$$\\boxed{(\\ast,\\ast w\\ast)\\text{ obligatorio primero}}$$\n$$\\{(a,a):a\\in V\\cup\\Sigma\\cup\\{\\ast\\}\\},$$\n$$\\{(u,v):u\\to v\\in R\\},\\qquad(z\\ast\\ast,\\ast).$$\nPara quitar la obligación inicial de un PCP modificado, definir\n$$L(a_1\\cdots a_k)=\\ast a_1\\cdots\\ast a_k,\\quad R(a_1\\cdots a_k)=a_1\\ast\\cdots a_k\\ast.$$\nSi (x,y) es el par obligatorio, usar\n$$\\{(L(x)\\ast,L(y))\\}\\cup\\{(R(u),L(v)):(u,v)\\in P\\}\\cup\\{(d,\\ast d)\\}.$$\nEn esta segunda construcción los separadores se eligen frescos respecto del alfabeto de P.\n$$\\boxed{\\mathsf{PCP}\\in\\mathrm{RE}\\setminus\\mathrm{DEC}}$$",
+        "mean": "Esquema de la primera reducción: el par inicial deja una forma w delimitada en la parte inferior. Los pares de copia y producción permiten alcanzar arriba esa forma y generar abajo la forma siguiente. Dentro de un bloque delimitado pueden aplicarse varias producciones a subcadenas disjuntas; se pueden serializar, dando una derivación válida. El par de cierre permite igualar exactamente cuando se alcanza z. Los separadores controlan los límites de las formas; un análisis completo de la correspondencia debe verificar que no se puedan cerrar bloques de manera espuria. Se usa el caso indecidible de derivabilidad de GDC sin producciones de salida vacía, como en el Lema 5.11 de Navarro.\n\nEn la segunda reducción, la diferencia entre empezar por separador o símbolo obliga a comenzar con el par inicial especial; el desplazamiento de los separadores permite usar pares ordinarios y el par de cierre con d termina la igualdad. Una solución del PCP modificado produce una del ordinario, y la lectura hasta el primer cierre recupera una solución modificada. Estas son las construcciones de Lema 5.12 y Teo. 5.4; el texto presenta el argumento esencial y no una prueba exhaustiva de todos los posibles alineamientos.",
+        "when": "Al transferir la indecidibilidad de reescritura a un problema puramente combinatorio de palabras.",
+        "cause": "Lema 5.12; Teo. 5.4; esquema de prueba de la correspondencia.",
         "which": "Computabilidad",
-        "where": "GDC con RHS no vacíos; $w,z$ formas sentenciales.",
-        "what": "Indecidibilidad de PCP",
+        "where": "La derivabilidad se reduce a PCP modificado y este a PCP ordinario, sobre alfabetos ampliados finitos.",
+        "what": "Prueba de indecidibilidad que codifica derivaciones de reescritura mediante sistemas de Post.",
         "for": "Transferir indecidibilidad a sistemas de concatenación.",
         "why": "El desfase entre filas representa configuraciones sucesivas."
       },
-      "recap": "Reducir derivabilidad indecidible $w\\Rightarrow_G^*z$ a PCP modificado. Con separador fresco $\\ast$, par inicial $(\\ast,\\ast w\\ast)$; copias $(a,a)$ para cada símbolo (incluido separador), pares $(u,v)$ por $u\\to v\\in R$, y cierre $(z\\ast\\ast,\\ast)$."
+      "recap": "Reducir derivabilidad indecidible $w\\Rightarrow_G^*z$ a PCP modificado. Con separador fresco $\\ast$, par inicial $(\\ast,\\ast w\\ast)$; copias $(a,a)$ para cada símbolo (incluido separador), pares $(u,v)$ por $u\\to v\\in R$, y cierre $(z\\ast\\ast,\\ast)$.",
+      "edition": "extended"
     },
     {
       "id": "139",
@@ -289,18 +301,19 @@
       "chapter": "5",
       "section": "Reducciones e indecidibilidad",
       "ontology": {
-        "who": "Instancia PCP $P=(u_i,v_i)$.",
-        "how": "Introducir símbolos índice $d_i$ frescos y separador $\\#$. $L_u=\\{u_{i_1}\\cdots u_{i_k}\\#d_{i_k}\\cdots d_{i_1}:k\\ge1\\}$ y análogo $L_v$. Ambos LC por reglas $S\\to u_i S d_i\\mid u_i\\#d_i$.",
-        "mean": "$L_u\\cap L_v\\ne\\varnothing$ sii PCP tiene solución: sufijo fija secuencia. Cada gramática es no ambigua por índices. Unión disjunta con nuevo inicial $S\\to S_u\\mid S_v$ es ambigua sii hay intersección. Así vaciedad de intersección y ambigüedad de GLC son indecidibles.",
-        "when": "Al construir dos GLC a partir de PCP.",
+        "who": "Sea una instancia PCP $P=((u_i,v_i))_{i=1}^n$. Introducimos símbolos frescos $d_1,\\ldots,d_n,\\#$.",
+        "how": "$$L_u=\\{u_{i_1}\\cdots u_{i_k}\\#d_{i_k}\\cdots d_{i_1}:k\\ge1\\},$$\ncon índices entre 1 y n, y Lᵥ análogo con v.\nGramáticas:\n$$A\\to u_iAd_i\\mid u_i\\#d_i,\\quad B\\to v_iBd_i\\mid v_i\\#d_i.$$\n$$\\boxed{P\\text{ tiene solución}\\iff L_u\\cap L_v\\ne\\varnothing}$$\nCon inicial fresco $S\\to A\\mid B$:\n$$\\boxed{G\\text{ ambigua}\\iff P\\text{ tiene solución}}$$",
+        "mean": "La parte posterior al separador identifica de manera única la secuencia de índices, incluso si las palabras u o v tienen factorizaciones ambiguas. Por tanto, una palabra común necesariamente usa la misma secuencia de pares y exige igualdad de las concatenaciones anteriores al separador. La implicación inversa se obtiene construyendo la palabra a partir de una solución PCP. Cada rama de la gramática tiene derivación única para cada palabra, pues los índices determinan las producciones; dos árboles distintos solo pueden surgir si se eligen ramas A y B. Así, decidir no vaciedad de intersección de dos GLC o ambigüedad resolvería PCP. Esta versión con sufijo de índices es equivalente a la de prefijos de índices del Teo. 5.6.",
+        "when": "Al distinguir las propiedades decidibles de una GLC individual de las indecidibles sobre varias gramáticas o sus árboles.",
         "cause": "Teos. 5.5–5.6",
         "which": "Computabilidad",
-        "where": "Instancia PCP $P=(u_i,v_i)$.",
-        "what": "Indecidibilidad de problemas sobre GLC",
+        "where": "Se construyen dos lenguajes LC sobre un alfabeto común ampliado y una GLC con dos ramas.",
+        "what": "Resultados que impiden decidir en general intersección no vacía y ambigüedad de gramáticas libres del contexto.",
         "for": "Distinguir vaciedad de una GLC (decidible) de intersección de dos (indecidible).",
         "why": "Los índices compartidos fuerzan una misma secuencia de fichas."
       },
-      "recap": "Introducir símbolos índice $d_i$ frescos y separador $\\#$. $L_u=\\{u_{i_1}\\cdots u_{i_k}\\#d_{i_k}\\cdots d_{i_1}:k\\ge1\\}$ y análogo $L_v$. Ambos LC por reglas $S\\to u_i S d_i\\mid u_i\\#d_i$."
+      "recap": "Introducir símbolos índice $d_i$ frescos y separador $\\#$. $L_u=\\{u_{i_1}\\cdots u_{i_k}\\#d_{i_k}\\cdots d_{i_1}:k\\ge1\\}$ y análogo $L_v$. Ambos LC por reglas $S\\to u_i S d_i\\mid u_i\\#d_i$.",
+      "edition": "extended"
     },
     {
       "id": "140",
@@ -312,18 +325,19 @@
       "chapter": "5",
       "section": "Reducciones e indecidibilidad",
       "ontology": {
-        "who": "$D$ finito, $d_0\\in D$, $H,V\\subseteq D\\times D$.",
-        "how": "Embaldosado $f:\\mathbb N^2\\to D$, $f(0,0)=d_0$ y $\\forall n,m:(f(n,m),f(n+1,m))\\in V$, $(f(n,m),f(n,m+1))\\in H$. Existencia es indecidible.",
-        "mean": "Reducir desde no detención: cada fila codifica cinta/configuración de MT en un instante; restricciones locales horizontales/verticales garantizan consistencia y paso válido; si detiene no hay fila siguiente permitida. Si no detiene produce embaldosado infinito. Bordes verticales codifican $a$ o $(q,a)$; primera fila inicia $(s,\\#)$ y continúa con blancos. Baldosa copia $a\\to a$ lejos del cabezal; escritura $(q,a)\\to(p,b)$. Para movimiento, par de baldosas con color horizontal fresco $(p,\\mathrm{dir})$: la del cabezal quita su marca dejando $a$, la vecina con símbolo $b$ adquiere $(p,b)$. No existe baldosa sobre marca $h$. Fijar colores de borde inicial para obligar la fila blanca; si se desea evitar borde izquierdo colgado, reducir desde MT que nunca sale por él.",
-        "when": "Al representar una computación infinita por restricciones locales.",
+        "who": "Sean D un conjunto finito de baldosas, $d_0\\in D$ y $H,V\\subseteq D\\times D$. Sea $\\mathbb N=\\{0,1,\\ldots\\}$.",
+        "how": "$$\\boxed{\\mathcal T=(D,d_0,H,V)}$$\n$$f:\\mathbb N^2\\to D,\\quad f(0,0)=d_0,$$\n$$\\forall n,m\\in\\mathbb N:\\ (f(n,m),f(n+1,m))\\in V,$$\n$$(f(n,m),f(n,m+1))\\in H.$$\n$$\\boxed{\\text{Decidir si existe tal }f\\text{ es indecidible.}}$$",
+        "mean": "Esquema del Teo. 5.7: dado M, codificar cada fila como una configuración de cinta en un instante de una ejecución sobre blanco. Las etiquetas de las baldosas registran símbolos de cinta, marcas de cabezal/estado y datos locales necesarios para verificar la transición a la fila siguiente. Los bordes permiten imponer la configuración inicial y comprobar coherencia entre celdas vecinas. Se toma una máquina normalizada para no colgarse (reemplazando un bloqueo por un bucle). Las reglas no permiten continuar una fila detenida; una ejecución infinita produce una cuadrícula válida y una cuadrícula válida reproduce indefinidamente el cómputo. La existencia se corresponde así con no detención, que es indecidible. La enumeración concreta de los tipos de baldosas depende de la tabla de M; aquí se expone el invariante de la reducción, no todos los tipos gráficos del apunte.",
+        "when": "Al estudiar cómo restricciones puramente locales sobre una estructura infinita pueden codificar una computación.",
         "cause": "Def. 5.9; Teo. 5.7",
         "which": "Computabilidad",
-        "where": "$D$ finito, $d_0\\in D$, $H,V\\subseteq D\\times D$.",
-        "what": "Sistema de baldosas y embaldosado",
+        "where": "Un embaldosado es una función total de $\\mathbb N^2$ a D. H y V especifican adyacencias horizontales y verticales.",
+        "what": "Problema de existencia de una asignación infinita de baldosas que satisface restricciones locales y origen fijado.",
         "for": "Modelar computación como consistencia local infinita.",
         "why": "La consistencia de bordes impone evolución temporal de la cinta."
       },
-      "recap": "Embaldosado $f:\\mathbb N^2\\to D$, $f(0,0)=d_0$ y $\\forall n,m:(f(n,m),f(n+1,m))\\in V$, $(f(n,m),f(n,m+1))\\in H$. Existencia es indecidible."
+      "recap": "Embaldosado $f:\\mathbb N^2\\to D$, $f(0,0)=d_0$ y $\\forall n,m:(f(n,m),f(n+1,m))\\in V$, $(f(n,m),f(n,m+1))\\in H$. Existencia es indecidible.",
+      "edition": "extended"
     }
   ]
 }

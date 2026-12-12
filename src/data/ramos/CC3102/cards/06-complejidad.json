@@ -13,18 +13,19 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "$M$ MTD que computa $f$ total, $n=|w|$.",
-        "how": "$t_M(w)=\\min\\{j:(s,\\#w\\underline\\#)\\vdash_M^j(h,\\#f(w)\\underline\\#)\\}$. $T_M(n)=\\max_{|w|=n}t_M(w)$. Computa en tiempo $T(n)$ si $T_M(n)\\le T(n)$ para todo $n$.",
-        "mean": "Decidir $L$ = computar $f_L$. Lema 6.1: con protocolo de borrado/salida de Navarro se necesitan al menos $2n+4$ pasos para decidir, dependiente del modelo. Regulares se deciden en tiempo lineal.",
-        "when": "Cuando se mide tiempo respecto del tamaño de entrada.",
+        "who": "Sea M una MTD que computa una función total $f:\\Sigma_0^*\\to\\Sigma_1^*$ según el protocolo de Navarro. Sea $n=|w|$.",
+        "how": "$$\\boxed{t_M(w)=\\min\\{j:(s,\\#w\\underline{\\#})\\vdash_M^j(h,\\#f(w)\\underline{\\#})\\}}$$\n$$\\boxed{T_M(n)=\\max_{w\\in\\Sigma_0^n}t_M(w)}$$\nPara una cota $T:\\mathbb N\\to\\mathbb N$:\n$$M\\text{ computa }f\\text{ en tiempo }T(n)\\iff\\forall n:\\ T_M(n)\\le T(n).$$",
+        "mean": "El mínimo existe porque M computa una función total y el protocolo garantiza una detención válida. El máximo existe porque cada capa de entradas de longitud n es finita y no vacía. No se trata de tiempo promedio ni de una medición en segundos: la unidad es un paso del modelo formal. Una cota superior no necesita ser ajustada. El tiempo de una función o problema se estudia mediante la existencia de máquinas que lo calculan o deciden con determinada cota, no por el costo de una sola implementación. Cambiar la codificación de entrada puede cambiar n y con ello la complejidad.",
+        "when": "Al comparar algoritmos en función del tamaño de la entrada.",
         "cause": "Defs. 6.1–6.3; Lema 6.1; Obs. 6.1",
         "which": "Complejidad computacional",
-        "where": "$M$ MTD que computa $f$ total, $n=|w|$.",
-        "what": "Tiempo de cómputo y peor caso",
+        "where": "$t_M:\\Sigma_0^*\\to\\mathbb N$ mide pasos por entrada y $T_M:\\mathbb N\\to\\mathbb N$ mide el peor caso.",
+        "what": "Medida discreta del costo temporal de un algoritmo, por entrada y en el peor caso por longitud.",
         "for": "Medir recursos respecto de longitud del código, no valor numérico.",
         "why": "El máximo por longitud representa el peor caso."
       },
-      "recap": "$t_M(w)=\\min\\{j:(s,\\#w\\underline\\#)\\vdash_M^j(h,\\#f(w)\\underline\\#)\\}$. $T_M(n)=\\max_{|w|=n}t_M(w)$. Computa en tiempo $T(n)$ si $T_M(n)\\le T(n)$ para todo $n$."
+      "recap": "$t_M(w)=\\min\\{j:(s,\\#w\\underline\\#)\\vdash_M^j(h,\\#f(w)\\underline\\#)\\}$. $T_M(n)=\\max_{|w|=n}t_M(w)$. Computa en tiempo $T(n)$ si $T_M(n)\\le T(n)$ para todo $n$.",
+      "edition": "extended"
     },
     {
       "id": "142",
@@ -36,18 +37,19 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "$f,g:\\mathbb N\\to\\mathbb R_{\\ge0}$.",
-        "how": "$f\\in O(g)\\iff\\exists c>0,n_0\\ \\forall n\\ge n_0:f(n)\\le cg(n)$. $\\Omega$ dual; $\\Theta=O\\cap\\Omega$; $o$ si $f/g\\to0$ (con $g>0$ eventual).",
-        "mean": "Ignora constantes y entradas pequeñas. Polinomial $O(n^k)$ para algún $k$ fijo. Composición de cotas polinomiales sigue polinomial.",
-        "when": "Al comparar funciones de costo eventual.",
+        "who": "Sean $f,g:\\mathbb N\\to\\mathbb R_{\\ge0}$.",
+        "how": "$$\\boxed{f\\in O(g)\\iff\\exists c>0,n_0\\in\\mathbb N\\ \\forall n\\ge n_0:\\ f(n)\\le cg(n)}$$\n$$f\\in\\Omega(g)\\iff g\\in O(f),\\quad\\Theta(g)=O(g)\\cap\\Omega(g).$$\n$$f\\in o(g)\\iff\\forall c>0\\ \\exists n_0\\ \\forall n\\ge n_0:\\ f(n)\\le cg(n).$$\nSi g es eventualmente positiva, la última equivale a $\\lim_{n\\to\\infty}f(n)/g(n)=0$.",
+        "mean": "O es una cota superior eventual, no una igualdad de funciones. Omega es inferior y Theta expresa cotas de ambos sentidos. Little-o exige que toda constante positiva sirva a partir de algún índice. Se pueden ignorar cambios en una cantidad finita de entradas. Transitividad de O: combinar constantes multiplicativas y tomar el máximo de umbrales. La convención frecuente f=O(g) significa pertenencia, no igualdad conjuntista. Estas notaciones son relativas a las funciones comparadas y a un modelo de costo.",
+        "when": "Al expresar crecimiento de costos sin depender de constantes de implementación.",
         "cause": "Def. 6.4; complemento",
         "which": "Complejidad computacional",
-        "where": "$f,g:\\mathbb N\\to\\mathbb R_{\\ge0}$.",
-        "what": "Notación asintótica",
+        "where": "Las notaciones asintóticas son clases de funciones no negativas.",
+        "what": "Relaciones de crecimiento eventual que clasifican funciones mediante cotas superiores e inferiores.",
         "for": "Comparar costos y justificar reducciones eficientes.",
         "why": "Las constantes no cambian las clases asintóticas."
       },
-      "recap": "$f\\in O(g)\\iff\\exists c>0,n_0\\ \\forall n\\ge n_0:f(n)\\le cg(n)$. $\\Omega$ dual; $\\Theta=O\\cap\\Omega$; $o$ si $f/g\\to0$ (con $g>0$ eventual)."
+      "recap": "$f\\in O(g)\\iff\\exists c>0,n_0\\ \\forall n\\ge n_0:f(n)\\le cg(n)$. $\\Omega$ dual; $\\Theta=O\\cap\\Omega$; $o$ si $f/g\\to0$ (con $g>0$ eventual).",
+      "edition": "extended"
     },
     {
       "id": "143",
@@ -59,18 +61,19 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "$M$ de $k$ cintas fijo que usa $T(n)\\ge n$ pasos.",
-        "how": "Una cinta simula en $O(T(n)^2)$; cinta doblemente infinita en $O(T+n)$; bidimensional en $O(T^3)$ según apunte; RAM de costo razonable por bits en cota polinomial (Navarro enuncia $O(T^2)$).",
-        "mean": "Por cada paso, recorrer representación de $O(n+T)$ celdas, leer y actualizar cabezales. Costo RAM depende de modelo de aritmética y de longitud de registros; no asumir operaciones sobre enteros arbitrarios a costo constante.",
-        "when": "Al simular modelos determinísticos con recursos comparables.",
-        "cause": "Lemas 6.2–6.3; §6.2",
+        "who": "Sea M una MTD con una cantidad fija de cintas y cota temporal $T(n)\\ge n$; consideramos los modelos de costo especificados en Navarro §6.2.",
+        "how": "Para una simulación de k cintas fijas en una:\n$$\\boxed{T_{\\mathrm{sim}}(n)\\in O(T(n)^2)}$$\nNavarro también enuncia simulaciones de cinta doblemente infinita en O(T+n), bidimensional en O(T³) y una RAM con costo acotado de acuerdo con las operaciones del modelo.\n$$\\boxed{\\text{Simulación con sobrecosto polinomial preserva tiempo polinomial.}}$$",
+        "mean": "En T pasos, cada cabezal visita a lo sumo O(T+n) posiciones distintas. La representación de k cintas fijas ocupa O(T+n) celdas. Para simular un paso basta recorrer y actualizar ese espacio un número constante de veces; T ciclos cuestan O(T(T+n))=O(T²) bajo T≥n. Para otros modelos, la representación y el costo por operación deben fijarse. Una RAM con aritmética de enteros arbitrariamente grandes a costo unitario puede no ser razonablemente equivalente en tiempo polinomial: hay que contabilizar tamaños en bits o restringir operaciones. Si un modelo simula a otro en tiempo polinomial del tiempo original y el tamaño de entrada, componer polinomios preserva P.",
+        "when": "Al justificar que un algoritmo polinomial en un modelo razonable también lo es en una MT.",
+        "cause": "Lemas 6.2–6.3; §6.2; el comentario de costo por bits es complementario.",
         "which": "Complejidad computacional",
-        "where": "$M$ de $k$ cintas fijo que usa $T(n)\\ge n$ pasos.",
-        "what": "Simulación y robustez polinomial",
+        "where": "Se comparan simulaciones que preservan la función o decisión, no el número exacto de pasos.",
+        "what": "Resultados de simulación que justifican la estabilidad de las clases de tiempo polinomial entre modelos razonables.",
         "for": "Abstraer diferencias polinomiales entre modelos determinísticos.",
         "why": "La representación ocupada crece a lo sumo con el trabajo realizado."
       },
-      "recap": "Una cinta simula en $O(T(n)^2)$; cinta doblemente infinita en $O(T+n)$; bidimensional en $O(T^3)$ según apunte; RAM de costo razonable por bits en cota polinomial (Navarro enuncia $O(T^2)$)."
+      "recap": "Una cinta simula en $O(T(n)^2)$; cinta doblemente infinita en $O(T+n)$; bidimensional en $O(T^3)$ según apunte; RAM de costo razonable por bits en cota polinomial (Navarro enuncia $O(T^2)$).",
+      "edition": "extended"
     },
     {
       "id": "144",
@@ -82,18 +85,19 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "$M$ MTND, cota computable $T(n)$.",
-        "how": "Acepta $L$ en tiempo $T$ sii $w\\in L\\iff\\exists$ rama detenida en $\\le T(|w|)$ pasos (convención Def. 6.5; para clase NP se puede truncar toda rama al límite).",
-        "mean": "Árbol de ramificación constante $b$ y profundidad $T$ tiene $O(b^T)$ nodos; simulación exhaustiva decide en $c^{T(n)}$ para alguna constante $c>1$ y $T\\ge n$. Profundización/DFS acotado usa espacio polinomial en $T+n$.",
-        "when": "Con una cota de búsqueda computable.",
+        "who": "Sea M una MTND finitamente ramificada y $T:\\mathbb N\\to\\mathbb N$ una cota total computable. Sea $w\\in\\Sigma_0^*$.",
+        "how": "Convención de tiempo no determinístico:\n$$\\boxed{w\\in L\\iff\\exists C_h,\\exists j\\le T(|w|):C_{\\mathrm{ini}}(w)\\vdash_M^jC_h}$$\ndonde $C_h$ tiene estado h. El lenguaje se puede decidir por exploración acotada.\nSi la ramificación máxima es b, la cantidad de nodos examinados está acotada por\n$$1+b+\\cdots+b^{T(n)}.$$",
+        "mean": "El tiempo mide la longitud de un testigo aceptante acotado, no la suma de costos de todas las ramas. En la versión estándar de complejidad se usa una MTND con todas las ramas acotadas y un estado de aceptación/rechazo; se obtiene un modelo equivalente para NP truncando al límite polinomial. Si se conserva el protocolo de Navarro, las ramas truncadas negativas no deben llegar al estado h. Una exploración determinística recorre todos los caminos hasta el límite y responde si alguno acepta. El tiempo incluye calcular T y manipular configuraciones; para T polinomial y M fija es a lo sumo exponencial en un polinomio. No se debe inferir esa cota si T es una función computable cuyo propio cálculo no está acotado.",
+        "when": "Al interpretar el recurso temporal de una búsqueda no determinística.",
         "cause": "Def. 6.5; Lema 6.4",
         "which": "Complejidad computacional",
-        "where": "$M$ MTND, cota computable $T(n)$.",
-        "what": "Tiempo no determinístico",
+        "where": "El árbol de cómputo se restringe a niveles de profundidad a lo sumo T(|w|).",
+        "what": "Medida temporal basada en la existencia de una ejecución aceptante de longitud acotada.",
         "for": "Distinguir tiempo de rama aceptante y costo determinístico de buscarla.",
         "why": "La profundidad acotada hace finito el árbol de elecciones."
       },
-      "recap": "Acepta $L$ en tiempo $T$ sii $w\\in L\\iff\\exists$ rama detenida en $\\le T(|w|)$ pasos (convención Def. 6.5; para clase NP se puede truncar toda rama al límite)."
+      "recap": "Acepta $L$ en tiempo $T$ sii $w\\in L\\iff\\exists$ rama detenida en $\\le T(|w|)$ pasos (convención Def. 6.5; para clase NP se puede truncar toda rama al límite).",
+      "edition": "extended"
     },
     {
       "id": "145",
@@ -105,18 +109,19 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "$\\mathrm P=\\bigcup_{k\\ge1}\\mathrm{DTIME}(n^k)$; $\\mathrm{NP}=\\bigcup_{k\\ge1}\\mathrm{NTIME}(n^k)$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{DEC}$.",
-        "mean": "Caracterización equivalente (complemento): $L\\in\\mathrm{NP}\\iff\\exists$ polinomio $p$ y verificador determinístico polinomial $V$ con $x\\in L\\iff\\exists y, |y|\\le p(|x|):V(x,y)=1$. Codificar elecciones de rama como certificado; inversa adivinar y verificar. NP no significa no polinomial.",
-        "when": "Cuando el recurso permitido es tiempo polinomial.",
+        "who": "Sea $L\\subseteq\\Sigma^*$ un problema de decisión, con codificación efectiva fija. Sean DTIME y NTIME las clases definidas mediante las cotas de tiempo determinístico y no determinístico.",
+        "how": "$$\\boxed{\\mathrm P=\\bigcup_{k\\ge1}\\mathrm{DTIME}(O(n^k))}$$\n$$\\boxed{\\mathrm{NP}=\\bigcup_{k\\ge1}\\mathrm{NTIME}(O(n^k))}$$\nCaracterización por certificados (complementaria): $L\\in\\mathrm{NP}$ si y solo si existen polinomio p y predicado V decidible en tiempo polinomial tales que\n$$w\\in L\\iff\\exists y,\\ |y|\\le p(|w|),\\ V(w,y)=1.$$\n$$\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{DEC}.$$",
+        "mean": "P usa decisiones totales determinísticas con cota polinomial. NP usa testigos aceptantes de longitud polinomial. Para la equivalencia con certificados, codificar la secuencia de elecciones de una MTND como y; un verificador determinístico reproduce los pasos y comprueba aceptación. En sentido contrario, una MTND adivina un certificado de largo acotado y ejecuta V. La simulación determinística exhaustiva demuestra que NP contiene solo lenguajes decidibles. P está incluida porque una máquina determinística es caso particular de no determinística. NP no significa “no polinomial”; la cuestión P=NP permanece abierta.",
+        "when": "Al clasificar problemas por existencia de algoritmo polinomial o de certificados verificables.",
         "cause": "Def. 6.6; complemento",
         "which": "Complejidad computacional",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "Clases P y NP",
+        "where": "P y NP son clases de lenguajes, no conjuntos de algoritmos.",
+        "what": "Clases de problemas decidibles por procedimientos polinomiales determinísticos o no determinísticos.",
         "for": "Probar pertenencia a NP mediante certificado de tamaño polinomial.",
         "why": "Una rama corta equivale a un certificado corto verificable."
       },
-      "recap": "$\\mathrm P=\\bigcup_{k\\ge1}\\mathrm{DTIME}(n^k)$; $\\mathrm{NP}=\\bigcup_{k\\ge1}\\mathrm{NTIME}(n^k)$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{DEC}$."
+      "recap": "$\\mathrm P=\\bigcup_{k\\ge1}\\mathrm{DTIME}(O(n^k))$, $\\mathrm{NP}=\\bigcup_{k\\ge1}\\mathrm{NTIME}(O(n^k))$. NP: certificado de longitud polinomial, verificador determinístico polinomial. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{DEC}$.",
+      "edition": "extended"
     },
     {
       "id": "146",
@@ -128,18 +133,19 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "$A\\subseteq\\Sigma_0^*,B\\subseteq\\Sigma_1^*$.",
-        "how": "$A\\le_p B\\iff\\exists f$ total computable en tiempo polinomial con $x\\in A\\iff f(x)\\in B$.",
-        "mean": "Si $B\\in\\mathrm P$, entonces $A\\in\\mathrm P$ porque $|f(x)|$ está acotado por el tiempo de escritura; transitividad por composición. Dirección: problema conocido difícil $\\to$ objetivo.",
-        "when": "Al transferir un algoritmo polinomial de B a A.",
+        "who": "Sean $A\\subseteq\\Sigma_0^*$ y $B\\subseteq\\Sigma_1^*$ con codificaciones fijas. Sea C otro lenguaje con codificación fija.",
+        "how": "$$\\boxed{A\\le_p B\\iff\\exists f:\\Sigma_0^*\\to\\Sigma_1^*\\text{ computable en tiempo polinomial},\\ \\forall x:(x\\in A\\iff f(x)\\in B)}$$\n$$\\begin{aligned}A\\le_p B,\\ B\\in\\mathrm P&\\Rightarrow A\\in\\mathrm P,\\\\A\\le_p B,\\ B\\in\\mathrm{NP}&\\Rightarrow A\\in\\mathrm{NP}.\\end{aligned}$$\n$$A\\le_p B\\land B\\le_p C\\Rightarrow A\\le_p C.$$",
+        "mean": "Si f se computa en tiempo p(n), su salida tiene longitud a lo sumo polinomial en n bajo un modelo razonable. Un decisor de B en tiempo q(m) compuesto con f cuesta a lo sumo p(n)+q(p(n)) más sobrecostos polinomiales. Para NP, se calcula f y luego se verifica un certificado de B, cuya longitud también queda acotada polinomialmente en n. Transitividad: componer dos transformaciones totales preserva la equivalencia de pertenencia y la cota polinomial. No basta que un procedimiento produzca una instancia en tiempo exponencial, ni que preserve únicamente respuestas positivas.",
+        "when": "Al transferir algoritmos polinomiales o demostrar dureza de un problema.",
         "cause": "Def. 6.7; Lemas 6.5–6.6",
         "which": "Complejidad computacional",
-        "where": "$A\\subseteq\\Sigma_0^*,B\\subseteq\\Sigma_1^*$.",
-        "what": "Reducción polinomial",
+        "where": "Una reducción polinomial es una función total entre universos de entradas.",
+        "what": "Transformación que preserva respuestas de decisión y tiene costo de cálculo polinomial.",
         "for": "Construir instancia equivalente con tamaño y tiempo polinomiales.",
         "why": "La composición y la longitud de salida siguen acotadas polinomialmente."
       },
-      "recap": "$A\\le_p B\\iff\\exists f$ total computable en tiempo polinomial con $x\\in A\\iff f(x)\\in B$."
+      "recap": "$A\\le_p B\\iff\\exists f$ total computable en tiempo polinomial con $x\\in A\\iff f(x)\\in B$.",
+      "edition": "extended"
     },
     {
       "id": "147",
@@ -151,18 +157,19 @@
       "chapter": "6",
       "section": "Medidas y clases de complejidad",
       "ontology": {
-        "who": "$B$ lenguaje.",
-        "how": "NP-hard sii $\\forall A\\in\\mathrm{NP}:A\\le_p B$; NP-completo sii NP-hard y $B\\in\\mathrm{NP}$.",
-        "mean": "Si $A$ NP-completo y $A\\le_p B$, $B\\in\\mathrm{NP}$, entonces $B$ NP-completo por transitividad. Si algún NP-completo está en P, P=NP. NP-hard no garantiza decidibilidad ni pertenencia a NP.",
-        "when": "Cuando se clasifica la dificultad de un problema de decisión.",
+        "who": "Sea B un lenguaje sobre un alfabeto finito; A varía sobre NP.",
+        "how": "$$\\boxed{B\\text{ NP-hard}\\iff\\forall A\\in\\mathrm{NP}:\\ A\\le_p B}$$\n$$\\boxed{B\\text{ NP-completo}\\iff B\\in\\mathrm{NP}\\land B\\text{ NP-hard}}$$\nSi A es NP-completo, $A\\le_p B$ y $B\\in\\mathrm{NP}$, entonces B es NP-completo.\nSi B es NP-hard y $B\\in\\mathrm P$, entonces $\\mathrm P=\\mathrm{NP}$.",
+        "mean": "La dureza de B no implica que B sea decidible ni pertenezca a NP; la completitud agrega precisamente esa pertenencia. Para demostrarla, basta un origen A ya NP-completo: cualquier L de NP se reduce a A y por transitividad a B. La inclusión B∈NP se prueba mediante un certificado y verificador independientes. Si algún NP-completo tiene algoritmo polinomial, todas las reducciones permiten decidir cualquier NP en tiempo polinomial. No se deduce de NP-completitud que no exista un algoritmo polinomial, salvo bajo la hipótesis no demostrada P≠NP.",
+        "when": "Al construir una cadena de reducciones para clasificar problemas de decisión.",
         "cause": "Def. 6.8; Lemas 6.7–6.8; §6.6",
         "which": "Complejidad computacional",
-        "where": "$B$ lenguaje.",
-        "what": "NP-hard y NP-completo",
+        "where": "La dureza y completitud se refieren a $\\le_p$ y a clases de lenguajes.",
+        "what": "Conceptos de dificultad universal para NP y de pertenencia simultánea a esa clase.",
         "for": "Prueba en dos partes: certificado + reducción desde NP-completo.",
         "why": "La transitividad transfiere dureza desde toda NP."
       },
-      "recap": "NP-hard sii $\\forall A\\in\\mathrm{NP}:A\\le_p B$; NP-completo sii NP-hard y $B\\in\\mathrm{NP}$."
+      "recap": "NP-hard sii $\\forall A\\in\\mathrm{NP}:A\\le_p B$; NP-completo sii NP-hard y $B\\in\\mathrm{NP}$.",
+      "edition": "extended"
     },
     {
       "id": "148",
@@ -174,18 +181,19 @@
       "chapter": "6",
       "section": "SAT y Cook–Levin",
       "ontology": {
-        "who": "Variables booleanas $x_1,\\ldots,x_m$; conectivos $\\neg,\\land,\\lor$ (otros definibles).",
-        "how": "SAT $=\\{\\langle\\varphi\\rangle:\\exists\\nu:\\{x_i\\}\\to\\{0,1\\},\\ \\nu\\models\\varphi\\}$.",
-        "mean": "Evaluar fórmula dada asignación cuesta tiempo polinomial en su longitud; certificado $m$ bits. Satisfactibilidad existencial no equivale a validez universal.",
-        "when": "Cuando se pregunta si existe una asignación satisfactoria.",
+        "who": "Sean $x_1,\\ldots,x_m$ variables proposicionales y $\\varphi$ una fórmula bien formada sobre conectivos booleanos. Sea $\\nu:\\{x_1,\\ldots,x_m\\}\\to\\{0,1\\}$.",
+        "how": "$$\\boxed{\\mathsf{SAT}=\\{\\langle\\varphi\\rangle:\\exists\\nu,\\ \\nu\\models\\varphi\\}}$$\nLa evaluación se define recursivamente:\n$$\\nu(\\neg\\alpha)=1-\\nu(\\alpha),$$\n$$\\nu(\\alpha\\land\\beta)=\\min(\\nu(\\alpha),\\nu(\\beta)),\\quad \\nu(\\alpha\\lor\\beta)=\\max(\\nu(\\alpha),\\nu(\\beta)).$$\n$$\\boxed{\\mathsf{SAT}\\in\\mathrm{NP}}$$",
+        "mean": "Satisfacibilidad es existencia de al menos una asignación que hace verdadera la fórmula; no equivale a validez para todas las asignaciones. Una asignación de m bits es un certificado de longitud a lo sumo el tamaño de la fórmula, usando un índice de las variables presentes. Evaluar su árbol sintáctico requiere una cantidad de operaciones polinomial en la representación. Esto prueba pertenencia a NP. Enumerar las 2^m asignaciones es un decisor, pero no proporciona una cota polinomial en general. Los códigos que no representan fórmulas válidas se rechazan mediante análisis sintáctico.",
+        "when": "Al transformar existencia de una estructura finita en restricciones booleanas.",
         "cause": "Def. 6.9; Obs. 6.6",
         "which": "Complejidad computacional",
-        "where": "Variables booleanas $x_1,\\ldots,x_m$; conectivos $\\neg,\\land,\\lor$ (otros definibles).",
-        "what": "SAT y fórmulas proposicionales",
+        "where": "Las fórmulas son cadenas de una sintaxis codificada; sus valuaciones son funciones booleanas finitas.",
+        "what": "Problema de existencia de una asignación booleana que hace verdadera una fórmula proposicional.",
         "for": "Codificar restricciones combinatorias como fórmula.",
         "why": "Una asignación fija permite evaluar toda fórmula."
       },
-      "recap": "SAT $=\\{\\langle\\varphi\\rangle:\\exists\\nu:\\{x_i\\}\\to\\{0,1\\},\\ \\nu\\models\\varphi\\}$."
+      "recap": "SAT $=\\{\\langle\\varphi\\rangle:\\exists\\nu:\\{x_i\\}\\to\\{0,1\\},\\ \\nu\\models\\varphi\\}$.",
+      "edition": "extended"
     },
     {
       "id": "149",
@@ -197,18 +205,19 @@
       "chapter": "6",
       "section": "SAT y Cook–Levin",
       "ontology": {
-        "who": "$A\\in\\mathrm{NP}$, MTND fija $M$ con cota $T=p(|w|)$.",
-        "how": "Construir fórmula $\\varphi_w$ que expresa existencia de cómputo aceptante de $M$ sobre $w$ de longitud $\\le T$. Variables para tiempo $t\\le T$, posición $i\\le O(T+|w|)$, símbolo, estado/cabezal; exactamente uno por posición/estado.",
-        "mean": "Conjunción de condiciones: configuración inicial fija; legalidad por fila (estado/cabezal únicos); cada fila resulta de transición válida (elección no determinística); símbolos no afectados se conservan; alguna configuración acepta (o rellenar con bucles tras aceptar). Restricciones locales de tamaño polinomial, $M$ fija. Asignación satisfactoria sii existe cómputo aceptante. SAT pertenece a NP.",
-        "when": "Para una MTND polinomial fija y una entrada concreta.",
+        "who": "Sea $L\\in\\mathrm{NP}$ y M una MTND fija que lo reconoce con cota polinomial $T=p(n)$, donde $n=|w|$. Podemos permitir pasos ficticios en h únicamente en el tableau para completar hasta T.",
+        "how": "Variables booleanas $C_{t,i,a}$ (símbolo a en celda i), $H_{t,i}$ (cabezal en i) y $S_{t,q}$ (estado q).\nConstruir restricciones:\n$$\\varphi_w=\\mathrm{Unique}\\land\\mathrm{Init}(w)\\land\\mathrm{Steps}\\land\\mathrm{Accept}.$$\nPara cada instante t, Unique exige exactamente un símbolo por celda, un cabezal y un estado. Init fija la configuración inicial. Steps exige que una transición permitida de M conecte cada par de filas consecutivas y deje las otras celdas intactas. Accept exige $S_{T,h}$.\n$$\\boxed{w\\in L\\iff\\varphi_w\\in\\mathsf{SAT}}$$\n$$|\\varphi_w|\\in\\mathrm{poly}(|w|),\\qquad\\boxed{\\mathsf{SAT}\\text{ es NP-completo}.}$$",
+        "mean": "Esquema formal de Cook–Levin. Exactamente uno entre variables y₁,…,yₖ se expresa por su disyunción y todas las restricciones por pares ¬(yᵢ∧yⱼ). Para Steps se puede disyuntar, en cada instante, todas las elecciones de posición de cabezal y transición de la tabla de M. Cada alternativa exige los símbolos/estado de origen, la actualización válida y la igualdad de todas las celdas no modificadas entre filas. Las posiciones están acotadas por n+T+O(1), pues el cabezal se desplaza a lo sumo una celda por paso. La tabla de M y sus alfabetos son constantes, de modo que la cantidad de variables y restricciones, incluida la escritura de índices, es polinomial.\n\nSi M acepta, asignar los valores correspondientes a una rama detenida y completar las filas restantes con pasos ficticios en h produce un modelo. Si existe un modelo, Unique permite leer cada configuración de modo inequívoco; Init y Steps garantizan por inducción un camino real hasta h, y Accept exige alcanzarlo antes del límite. Así se construye una reducción polinomial desde cualquier L de NP. Junto con SAT∈NP, esto prueba completitud. Se presenta una codificación equivalente a la del apunte, no la lista literal de todas sus cláusulas.",
+        "when": "Al justificar el origen de las reducciones NP-completas a partir de cómputos acotados.",
         "cause": "Teo. 6.1",
         "which": "Complejidad computacional",
-        "where": "$A\\in\\mathrm{NP}$, MTND fija $M$ con cota $T=p(|w|)$.",
-        "what": "Cook–Levin: SAT es NP-completo",
+        "where": "La fórmula codifica un tableau de T+1 configuraciones, con un número polinomial de celdas representadas.",
+        "what": "Teorema que representa cómputos aceptantes polinomiales mediante fórmulas satisfacibles de tamaño polinomial.",
         "for": "Establecer primer NP-completo por reducción universal desde NP.",
         "why": "Un historial de cómputo de tamaño polinomial puede describirse por restricciones locales."
       },
-      "recap": "Construir fórmula $\\varphi_w$ que expresa existencia de cómputo aceptante de $M$ sobre $w$ de longitud $\\le T$. Variables para tiempo $t\\le T$, posición $i\\le O(T+|w|)$, símbolo, estado/cabezal; exactamente uno por posición/estado."
+      "recap": "Cook–Levin: para M fija y T polinomial, codificar $T+1$ configuraciones. $\\varphi_w=\\mathrm{Unique}\\land\\mathrm{Init}\\land\\mathrm{Steps}\\land\\mathrm{Accept}$. $w\\in L\\iff\\varphi_w\\in\\mathsf{SAT}$ y tamaño polinomial. SAT∈NP.",
+      "edition": "extended"
     },
     {
       "id": "150",
@@ -220,18 +229,19 @@
       "chapter": "6",
       "section": "SAT y Cook–Levin",
       "ontology": {
-        "who": "Literal $x$ o $\\neg x$; cláusula disyunción de literales.",
-        "how": "FNC: conjunción de cláusulas. SAT-FNC es SAT restringido a FNC. 3-SAT: cada cláusula tiene a lo sumo tres literales (si se exige exactamente tres, repetir o añadir variables auxiliares).",
-        "mean": "Conversión polinomial equisatisfacible (no distribución ingenua exponencial): variables auxiliares para subfórmulas y cláusulas que expresan su valor, exigir variable raíz verdadera. Para $z\\leftrightarrow(x\\land y)$: $(\\neg z\\lor x)\\land(\\neg z\\lor y)\\land(z\\lor\\neg x\\lor\\neg y)$; similar para OR y NOT.",
-        "when": "Al transformar fórmulas sin explosión distributiva.",
+        "who": "Sean variables booleanas y literales $\\ell=x$ o $\\ell=\\neg x$. Sea $\\varphi$ una fórmula proposicional.",
+        "how": "Una cláusula es una disyunción de literales. Una FNC tiene forma\n$$\\boxed{\\varphi=\\bigwedge_{j=1}^m C_j,\\quad C_j=\\bigvee_{i=1}^{k_j}\\ell_{ji}}$$\n3-FNC: $k_j\\le3$ para cada cláusula (si se usa exactamente tres, se pueden repetir literales).\n$$\\mathsf{SAT\\text{-}FNC}=\\{\\langle\\varphi\\rangle:\\varphi\\text{ FNC satisfacible}\\},$$\n$$\\mathsf{3SAT}=\\{\\langle\\varphi\\rangle:\\varphi\\text{ 3-FNC satisfacible}\\}.$$",
+        "mean": "Transformar una fórmula por distributividad puede multiplicar exponencialmente su tamaño. Para reducciones basta equisatisfacibilidad, no igualdad de conjuntos de valuaciones sobre variables nuevas. La transformación de Tseitin (complementaria) asigna una variable z a cada subfórmula y agrega cláusulas que imponen que z sea su valor. Por ejemplo $z\\leftrightarrow(x\\land y)$ se expresa por $(\\neg z\\lor x)\\land(\\neg z\\lor y)\\land(z\\lor\\neg x\\lor\\neg y)$. Se fuerza a verdadera la variable raíz. Cada subfórmula aporta una cantidad constante de cláusulas para conectivos de aridad fija, por lo que el tamaño es polinomial. Cualquier modelo original se extiende y cualquier modelo de las cláusulas restringe a un modelo original.",
+        "when": "Al normalizar SAT para utilizar reducciones que presuponen cláusulas pequeñas.",
         "cause": "Defs. 6.10–6.11; Lema 6.9; complemento",
         "which": "Complejidad computacional",
-        "where": "Literal $x$ o $\\neg x$; cláusula disyunción de literales.",
-        "what": "FNC proposicional y 3-SAT",
+        "where": "SAT-FNC y 3-SAT son restricciones sintácticas de SAT, sobre codificaciones de fórmulas.",
+        "what": "Restricciones sintácticas de satisfacibilidad mediante conjunciones de cláusulas y cláusulas de tamaño acotado.",
         "for": "Mantener tamaño polinomial, distinguir equivalencia de equisatisfacibilidad.",
         "why": "Variables auxiliares representan valores de subfórmulas."
       },
-      "recap": "FNC: conjunción de cláusulas. SAT-FNC es SAT restringido a FNC. 3-SAT: cada cláusula tiene a lo sumo tres literales (si se exige exactamente tres, repetir o añadir variables auxiliares)."
+      "recap": "FNC: conjunción de cláusulas. SAT-FNC es SAT restringido a FNC. 3-SAT: cada cláusula tiene a lo sumo tres literales (si se exige exactamente tres, repetir o añadir variables auxiliares).",
+      "edition": "extended"
     },
     {
       "id": "151",
@@ -243,18 +253,19 @@
       "chapter": "6",
       "section": "SAT y Cook–Levin",
       "ontology": {
-        "who": "$\\varphi$ en FNC.",
-        "how": "Cláusula $(l_1\\lor\\cdots\\lor l_k)$, $k>3$, reemplazar por $(l_1\\lor l_2\\lor z_1)\\land(\\neg z_1\\lor l_3\\lor z_2)\\land\\cdots\\land(\\neg z_{k-3}\\lor l_{k-1}\\lor l_k)$ con variables frescas por cláusula.",
-        "mean": "Si algún literal original es cierto, extender asignación a $z_i$ para satisfacer cadena. Si todos falsos, primera obliga $z_1$, sucesivas propagan hasta contradicción final. Tamaño lineal en literales; pertenencia NP.",
-        "when": "Cuando una cláusula contiene más de tres literales.",
+        "who": "Sea $\\varphi$ una FNC y una de sus cláusulas $C=\\ell_1\\lor\\cdots\\lor\\ell_k$, con k>3. Sean $z_1,\\ldots,z_{k-3}$ variables frescas exclusivas de C.",
+        "how": "Sustituir C por\n$$\\begin{aligned}C'={}&(\\ell_1\\lor\\ell_2\\lor z_1)\\\\&\\land\\bigwedge_{j=1}^{k-4}(\\neg z_j\\lor\\ell_{j+2}\\lor z_{j+1})\\\\&\\land(\\neg z_{k-3}\\lor\\ell_{k-1}\\lor\\ell_k).\\end{aligned}$$\n$$\\boxed{C\\text{ verdadera}\\iff\\exists z_1,\\ldots,z_{k-3}:C'\\text{ verdadera}}$$\ncon los literales originales evaluados bajo la misma asignación.\n$$\\mathsf{SAT\\text{-}FNC}\\le_p\\mathsf{3SAT},\\qquad\\boxed{\\mathsf{3SAT}\\text{ es NP-completo}.}$$",
+        "mean": "Si todos los literales originales son falsos, la primera cláusula fuerza z₁ verdadero; cada cláusula intermedia fuerza el siguiente z verdadero y la última exige falso al último, contradicción. Si alguno es verdadero, tomar zⱼ verdadero exactamente cuando todos los primeros j+1 literales son falsos. Esta elección satisface las cláusulas: la cadena propaga la necesidad de un literal verdadero mientras no se haya encontrado. La última queda satisfecha porque el literal verdadero aparece antes o entre sus dos literales finales. Cada cláusula larga aporta O(k) símbolos lógicos y variables auxiliares; cláusulas cortas se conservan. Así la transformación es polinomial y equisatisfacible. 3SAT pertenece a NP por verificación de una asignación, y SAT-FNC es NP-completo por la transformación polinomial anterior.",
+        "when": "Al pasar de SAT con cláusulas de longitud arbitraria a restricciones locales de tres literales.",
         "cause": "Teo. 6.2",
         "which": "Complejidad computacional",
-        "where": "$\\varphi$ en FNC.",
-        "what": "3-SAT es NP-completo",
+        "where": "La transformación agrega variables y preserva existencia de una asignación satisfactoria.",
+        "what": "Teorema de completitud de satisfacibilidad restringida a cláusulas de hasta tres literales.",
         "for": "Reducir SAT-FNC a cláusulas cortas.",
         "why": "La cadena de variables auxiliares transmite la obligación de satisfacer algún literal."
       },
-      "recap": "Cláusula $(l_1\\lor\\cdots\\lor l_k)$, $k>3$, reemplazar por $(l_1\\lor l_2\\lor z_1)\\land(\\neg z_1\\lor l_3\\lor z_2)\\land\\cdots\\land(\\neg z_{k-3}\\lor l_{k-1}\\lor l_k)$ con variables frescas por cláusula."
+      "recap": "Cláusula $(l_1\\lor\\cdots\\lor l_k)$, $k>3$, reemplazar por $(l_1\\lor l_2\\lor z_1)\\land(\\neg z_1\\lor l_3\\lor z_2)\\land\\cdots\\land(\\neg z_{k-3}\\lor l_{k-1}\\lor l_k)$ con variables frescas por cláusula.",
+      "edition": "extended"
     },
     {
       "id": "152",
@@ -266,18 +277,19 @@
       "chapter": "6",
       "section": "Problemas NP-completos",
       "ontology": {
-        "who": "Grafo no dirigido $G=(V,E)$, entero $k$.",
-        "how": "CLIQUE: existe $C\\subseteq V$, $|C|=k$, todas las parejas distintas en $E$. Reducción SAT-FNC: vértice por ocurrencia de literal en cada cláusula; unir ocurrencias de cláusulas diferentes si no son contradictorias. $k=$ cantidad de cláusulas.",
-        "mean": "Clique de tamaño $k$ elige uno por cláusula, consistentes, extendibles a asignación. Asignación satisfactoria elige uno verdadero por cláusula. Verificar todas parejas es polinomial.",
-        "when": "Al traducir satisfactibilidad a clique.",
+        "who": "Sea $G=(V,E)$ un grafo simple no dirigido y $k\\in\\mathbb N$. Para la reducción, sea $\\varphi=\\bigwedge_{j=1}^m C_j$ una FNC.",
+        "how": "$$\\boxed{\\langle G,k\\rangle\\in\\mathsf{CLIQUE}\\iff\\exists C\\subseteq V:\\ |C|=k,\\ \\forall u\\ne v\\in C,\\ \\{u,v\\}\\in E}$$\nPara cada ocurrencia de literal ℓ en cláusula j, crear un vértice $(j,\\ell)$ (con índice de ocurrencia si se repite).\nConectar dos vértices si pertenecen a cláusulas distintas y sus literales no son contradictorios.\n$$\\boxed{\\varphi\\in\\mathsf{SAT\\text{-}FNC}\\iff\\langle G_\\varphi,m\\rangle\\in\\mathsf{CLIQUE}}$$\n$$\\mathsf{CLIQUE}\\text{ es NP-completo}.$$",
+        "mean": "Una asignación satisfactoria permite escoger una ocurrencia verdadera por cláusula. Las ocurrencias escogidas no se contradicen y forman una clique de tamaño m. Recíprocamente, no hay aristas dentro de una cláusula, de modo que una clique de m vértices contiene exactamente uno de cada cláusula. Sus literales son mutuamente compatibles y se pueden extender a una asignación total que satisface todas las cláusulas. El grafo tiene tantos vértices como ocurrencias y a lo sumo cuadráticamente muchas aristas, así la reducción es polinomial. Una lista de k vértices distintos verifica pertenencia en tiempo polinomial; si k>|V| se rechaza directamente.",
+        "when": "Al trasladar satisfacibilidad a la existencia de un subconjunto completamente conectado.",
         "cause": "Def. 6.12; Teo. 6.3",
         "which": "Complejidad computacional",
-        "where": "Grafo no dirigido $G=(V,E)$, entero $k$.",
-        "what": "CLIQUE es NP-completo",
+        "where": "CLIQUE es un lenguaje de pares codificados (grafo, umbral).",
+        "what": "Problema NP-completo de existencia de un subconjunto de vértices mutuamente adyacentes.",
         "for": "Traducir consistencia lógica a compatibilidad de vértices.",
         "why": "Las aristas garantizan compatibilidad entre elecciones de cláusulas distintas."
       },
-      "recap": "CLIQUE: existe $C\\subseteq V$, $|C|=k$, todas las parejas distintas en $E$. Reducción SAT-FNC: vértice por ocurrencia de literal en cada cláusula; unir ocurrencias de cláusulas diferentes si no son contradictorias. $k=$ cantidad de cláusulas."
+      "recap": "CLIQUE: existe $C\\subseteq V$, $|C|=k$, todas las parejas distintas en $E$. Reducción SAT-FNC: vértice por ocurrencia de literal en cada cláusula; unir ocurrencias de cláusulas diferentes si no son contradictorias. $k=$ cantidad de cláusulas.",
+      "edition": "extended"
     },
     {
       "id": "153",
@@ -289,18 +301,19 @@
       "chapter": "6",
       "section": "Problemas NP-completos",
       "ontology": {
-        "who": "$G=(V,E)$ no dirigido, $k\\ge0$.",
-        "how": "VC: existe $C\\subseteq V$, $|C|\\le k$, toda arista toca $C$. $C$ cubre aristas sii $V\\setminus C$ es independiente. $U$ clique en $G$ sii independiente en complemento $\\bar G$.",
-        "mean": "Reducción CLIQUE$(G,k)\\mapsto\\mathrm{VC}(\\bar G,|V|-k)$; normalizar casos $k>|V|$. Certificado verificar aristas. Versiones tamaño exacto y a lo sumo equivalentes cuando $0\\le k\\le|V|$, por extensión.",
-        "when": "Para grafos no dirigidos y umbral de tamaño válido.",
+        "who": "Sea $G=(V,E)$ un grafo simple no dirigido y $k\\ge0$. Sea $\\overline G$ el complemento simple sobre V.",
+        "how": "$$\\boxed{\\langle G,k\\rangle\\in\\mathsf{VC}\\iff\\exists C\\subseteq V:\\ |C|\\le k,\\ \\forall e\\in E,\\ e\\cap C\\ne\\varnothing}$$\n$$C\\text{ cubre }E\\iff V\\setminus C\\text{ es independiente en }G.$$\n$$U\\text{ clique en }G\\iff U\\text{ independiente en }\\overline G.$$\nPara $0\\le k\\le |V|$:\n$$\\boxed{\\langle G,k\\rangle\\in\\mathsf{CLIQUE}\\iff\\langle\\overline G,|V|-k\\rangle\\in\\mathsf{VC}}$$",
+        "mean": "La primera equivalencia resulta de negar la existencia de una arista con ambos extremos fuera de C. Complementar aristas convierte una clique en un independiente. Si existe una clique de k vértices, su complemento en V cubre las aristas de la gráfica complementaria. Si hay un cover de tamaño a lo sumo |V|−k, su complemento es un independiente de tamaño al menos k en la gráfica complementaria; escoger k de sus vértices da una clique original. La construcción del complemento es polinomial y el certificado C se comprueba recorriendo E. Por tanto VC es NP-completo. Los umbrales fuera de rango se resuelven directamente con instancias fijas.",
+        "when": "Al transformar restricciones sobre pares de vértices en cobertura de aristas.",
         "cause": "Def. 6.13; Teo. 6.4",
         "which": "Complejidad computacional",
-        "where": "$G=(V,E)$ no dirigido, $k\\ge0$.",
-        "what": "Vertex cover (VC) es NP-completo",
+        "where": "VC y CLIQUE son problemas de decisión sobre grafos con umbral.",
+        "what": "Problema NP-completo de existencia de un conjunto pequeño de vértices que toca todas las aristas.",
         "for": "Usar complemento de grafo y complemento de conjunto.",
         "why": "Cubrir aristas equivale a que los vértices restantes sean independientes."
       },
-      "recap": "VC: existe $C\\subseteq V$, $|C|\\le k$, toda arista toca $C$. $C$ cubre aristas sii $V\\setminus C$ es independiente. $U$ clique en $G$ sii independiente en complemento $\\bar G$."
+      "recap": "VC: existe $C\\subseteq V$, $|C|\\le k$, toda arista toca $C$. $C$ cubre aristas sii $V\\setminus C$ es independiente. $U$ clique en $G$ sii independiente en complemento $\\bar G$.",
+      "edition": "extended"
     },
     {
       "id": "154",
@@ -312,18 +325,19 @@
       "chapter": "6",
       "section": "Problemas NP-completos",
       "ontology": {
-        "who": "Familia $S_1,\\ldots,S_n$, universo $U=\\bigcup_i S_i$, $k$.",
-        "how": "SC: existe subfamilia de hasta $k$ conjuntos cuya unión es $U$. Reducción VC: universo $E$, conjunto $S_v$ de aristas incidentes a $v$, mismo $k$.",
-        "mean": "Seleccionar vértices que cubren todas aristas equivale a seleccionar sus conjuntos que cubren $E$. Certificado verificar unión. Tamaño exacto equivale a hasta $k$ si se pueden completar con conjuntos de la familia (tratar duplicados y cotas).",
-        "when": "Cuando cada elemento que se cubre puede representarse por una arista.",
+        "who": "Sea una familia finita $(S_i)_{i=1}^n$ de subconjuntos de un universo finito U y $k\\ge0$.",
+        "how": "$$\\boxed{\\langle U,(S_i),k\\rangle\\in\\mathsf{SC}\\iff\\exists J\\subseteq\\{1,\\ldots,n\\}:\\ |J|\\le k,\\ \\bigcup_{i\\in J}S_i=U}$$\nPara una instancia VC sobre $G=(V,E)$, tomar\n$$U=E,\\qquad S_v=\\{e\\in E:v\\in e\\}\\quad(v\\in V).$$\n$$\\boxed{\\langle G,k\\rangle\\in\\mathsf{VC}\\iff\\langle U,(S_v),k\\rangle\\in\\mathsf{SC}}$$",
+        "mean": "Elegir un conjunto Sᵥ equivale a elegir el vértice v. Una arista e está cubierta en U si y solo si al menos uno de sus extremos es elegido. Esto establece ambas direcciones de la reducción con el mismo k. La familia se construye por incidencias, de tamaño polinomial. Un certificado J permite verificar su cardinalidad y unión en tiempo polinomial. Así SC es NP-completo. Se permite solapamiento de los conjuntos seleccionados; en cobertura exacta, esa posibilidad se elimina.",
+        "when": "Al convertir cobertura de aristas en cobertura de un universo arbitrario.",
         "cause": "Def. 6.14; Teo. 6.5",
         "which": "Complejidad computacional",
-        "where": "Familia $S_1,\\ldots,S_n$, universo $U=\\bigcup_i S_i$, $k$.",
-        "what": "Set cover (SC) es NP-completo",
+        "where": "SC pide seleccionar una subfamilia por índices.",
+        "what": "Problema NP-completo de cubrir un universo finito mediante una subfamilia de tamaño acotado.",
         "for": "Transformar cobertura de aristas en cobertura de elementos.",
         "why": "Incidencia entre vértices y aristas se traduce a pertenencia a conjuntos."
       },
-      "recap": "SC: existe subfamilia de hasta $k$ conjuntos cuya unión es $U$. Reducción VC: universo $E$, conjunto $S_v$ de aristas incidentes a $v$, mismo $k$."
+      "recap": "SC: existe subfamilia de hasta $k$ conjuntos cuya unión es $U$. Reducción VC: universo $E$, conjunto $S_v$ de aristas incidentes a $v$, mismo $k$.",
+      "edition": "extended"
     },
     {
       "id": "155",
@@ -335,18 +349,19 @@
       "chapter": "6",
       "section": "Problemas NP-completos",
       "ontology": {
-        "who": "$G=(V,E)$ dirigido.",
-        "how": "HC: existe permutación $(v_1,\\ldots,v_n)$ con $(v_i,v_{i+1})\\in E$ y $(v_n,v_1)\\in E$. NP-completo por VC $\\le_p$ HC. Para grafo no dirigido de VC, crear lista dirigida por vértice; cada incidencia de arista tiene dos nodos consecutivos. Para arista $\\{u,v\\}$, unir bidireccionalmente los primeros nodos de sus dos pares y los segundos, además de aristas verticales de primero a segundo. Agregar $k$ conectores con aristas hacia comienzos de todas listas y desde sus finales hacia conectores.",
-        "mean": "Cada conector inicia una lista; el gadget de cuatro nodos permite cubrir ambos pares desde una lista o recorrerlos separadamente, pero no cambiar de lista dejando todos visitados. Un circuito selecciona $k$ listas que cubren todas las aristas; una cobertura permite recorrer listas elegidas y desviar localmente para cubrir pares restantes. Tratar vértices aislados/casos triviales al construir. Certificado: permutación.",
-        "when": "Al transformar cobertura de vértices en un recorrido dirigido.",
-        "cause": "Def. 6.15; Teo. 6.6",
+        "who": "Sea $G=(V,E)$ un grafo dirigido finito, con n vértices. Para la reducción desde VC se usa un grafo simple no dirigido y un umbral k.",
+        "how": "Para n>0:\n$$\\boxed{G\\in\\mathsf{HC}\\iff\\exists(v_1,\\ldots,v_n)\\text{ permutación de }V:\\ \\forall i<n,\\ (v_i,v_{i+1})\\in E,\\ (v_n,v_1)\\in E}$$\n$$\\mathsf{VC}\\le_p\\mathsf{HC},\\qquad\\boxed{\\mathsf{HC}\\text{ es NP-completo}.}$$\nConstrucción de Navarro: para cada vértice, crear una lista dirigida de incidencias. Para cada arista, colocar en las listas de sus extremos dos pares de vértices, formando el dispositivo de cuatro nodos del §6.5. Agregar k conectores con aristas hacia cada inicio de lista y desde cada final de lista.",
+        "mean": "El certificado es el orden de visita de todos los vértices; se comprueban unicidad, cobertura y aristas consecutivas, incluido el retorno, en tiempo polinomial.\n\nEsquema de la reducción del Teo. 6.6: en cada dispositivo de una arista, se puede recorrer el par de uno de los lados y regresar a la misma lista, cubriendo también el par del otro lado mediante un desvío. Si se entra por una lista y se sale por la otra, no se puede completar un circuito hamiltoniano que cubra todos los nodos del dispositivo. Por eso un circuito global recorre k listas seleccionadas mediante los k conectores; cada arista debe tener al menos una de sus listas seleccionadas para que su dispositivo quede cubierto. Un vertex cover de tamaño k permite recorrer las listas seleccionadas y desviar el recorrido para visitar los pares de listas no seleccionadas. En sentido inverso, las listas recorridas íntegramente dan un cover. Se pueden tratar por separado los umbrales triviales y vértices aislados. El número de nodos y aristas es polinomial si k se acota por |V|. Esta tarjeta conserva el invariante del dispositivo; la verificación de su dibujo y de todos los recorridos locales se remite a Navarro p. 156.",
+        "when": "Al estudiar reducciones que codifican elecciones globales mediante dispositivos locales de un grafo.",
+        "cause": "Def. 6.15; Teo. 6.6; esquema de prueba, dispositivo detallado en p. 156.",
         "which": "Complejidad computacional",
-        "where": "$G=(V,E)$ dirigido.",
-        "what": "Circuito hamiltoniano (HC)",
+        "where": "HC es un lenguaje de grafos dirigidos codificados.",
+        "what": "Problema NP-completo de existencia de un ciclo dirigido que visita exactamente una vez cada vértice.",
         "for": "Transferir cobertura de vértices a recorrido de todos los nodos.",
         "why": "Los gadgets de incidencia fuerzan cubrir cada arista desde una lista seleccionada."
       },
-      "recap": "HC: existe permutación $(v_1,\\ldots,v_n)$ con $(v_i,v_{i+1})\\in E$ y $(v_n,v_1)\\in E$. NP-completo por VC $\\le_p$ HC. Para grafo no dirigido de VC, crear lista dirigida por vértice; cada incidencia de arista tiene dos nodos consecutivos. Para arista $\\{u,v\\}$, unir bidireccionalmente los primeros nodos de sus dos pares y los segundos, además de aristas verticales de primero a segundo. Agregar $k$ conectores con aristas hacia comienzos de todas listas y desde sus finales hacia conectores."
+      "recap": "HC: existe permutación $(v_1,\\ldots,v_n)$ con $(v_i,v_{i+1})\\in E$ y $(v_n,v_1)\\in E$. NP-completo por VC $\\le_p$ HC. Para grafo no dirigido de VC, crear lista dirigida por vértice; cada incidencia de arista tiene dos nodos consecutivos. Para arista $\\{u,v\\}$, unir bidireccionalmente los primeros nodos de sus dos pares y los segundos, además de aristas verticales de primero a segundo. Agregar $k$ conectores con aristas hacia comienzos de todas listas y desde sus finales hacia conectores.",
+      "edition": "extended"
     },
     {
       "id": "156",
@@ -358,18 +373,19 @@
       "chapter": "6",
       "section": "Problemas NP-completos",
       "ontology": {
-        "who": "$G=(V,E)$ no dirigido, $k>0$.",
-        "how": "$k$-coloreo: $c:V\\to\\{1,\\ldots,k\\}$ con $c(u)\\ne c(v)$ para toda arista $\\{u,v\\}$. Reducción 3-SAT a COLOR: para $n\\ge4$ variables, crear clique $x_1,\\dots,x_n$, vértices $v_i,\\neg v_i$, y uno $F_j$ por cláusula. Conectar cada literal de variable $i$ a $x_h$ para $h\\ne i$; conectar $v_i$ con $\\neg v_i$; conectar $F_j$ con todo literal que no aparece en su cláusula. Pedir $n+1$ colores.",
-        "mean": "El clique ocupa $n$ colores; cada par de literales opuestos usa color $i$ y color extra gris (falso). Toda cláusula tiene variable ausente, por lo que su vértice no puede ser gris; puede usar color no gris solo si contiene un literal verdadero. Recíproco: asignación satisfactoria colorea. Certificado: colores.",
-        "when": "Al traducir una asignación de verdad a colores.",
+        "who": "Sea $G=(V,E)$ un grafo simple no dirigido y $k\\ge1$. Para la reducción sea $\\varphi=\\bigwedge_j F_j$ una 3-FNC de n variables, con $n\\ge4$ (se pueden añadir variables sin uso).",
+        "how": "$$\\boxed{\\langle G,k\\rangle\\in\\mathsf{COLOR}\\iff\\exists c:V\\to\\{1,\\ldots,k\\}:\\ \\forall\\{u,v\\}\\in E,\\ c(u)\\ne c(v)}$$\nConstrucción 3SAT→COLOR: vértices $x_i,v_i,\\neg v_i$ y un vértice por cláusula $F_j$.\n- Los xᵢ forman una clique.\n- vᵢ y ¬vᵢ se conectan entre sí y con todo xₕ para h≠i.\n- Fⱼ se conecta con todo vértice literal cuyo literal no aparece en Fⱼ.\n$$\\boxed{\\varphi\\in\\mathsf{3SAT}\\iff G_\\varphi\\text{ admite un coloreo de }n+1\\text{ colores}}$$",
+        "mean": "La clique obliga n colores distintos. Los dos literales de la variable i solo pueden usar el color de xᵢ y el color adicional gris, y deben tener colores distintos. Interpretamos gris como falso y el color de xᵢ como verdadero. Como n≥4 y cada cláusula menciona hasta tres variables, existe una variable ausente cuyos dos literales son vecinos de Fⱼ; uno gris, por lo que Fⱼ no puede ser gris. Puede usar un color i exactamente si el literal verdadero de la variable i está presente en la cláusula. Así, una asignación satisfactoria permite colorear cada Fⱼ con un color verdadero, y cualquier coloreo válido determina una asignación que satisface cada cláusula. El grafo se construye en tiempo polinomial; un coloreo es certificado polinomial. Esto prueba NP-completitud de COLOR con k como parte de la entrada. No es una demostración de NP-completitud para k=3 fijo, que es otro resultado.",
+        "when": "Al reducir restricciones de verdad a compatibilidad entre etiquetas de vértices.",
         "cause": "Def. 6.16; Teo. 6.7",
         "which": "Complejidad computacional",
-        "where": "$G=(V,E)$ no dirigido, $k>0$.",
-        "what": "Coloreo de grafos (COLOR)",
+        "where": "Un coloreo es una función de V a un conjunto finito de colores.",
+        "what": "Problema NP-completo de asignar colores a vértices sin coincidencias entre adyacentes, con umbral en la entrada.",
         "for": "Modelar incompatibilidades; distinguir color fijo de color general.",
         "why": "El color gris representa falso y las cláusulas exigen alguna alternativa no gris."
       },
-      "recap": "$k$-coloreo: $c:V\\to\\{1,\\ldots,k\\}$ con $c(u)\\ne c(v)$ para toda arista $\\{u,v\\}$. Reducción 3-SAT a COLOR: para $n\\ge4$ variables, crear clique $x_1,\\dots,x_n$, vértices $v_i,\\neg v_i$, y uno $F_j$ por cláusula. Conectar cada literal de variable $i$ a $x_h$ para $h\\ne i$; conectar $v_i$ con $\\neg v_i$; conectar $F_j$ con todo literal que no aparece en su cláusula. Pedir $n+1$ colores."
+      "recap": "$k$-coloreo: $c:V\\to\\{1,\\ldots,k\\}$ con $c(u)\\ne c(v)$ para toda arista $\\{u,v\\}$. Reducción 3-SAT a COLOR: para $n\\ge4$ variables, crear clique $x_1,\\dots,x_n$, vértices $v_i,\\neg v_i$, y uno $F_j$ por cláusula. Conectar cada literal de variable $i$ a $x_h$ para $h\\ne i$; conectar $v_i$ con $\\neg v_i$; conectar $F_j$ con todo literal que no aparece en su cláusula. Pedir $n+1$ colores.",
+      "edition": "extended"
     },
     {
       "id": "157",
@@ -381,18 +397,19 @@
       "chapter": "6",
       "section": "Problemas NP-completos",
       "ontology": {
-        "who": "Familia de conjuntos $S_i$, $U=\\bigcup_iS_i$.",
-        "how": "EC: elegir subfamilia de conjuntos disjuntos dos a dos cuya unión es $U$. Reducción COLOR: elementos $v$ por vértice y $(e,j)$ por arista/color. Conjunto $S_{v,j}=\\{v\\}\\cup\\{(e,j):e\\text{ incide en }v\\}$; incluir singleton $\\{(e,j)\\}$ para cada par.",
-        "mean": "Cobertura exacta elige un color por vértice. Si dos extremos eligen mismo color se repite $(e,j)$, imposible. Si coloreo válido, añadir singletons para todos los pares aún no cubiertos. Construcción polinomial para $k\\le|V|$ (casos mayores triviales). Verificar disjunción y unión.",
-        "when": "Cuando cada elemento debe cubrirse exactamente una vez.",
+        "who": "Sea U finito y $(S_i)_{i=1}^n$ una familia de subconjuntos. Para la reducción sea $(G,k)$ una instancia COLOR con k acotado por |V|, resolviendo aparte casos triviales.",
+        "how": "$$\\boxed{\\mathrm{EC}(U,(S_i))\\iff\\exists J\\subseteq\\{1,\\ldots,n\\}\\ \\forall x\\in U:\\ \\sum_{i\\in J}[x\\in S_i]=1}$$\nPara COLOR, universo disjunto de elementos v y pares (e,j):\n$$U=V\\ \\dot\\cup\\ (E\\times\\{1,\\ldots,k\\}).$$\n$$S_{v,j}=\\{v\\}\\cup\\{(e,j):v\\in e\\},$$\ny añadir singleton $\\{(e,j)\\}$ para cada par.\n$$\\boxed{G\\text{ es k-coloreable}\\iff\\text{existe cobertura exacta de }U}$$",
+        "mean": "Cada elemento v solo aparece en los conjuntos Sᵥ,ⱼ, por lo que una cobertura exacta debe escoger exactamente uno de ellos, determinando un color j por vértice. Si extremos de una arista e reciben el mismo j, el elemento (e,j) queda cubierto dos veces, imposible. Si reciben colores distintos, no hay solapamiento entre sus conjuntos de incidencia. Los pares (e,j) todavía no cubiertos se completan con sus singleton. Esto demuestra ambas direcciones. Con k≤|V|, la construcción es polinomial incluso si el umbral se codifica en binario; los casos k mayores se deciden directamente. La condición de multiplicidad se verifica en tiempo polinomial para un J dado, luego EC es NP-completo.",
+        "when": "Al transformar compatibilidad de elecciones en una partición del universo.",
         "cause": "Def. 6.17; Teo. 6.8 (reducción equivalente)",
         "which": "Complejidad computacional",
-        "where": "Familia de conjuntos $S_i$, $U=\\bigcup_iS_i$.",
-        "what": "Exact cover (EC) es NP-completo",
+        "where": "EC selecciona conjuntos por índices y exige multiplicidad de cobertura exactamente uno.",
+        "what": "Problema NP-completo de seleccionar conjuntos que cubran cada elemento exactamente una vez.",
         "for": "Transformar restricciones de incompatibilidad en disjunción exacta.",
         "why": "La disjunción de conjuntos impide elegir colores incompatibles."
       },
-      "recap": "EC: elegir subfamilia de conjuntos disjuntos dos a dos cuya unión es $U$. Reducción COLOR: elementos $v$ por vértice y $(e,j)$ por arista/color. Conjunto $S_{v,j}=\\{v\\}\\cup\\{(e,j):e\\text{ incide en }v\\}$; incluir singleton $\\{(e,j)\\}$ para cada par."
+      "recap": "EC: elegir subfamilia de conjuntos disjuntos dos a dos cuya unión es $U$. Reducción COLOR: elementos $v$ por vértice y $(e,j)$ por arista/color. Conjunto $S_{v,j}=\\{v\\}\\cup\\{(e,j):e\\text{ incide en }v\\}$; incluir singleton $\\{(e,j)\\}$ para cada par.",
+      "edition": "extended"
     },
     {
       "id": "158",
@@ -404,18 +421,19 @@
       "chapter": "6",
       "section": "Problemas NP-completos",
       "ontology": {
-        "who": "Multiconjunto de naturales $a_1,\\ldots,a_n$, meta $K$.",
-        "how": "Existe $J\\subseteq\\{1,\\ldots,n\\}$ con $\\sum_{j\\in J}a_j=K$. Reducción EC: universo $\\{x_0,\\ldots,x_{m-1}\\}$, base $B>n$ (por ejemplo potencia de 2); $a_i=\\sum_{x_j\\in S_i}B^j$, $K=\\sum_{j=0}^{m-1}B^j$.",
-        "mean": "No hay acarreos: dígito $j$ cuenta cuántos conjuntos seleccionados contienen $x_j$. Suma meta iff cada elemento cubierto una vez. Longitud binaria $O(m\\log n)$ por número; certificado verificar suma. DP $O(nK)$ es seudopolinomial, no polinomial en $\\log K$.",
-        "when": "Al codificar una cobertura exacta en enteros binarios.",
+        "who": "Sean $a_1,\\ldots,a_n,K$ naturales representados en binario. Para EC sea $U=\\{x_0,\\ldots,x_{m-1}\\}$ con n conjuntos Sᵢ.",
+        "how": "$$\\boxed{\\mathsf{KNAPSACK}(a_1,\\ldots,a_n,K)\\iff\\exists J\\subseteq\\{1,\\ldots,n\\}:\\ \\sum_{i\\in J}a_i=K}$$\nElegir una base entera B>n, por ejemplo una potencia de dos, y construir\n$$a_i=\\sum_{x_j\\in S_i}B^j,\\qquad K=\\sum_{j=0}^{m-1}B^j.$$\n$$\\boxed{\\mathrm{EC}(U,(S_i))\\iff\\mathsf{KNAPSACK}(a_1,\\ldots,a_n,K)}$$",
+        "mean": "Para cada dígito j, la suma de los números elegidos tiene como coeficiente la cantidad de conjuntos seleccionados que contienen xⱼ. Como esa cantidad es ≤n<B, no existen acarreos entre posiciones. La unicidad de representación en base B implica que la igualdad con K ocurre exactamente cuando cada coeficiente vale uno. Cada número ocupa O(m log B) bits, así la reducción es polinomial en la descripción de EC. La suma de números binarios se verifica en tiempo polinomial con certificado J. Por tanto el problema es NP-completo. El algoritmo de programación dinámica O(nK) es seudopolinomial, no polinomial en general respecto de la longitud binaria de K.",
+        "when": "Al codificar restricciones combinatorias mediante dígitos de números enteros.",
         "cause": "Def. 6.18; Teo. 6.9; complemento",
         "which": "Complejidad computacional",
-        "where": "Multiconjunto de naturales $a_1,\\ldots,a_n$, meta $K$.",
-        "what": "Mochila exacta (KNAPSACK)",
+        "where": "La mochila exacta estudiada aquí es el problema de suma de subconjuntos, no la versión de optimización con pesos y beneficios.",
+        "what": "Problema NP-completo de seleccionar índices de números cuya suma coincide con una meta binaria.",
         "for": "Codificar restricciones independientes en dígitos sin acarreo.",
         "why": "Una base suficientemente grande evita acarreos entre restricciones."
       },
-      "recap": "Existe $J\\subseteq\\{1,\\ldots,n\\}$ con $\\sum_{j\\in J}a_j=K$. Reducción EC: universo $\\{x_0,\\ldots,x_{m-1}\\}$, base $B>n$ (por ejemplo potencia de 2); $a_i=\\sum_{x_j\\in S_i}B^j$, $K=\\sum_{j=0}^{m-1}B^j$."
+      "recap": "Existe $J\\subseteq\\{1,\\ldots,n\\}$ con $\\sum_{j\\in J}a_j=K$. Reducción EC: universo $\\{x_0,\\ldots,x_{m-1}\\}$, base $B>n$ (por ejemplo potencia de 2); $a_i=\\sum_{x_j\\in S_i}B^j$, $K=\\sum_{j=0}^{m-1}B^j$.",
+      "edition": "extended"
     },
     {
       "id": "159",
@@ -427,18 +445,19 @@
       "chapter": "6",
       "section": "Clases complementarias y jerarquías",
       "ontology": {
-        "who": "$L\\subseteq\\Sigma^*$.",
-        "how": "$\\mathrm{coNP}=\\{L:L^c\\in\\mathrm{NP}\\}$; $\\mathrm P\\subseteq\\mathrm{NP}\\cap\\mathrm{coNP}$.",
-        "mean": "P cerrada por complemento. Si un NP-completo está en coNP, entonces NP=coNP (reducciones preservan complemento). P=NP implica NP=coNP, pero inversa no conocida. No afirmar desigualdades abiertas como teoremas.",
-        "when": "Cuando se cambia el signo de una pregunta existencial.",
+        "who": "Sea $L\\subseteq\\Sigma^*$ y $L^c=\\Sigma^*\\setminus L$.",
+        "how": "$$\\boxed{\\mathrm{coNP}=\\{L:L^c\\in\\mathrm{NP}\\}}$$\n$$\\mathrm P\\subseteq\\mathrm{NP}\\cap\\mathrm{coNP}.$$\n$$\\mathrm P=\\mathrm{NP}\\Rightarrow\\mathrm{NP}=\\mathrm{coNP}.$$\n$$L\\text{ NP-completo}\\Rightarrow L^c\\text{ coNP-completo}$$\ncon completitud respecto de reducciones polinomiales.",
+        "mean": "P es cerrada bajo complemento, por eso todo P pertenece a ambas clases. Si P=NP, esa clausura se transfiere a NP y coincide con coNP. El recíproco no se conoce en general. Para la última propiedad, si A pertenece a coNP, Aᶜ pertenece a NP y se reduce a L; la misma función reduce A a Lᶜ invirtiendo ambos predicados. Lᶜ pertenece a coNP por definición. coNP no es el conjunto de lenguajes fuera de NP: pueden solaparse y de hecho contienen P. La negación de una pregunta existencial de certificado produce una pregunta universal sobre certificados.",
+        "when": "Al clasificar problemas negativos como insatisfacibilidad o validez de una fórmula.",
         "cause": "Def. 6.19; §6.6",
         "which": "Complejidad computacional",
-        "where": "$L\\subseteq\\Sigma^*$.",
-        "what": "coNP y clases complementarias",
+        "where": "coNP es la clase de complementos de lenguajes NP sobre el universo fijado.",
+        "what": "Clase de lenguajes cuyos complementos admiten certificados positivos de longitud polinomial.",
         "for": "Distinguir certificado de sí y certificado de no.",
         "why": "El complemento intercambia instancias positivas y negativas."
       },
-      "recap": "$\\mathrm{coNP}=\\{L:L^c\\in\\mathrm{NP}\\}$; $\\mathrm P\\subseteq\\mathrm{NP}\\cap\\mathrm{coNP}$."
+      "recap": "$\\mathrm{coNP}=\\{L:L^c\\in\\mathrm{NP}\\}$; $\\mathrm P\\subseteq\\mathrm{NP}\\cap\\mathrm{coNP}$.",
+      "edition": "extended"
     },
     {
       "id": "160",
@@ -450,18 +469,19 @@
       "chapter": "6",
       "section": "Clases complementarias y jerarquías",
       "ontology": {
-        "who": "$\\mathrm{DSPACE}(s(n))$ lenguajes decidibles con espacio acotado.",
-        "how": "$\\mathrm{PSPACE}=\\bigcup_{k\\ge1}\\mathrm{DSPACE}(n^k)$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}$ y $\\mathrm{coNP}\\subseteq\\mathrm{PSPACE}$. PSPACE-completo: pertenece y todo PSPACE reduce polinomialmente a él (formulación estándar equivalente a dureza usual).",
-        "mean": "Simular MTND polinomial con búsqueda acotada reutilizando espacio polinomial. PSPACE cerrada por complemento. Si un PSPACE-completo cae en P, P=NP=coNP=PSPACE.",
-        "when": "Cuando se limita memoria en lugar de tiempo.",
+        "who": "Sea $L\\subseteq\\Sigma^*$ y una MTD que decide L. Sea $s(n)$ una cota del número de celdas utilizadas en función de la longitud n de la entrada.",
+        "how": "$$\\boxed{\\mathrm{PSPACE}=\\bigcup_{k\\ge1}\\mathrm{DSPACE}(O(n^k))}$$\n$$\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE},\\quad\\mathrm{coNP}\\subseteq\\mathrm{PSPACE}.$$\nFormulación estándar de completitud espacial:\n$$\\boxed{B\\text{ PSPACE-completo}\\iff B\\in\\mathrm{PSPACE}\\land\\forall A\\in\\mathrm{PSPACE}:A\\le_p B}$$",
+        "mean": "Una máquina polinomial en tiempo usa como máximo un número polinomial de celdas. Para NP, enumerar determinísticamente todos los certificados de longitud polinomial y comprobar cada uno reutilizando memoria; el contador y el verificador requieren espacio polinomial. PSPACE es cerrada por complemento porque sus máquinas son decisores totales y pueden invertir la respuesta sin aumentar espacio asintótico. Esto da coNP⊆PSPACE. Si un problema PSPACE-completo está en P, entonces P=PSPACE y también P=NP=coNP. La definición estándar por reducciones es la que se usa aquí; Navarro en Def. 6.21 expresa la dureza mediante transferencia de cotas temporales. La existencia de reducciones polinomiales implica esa clase de transferencia con un sobrecosto polinomial, que no conviene omitir para cotas pequeñas.",
+        "when": "Al analizar problemas que pueden requerir mucho tiempo pero reutilizar una memoria acotada.",
         "cause": "Defs. 6.20–6.21; §6.6",
         "which": "Complejidad computacional",
-        "where": "$\\mathrm{DSPACE}(s(n))$ lenguajes decidibles con espacio acotado.",
-        "what": "PSPACE y completitud espacial",
+        "where": "DSPACE y PSPACE clasifican lenguajes por memoria de trabajo; se fija una convención de contabilidad compatible con Navarro.",
+        "what": "Clase de decisión con memoria polinomial y noción de máxima dificultad dentro de dicha clase.",
         "for": "Separar tiempo y espacio; no asumir inclusiones propias no demostradas.",
         "why": "La reutilización de espacio permite búsquedas de duración exponencial."
       },
-      "recap": "$\\mathrm{PSPACE}=\\bigcup_{k\\ge1}\\mathrm{DSPACE}(n^k)$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}$ y $\\mathrm{coNP}\\subseteq\\mathrm{PSPACE}$. PSPACE-completo: pertenece y todo PSPACE reduce polinomialmente a él (formulación estándar equivalente a dureza usual)."
+      "recap": "$\\mathrm{PSPACE}=\\bigcup_{k\\ge1}\\mathrm{DSPACE}(n^k)$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}$ y $\\mathrm{coNP}\\subseteq\\mathrm{PSPACE}$. PSPACE-completo: pertenece y todo PSPACE reduce polinomialmente a él (formulación estándar equivalente a dureza usual).",
+      "edition": "extended"
     },
     {
       "id": "161",
@@ -473,18 +493,19 @@
       "chapter": "6",
       "section": "Clases complementarias y jerarquías",
       "ontology": {
-        "who": "$R$ expresión regular sobre $\\Sigma$, longitud $n$.",
-        "how": "Decidir $\\mathcal L(R)=\\Sigma^*$ es PSPACE-completo para ER ordinarias. Para ER semiextendidas (intersección adicional) Navarro enuncia cota inferior de espacio exponencial; para extendidas (también complemento) complejidad no elemental.",
-        "mean": "Mayor capacidad de descripción sucinta puede aumentar costo de decisión sin cambiar la clase de lenguajes denotados. Resultados citados por Navarro sin demostración en el apunte.",
-        "when": "Al medir dificultad según la representación de un regular.",
+        "who": "Sea R una expresión regular ordinaria o extendida según la sintaxis indicada, sobre un alfabeto finito. Sea $n=|R|$ el tamaño de la descripción.",
+        "how": "$$\\boxed{\\mathsf{UNIV}_{\\mathrm{ER}}=\\{\\langle R\\rangle:\\mathcal L(R)=\\Sigma^*\\}}$$\nPara ER ordinarias, el problema es PSPACE-completo en la formulación general (por ejemplo sobre alfabeto fijo de al menos dos símbolos).\nNavarro, Teo. 6.10, enuncia además cotas inferiores de espacio exponencial al permitir intersección (ER semiextendidas) y no elementales al permitir también complemento (ER extendidas).",
+        "mean": "La decidibilidad ya se había demostrado mediante determinización y vaciedad de complemento; eso no garantiza eficiencia respecto de la longitud de R. Para la cota superior PSPACE de las ER ordinarias, un AFND de tamaño lineal puede convertirse implícitamente en un grafo de subconjuntos. Cada subconjunto ocupa un número polinomial de bits. La no universalidad equivale a alcanzar un subconjunto sin finales; una rama de búsqueda puede limitar su longitud al número de subconjuntos y usar un contador de longitud polinomial. La simulación en espacio polinomial se obtiene mediante el teorema de Savitch (resultado complementario). La dureza PSPACE y las cotas inferiores de las sintaxis extendidas requieren demostraciones adicionales: Navarro las cita de AHU74 §§10.6, 11.3 y 11.4, no las demuestra en el apunte. La complejidad no elemental significa que no existe una altura fija de torre exponencial que acote el costo correspondiente; se refiere al problema general, no a cada expresión individual.",
+        "when": "Al comparar complejidad de decidir propiedades de lenguajes según la concisión de su representación.",
         "cause": "Teo. 6.10",
         "which": "Complejidad computacional",
-        "where": "$R$ expresión regular sobre $\\Sigma$, longitud $n$.",
-        "what": "Complejidad de universalidad de ER",
+        "where": "El problema de universalidad tiene como instancias descripciones, no las palabras del lenguaje denotado.",
+        "what": "Resultado de complejidad de universalidad que depende de la potencia descriptiva de la sintaxis de las ER.",
         "for": "Distinguir decidibilidad, expresividad y complejidad de representación.",
         "why": "La representación más sucinta puede encarecer exponencialmente la decisión."
       },
-      "recap": "Decidir $\\mathcal L(R)=\\Sigma^*$ es PSPACE-completo para ER ordinarias. Para ER semiextendidas (intersección adicional) Navarro enuncia cota inferior de espacio exponencial; para extendidas (también complemento) complejidad no elemental."
+      "recap": "Decidir $\\mathcal L(R)=\\Sigma^*$ es PSPACE-completo para ER ordinarias. Para ER semiextendidas (intersección adicional) Navarro enuncia cota inferior de espacio exponencial; para extendidas (también complemento) complejidad no elemental.",
+      "edition": "extended"
     },
     {
       "id": "162",
@@ -496,18 +517,19 @@
       "chapter": "6",
       "section": "Clases complementarias y jerarquías",
       "ontology": {
-        "who": "$f,g\\ge n$ con hipótesis usuales de constructibilidad para las versiones formales estándar.",
-        "how": "Jerarquía espacio: $f(n)=o(g(n))$ permite separar DSPACE$(f)$ de DSPACE$(g)$. Jerarquía tiempo: $f(n)\\log f(n)=o(g(n))$ permite separar DTIME$(f)$ de DTIME$(g)$.",
-        "mean": "Diagonalización con presupuesto de recursos (simular máquinas codificadas y diferir de su respuesta dentro de cota). Navarro enuncia sin desarrollar constructibilidad; aquí se explicita la salvedad. Se obtienen separaciones como P $\\subsetneq$ EXPTIME y PSPACE $\\subsetneq$ EXPSPACE; no resuelven P vs NP.",
-        "when": "Con cotas constructibles y suficientemente separadas.",
+        "who": "Sean $f,g:\\mathbb N\\to\\mathbb N$ con cotas al menos lineales y las hipótesis estándar de constructibilidad apropiadas: g constructible en espacio o tiempo para la versión correspondiente.",
+        "how": "Jerarquía espacial (versión estándar con constructibilidad):\n$$f(n)=o(g(n))\\Rightarrow\\boxed{\\mathrm{DSPACE}(f)\\subsetneq\\mathrm{DSPACE}(g)}$$\nJerarquía temporal:\n$$f(n)\\log f(n)=o(g(n))\\Rightarrow\\boxed{\\mathrm{DTIME}(f)\\subsetneq\\mathrm{DTIME}(g)}$$\nConsecuencia:\n$$\\boxed{\\mathrm P\\subsetneq\\mathrm{EXPTIME}}$$",
+        "mean": "Idea: diagonalizar sobre máquinas codificadas con una cota de recursos f. La constructibilidad permite que una máquina con presupuesto g limite su simulación y conserve recursos suficientes para invertir el resultado. En tiempo aparece un sobrecosto de simulación universal; en espacio se reutiliza la memoria. Las hipótesis técnicas son necesarias para enunciar las versiones formales estándar con clases de cotas O(f) y O(g). Navarro cita las demostraciones de los Teos. 6.11–6.12, por lo que aquí no se pretende reproducirlas íntegramente. La jerarquía temporal separa P de EXPTIME, pero no separa P de NP; tampoco se deduce de esa separación por sí sola que EXPTIME sea distinta de NP.",
+        "when": "Al demostrar separaciones incondicionales entre clases con recursos suficientemente diferentes.",
         "cause": "Teos. 6.11–6.12; precisión complementaria",
         "which": "Complejidad computacional",
-        "where": "$f,g\\ge n$ con hipótesis usuales de constructibilidad para las versiones formales estándar.",
-        "what": "Jerarquías de tiempo y espacio",
+        "where": "Se comparan clases de lenguajes decidibles por MTD con distintas cotas asintóticas.",
+        "what": "Teoremas de separación que muestran incremento de capacidad al ampliar suficientemente los recursos disponibles.",
         "for": "Usar jerarquías solo con hipótesis correctas de recurso.",
         "why": "La diagonalización acotada simula y contradice máquinas de menor recurso."
       },
-      "recap": "Jerarquía espacio: $f(n)=o(g(n))$ permite separar DSPACE$(f)$ de DSPACE$(g)$. Jerarquía tiempo: $f(n)\\log f(n)=o(g(n))$ permite separar DTIME$(f)$ de DTIME$(g)$."
+      "recap": "Jerarquía espacio: $f(n)=o(g(n))$ permite separar DSPACE$(f)$ de DSPACE$(g)$. Jerarquía tiempo: $f(n)\\log f(n)=o(g(n))$ permite separar DTIME$(f)$ de DTIME$(g)$.",
+      "edition": "extended"
     },
     {
       "id": "163",
@@ -519,18 +541,19 @@
       "chapter": "6",
       "section": "Clases complementarias y jerarquías",
       "ontology": {
-        "who": "Lenguajes sobre alfabetos finitos, codificaciones efectivas.",
-        "how": "$\\mathrm{FIN}\\subsetneq\\mathrm{REG}\\subsetneq\\mathrm{LC}\\subsetneq\\mathrm{DEC}\\subsetneq\\mathrm{RE}\\subsetneq\\mathcal P(\\Sigma^*)$ para alfabeto con al menos dos símbolos (testigos habituales con más símbolos se codifican). $\\mathrm{DEC}=\\mathrm{RE}\\cap\\mathrm{coRE}$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}\\subseteq\\mathrm{EXPTIME}\\subseteq\\mathrm{DEC}$.",
-        "mean": "Sobre alfabeto unitario LC=REG, por lo que no universalizar inclusiones estrictas. Para demostrar pertenencia construir testigo; para no pertenencia usar bombeo, clausura, diagonal o reducción; para NP-completo, certificado y reducción.",
-        "when": "Al decidir qué herramienta corresponde a una meta del ramo.",
+        "who": "Sea $\\Sigma$ un alfabeto finito de al menos dos símbolos para las separaciones de la primera cadena; se usan codificaciones efectivas y representaciones compatibles.",
+        "how": "Capacidad expresiva:\n$$\\boxed{\\begin{gathered}\\mathrm{FIN}\\subsetneq\\mathrm{REG}\\subsetneq\\mathrm{LC}\\\\\\subsetneq\\mathrm{DEC}\\subsetneq\\mathrm{RE}\\subsetneq\\mathcal P(\\Sigma^*).\\end{gathered}}$$\n$$\\mathrm{DEC}=\\mathrm{RE}\\cap\\mathrm{coRE}.$$\nRecursos:\n$$\\boxed{\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}\\subseteq\\mathrm{EXPTIME}\\subseteq\\mathrm{DEC}}$$\n$$\\mathrm P\\subsetneq\\mathrm{EXPTIME},\\quad\\mathrm P\\subseteq\\mathrm{NP}\\cap\\mathrm{coNP}.$$",
+        "mean": "FIN⊊REG: todo finito se expresa por unión de unitarios, y Σ* es regular infinito. REG⊊LC: el lenguaje aⁿbⁿ es LC y no regular. LC⊊DEC: aⁿbⁿcⁿ es decidible por conteo y no LC por bombeo; para alfabetos binarios puede usarse codificación de longitud fija e inversa de homomorfismos. DEC⊊RE se sigue de la detención; RE no cubre todos los lenguajes por cardinalidad (o por el complemento de la autodetención). La cadena de capacidades distingue qué se puede reconocer o decidir; la de recursos distingue cuánto se requiere para decidir. La inclusión PSPACE⊆EXPTIME usa que una máquina determinística que termina y usa s celdas tiene a lo sumo exponencialmente muchas configuraciones en s y no puede repetir una antes de terminar. No convertir inclusiones de recursos en separaciones estrictas sin un teorema que las sustente. Para alfabetos unarios algunas separaciones de capacidad cambian (por ejemplo LC y REG coinciden); de ahí la hipótesis explícita de la primera cadena.",
+        "when": "Al ubicar un problema en el mapa del ramo y elegir técnicas de clausura, bombeo, simulación o reducción.",
         "cause": "§2–6; síntesis complementaria",
         "which": "Complejidad computacional",
-        "where": "Lenguajes sobre alfabetos finitos, codificaciones efectivas.",
-        "what": "Panorama final de clases y rutas",
+        "where": "Todas las clases se interpretan como subconjuntos de $\\mathcal P(\\Sigma^*)$.",
+        "what": "Mapa de inclusiones, equivalencias y separaciones entre clases descriptivas y clases de recursos.",
         "for": "Navegar el ramo mediante InfoMetaRuta.",
         "why": "Las inclusiones y equivalencias distinguen capacidad de descripción, cálculo y recursos."
       },
-      "recap": "$\\mathrm{FIN}\\subsetneq\\mathrm{REG}\\subsetneq\\mathrm{LC}\\subsetneq\\mathrm{DEC}\\subsetneq\\mathrm{RE}\\subsetneq\\mathcal P(\\Sigma^*)$ para alfabeto con al menos dos símbolos (testigos habituales con más símbolos se codifican). $\\mathrm{DEC}=\\mathrm{RE}\\cap\\mathrm{coRE}$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}\\subseteq\\mathrm{EXPTIME}\\subseteq\\mathrm{DEC}$."
+      "recap": "$\\mathrm{FIN}\\subsetneq\\mathrm{REG}\\subsetneq\\mathrm{LC}\\subsetneq\\mathrm{DEC}\\subsetneq\\mathrm{RE}\\subsetneq\\mathcal P(\\Sigma^*)$ para alfabeto con al menos dos símbolos (testigos habituales con más símbolos se codifican). $\\mathrm{DEC}=\\mathrm{RE}\\cap\\mathrm{coRE}$. $\\mathrm P\\subseteq\\mathrm{NP}\\subseteq\\mathrm{PSPACE}\\subseteq\\mathrm{EXPTIME}\\subseteq\\mathrm{DEC}$.",
+      "edition": "extended"
     }
   ]
 }

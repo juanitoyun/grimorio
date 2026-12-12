@@ -109,18 +109,19 @@
       "chapter": "2",
       "section": "Expresiones regulares",
       "ontology": {
-        "who": "$E,F,G\\in\\mathrm{ER}(\\Sigma)$.",
-        "how": "$E\\sim F\\iff\\mathcal L(E)=\\mathcal L(F)$. Unión asociativa, conmutativa, idempotente, neutro $\\Phi$; producto asociativo, neutro $\\varepsilon$, absorbente $\\Phi$; distributividad del producto. $\\Phi^\\star\\sim\\varepsilon$, $(E^\\star)^\\star\\sim E^\\star$, $E^\\star E^\\star\\sim E^\\star$, $E^\\star\\sim\\varepsilon\\mid EE^\\star$, $(E\\mid F)^\\star\\sim(E^\\star F^\\star)^\\star$, $(EF)^\\star E\\sim E(FE)^\\star$.",
-        "mean": "La equivalencia es congruencia para los constructores; $\\mathrm{ER}/\\sim\\cong\\mathrm{REG}$. No vale distribuir estrella sobre unión ni cancelar productos arbitrarios.",
-        "when": "Cuando se modifica una ER sin cambiar significado.",
+        "who": "Sean $E,F,G\\in\\mathrm{ER}(\\Sigma)$ para un alfabeto fijo. Sea $\\varepsilon$ la abreviatura de $\\Phi^\\star$.",
+        "how": "$$\\boxed{E\\sim F\\iff\\mathcal L(E)=\\mathcal L(F)}$$\nLeyes de unión:\n$$\\begin{aligned}E\\mid F&\\sim F\\mid E,\\\\(E\\mid F)\\mid G&\\sim E\\mid(F\\mid G),\\\\E\\mid E&\\sim E,\\quad E\\mid\\Phi\\sim E.\\end{aligned}$$\nProducto:\n$$\\begin{aligned}(EF)G&\\sim E(FG),\\\\E\\varepsilon&\\sim\\varepsilon E\\sim E,\\\\E\\Phi&\\sim\\Phi E\\sim\\Phi,\\\\E(F\\mid G)&\\sim EF\\mid EG,\\\\(E\\mid F)G&\\sim EG\\mid FG.\\end{aligned}$$\nEstrella:\n$$\\begin{aligned}\\Phi^\\star&\\sim\\varepsilon,\\quad\\varepsilon^\\star\\sim\\varepsilon,\\\\(E^\\star)^\\star&\\sim E^\\star,\\quad E^\\star E^\\star\\sim E^\\star,\\\\E^\\star&\\sim\\varepsilon\\mid EE^\\star,\\\\(E\\mid F)^\\star&\\sim(E^\\star F^\\star)^\\star,\\\\(EF)^\\star E&\\sim E(FE)^\\star.\\end{aligned}$$",
+        "mean": "Las igualdades se prueban aplicando la semántica y las leyes de lenguajes. La equivalencia es congruencia: reemplazar una subexpresión por otra equivalente conserva el significado por composicionalidad. Para la estrella de la unión, cada factor pertenece a uno de los dos lenguajes; se puede agrupar cada factor como un producto de bloques de ambas estrellas (permitiendo vacíos). En sentido inverso, todos esos bloques son concatenaciones de factores de la unión. La última identidad se deduce de $(AB)^nA=A(BA)^n$ por inducción y unión sobre n. No se deduce conmutatividad de producto, ni distribución de estrella sobre unión.",
+        "when": "Al simplificar expresiones sin cambiar su significado o demostrar equivalencias.",
         "cause": "Complemento §2.1",
         "which": "Lenguajes regulares",
-        "where": "$E,F,G\\in\\mathrm{ER}(\\Sigma)$.",
-        "what": "Equivalencias algebraicas de ER",
+        "where": "$\\sim$ es una equivalencia sobre las ER y su cociente se identifica con $\\mathrm{REG}(\\Sigma)$.",
+        "what": "Equivalencia semántica de expresiones regulares y leyes de sustitución que la preservan.",
         "for": "Simplificar expresiones preservando semántica.",
         "why": "La igualdad semántica es congruencia composicional."
       },
-      "recap": "$E\\sim F\\iff\\mathcal L(E)=\\mathcal L(F)$. Unión asociativa, conmutativa, idempotente, neutro $\\Phi$; producto asociativo, neutro $\\varepsilon$, absorbente $\\Phi$; distributividad del producto. $\\Phi^\\star\\sim\\varepsilon$, $(E^\\star)^\\star\\sim E^\\star$, $E^\\star E^\\star\\sim E^\\star$, $E^\\star\\sim\\varepsilon\\mid EE^\\star$, $(E\\mid F)^\\star\\sim(E^\\star F^\\star)^\\star$, $(EF)^\\star E\\sim E(FE)^\\star$."
+      "recap": "$E\\sim F\\iff\\mathcal L(E)=\\mathcal L(F)$. Unión asociativa, conmutativa, idempotente, neutro $\\Phi$; producto asociativo, neutro $\\varepsilon$, absorbente $\\Phi$; distributividad del producto. $\\Phi^\\star\\sim\\varepsilon$, $(E^\\star)^\\star\\sim E^\\star$, $E^\\star E^\\star\\sim E^\\star$, $E^\\star\\sim\\varepsilon\\mid EE^\\star$, $(E\\mid F)^\\star\\sim(E^\\star F^\\star)^\\star$, $(EF)^\\star E\\sim E(FE)^\\star$.",
+      "edition": "extended"
     },
     {
       "id": "58",
@@ -132,18 +133,19 @@
       "chapter": "2",
       "section": "Expresiones regulares",
       "ontology": {
-        "who": "$S$ alternación de todos los símbolos; $B$ alternación de $\\Sigma\\setminus\\{a\\}$ (o $\\Phi$); $T=B^\\star$; $u$ literal.",
-        "how": "Prefijo $uS^\\star$, sufijo $S^\\star u$, subcadena $S^\\star uS^\\star$. Longitud $n$: $S^n$; $\\ge n$: $S^nS^\\star$; módulo $k$ residuo $r$: $S^r(S^k)^\\star$. Conteo de $a$: exacto $n$: $T(aT)^n$; al menos $n$: $T(aT)^nS^\\star$; a lo sumo $n$: $T(\\varepsilon\\mid aT)^n$; modular: $T(aT)^r((aT)^k)^\\star$.",
-        "mean": "Factorización única por ocurrencias de $a$. Para prohibir $a^k$, sea $U=\\varepsilon\\mid a\\mid\\cdots\\mid a^{k-1}$: $(UB)^\\star U$. $E^n$ es abreviación sintáctica.",
-        "when": "Al traducir restricciones de longitud, conteo o patrones.",
+        "who": "Sea $\\Sigma$ un alfabeto, a un símbolo fijo, u una palabra literal, $n\\in\\mathbb N$, $k>0$, $0\\le r<k$. Sea S la alternación de todos los símbolos, B la de $\\Sigma\\setminus\\{a\\}$ (Φ si es vacío), y $T=B^\\star$.",
+        "how": "Patrones de posición:\n$$\\begin{aligned}\\text{Prefijo }u:&\\ uS^\\star\\\\\\text{Sufijo }u:&\\ S^\\star u\\\\\\text{Subcadena }u:&\\ S^\\star uS^\\star.\\end{aligned}$$\nLongitud:\n$$\\begin{aligned}|w|=n:&\\ S^n\\\\|w|\\ge n:&\\ S^nS^\\star\\\\|w|\\equiv r\\pmod k:&\\ S^r(S^k)^\\star.\\end{aligned}$$\nPara $\\#_a(w)$, cantidad de a:\n$$\\begin{aligned}\\#_a(w)=n:&\\ T(aT)^n\\\\\\#_a(w)\\ge n:&\\ T(aT)^nS^\\star\\\\\\#_a(w)\\le n:&\\ T(\\varepsilon\\mid aT)^n\\\\\\#_a(w)\\equiv r\\pmod k:&\\ T(aT)^r((aT)^k)^\\star.\\end{aligned}$$\nLas potencias finitas de ER son abreviaciones sintácticas de concatenaciones.",
+        "mean": "La prueba de los patrones de longitud usa que cada factor S denota exactamente un símbolo. Para conteo, toda palabra con j ocurrencias de a se factoriza de modo único como $x_0ax_1\\cdots ax_j$, donde cada bloque x carece de a. Esto demuestra ambas inclusiones para el patrón exacto. Las demás restricciones corresponden a elegir al menos n, a lo sumo n o un número congruente con r de bloques aT. Los patrones de prefijo, sufijo y subcadena se prueban por sus definiciones de factorización.",
+        "when": "Al convertir restricciones de posición, longitud o conteo en una expresión regular.",
         "cause": "Ejemplos §2.1; complemento",
         "which": "Lenguajes regulares",
-        "where": "$S$ alternación de todos los símbolos; $B$ alternación de $\\Sigma\\setminus\\{a\\}$ (o $\\Phi$); $T=B^\\star$; $u$ literal.",
-        "what": "Patrones de ER",
+        "where": "Las expresiones construidas están en $\\mathrm{ER}(\\Sigma)$; sus lenguajes en REG.",
+        "what": "Familia de construcciones regulares para restricciones básicas de posición, longitud y conteo.",
         "for": "Traducir restricciones a bloques, controlar fronteras y solapamiento.",
         "why": "Factorizar una palabra convierte restricciones en operaciones regulares."
       },
-      "recap": "Prefijo $uS^\\star$, sufijo $S^\\star u$, subcadena $S^\\star uS^\\star$. Longitud $n$: $S^n$; $\\ge n$: $S^nS^\\star$; módulo $k$ residuo $r$: $S^r(S^k)^\\star$. Conteo de $a$: exacto $n$: $T(aT)^n$; al menos $n$: $T(aT)^nS^\\star$; a lo sumo $n$: $T(\\varepsilon\\mid aT)^n$; modular: $T(aT)^r((aT)^k)^\\star$."
+      "recap": "Prefijo $uS^\\star$, sufijo $S^\\star u$, subcadena $S^\\star uS^\\star$. Longitud $n$: $S^n$; $\\ge n$: $S^nS^\\star$; módulo $k$ residuo $r$: $S^r(S^k)^\\star$. Conteo de $a$: exacto $n$: $T(aT)^n$; al menos $n$: $T(aT)^nS^\\star$; a lo sumo $n$: $T(\\varepsilon\\mid aT)^n$; modular: $T(aT)^r((aT)^k)^\\star$.",
+      "edition": "extended"
     },
     {
       "id": "59",
@@ -179,18 +181,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$M$ AFD, $q\\in K,x\\in\\Sigma^*$.",
-        "how": "$C_M=K\\times\\Sigma^*$, $C=(q,x)$, inicial $(s,w)$, terminal $(q,\\varepsilon)$.",
-        "mean": "$q$ es estado actual y $x$ entrada pendiente; la parte leída no se almacena explícitamente. $C_M$ es numerable; $|K\\times\\Sigma^n|=|K||\\Sigma|^n$.",
-        "when": "Durante una ejecución de AFD.",
+        "who": "Sea $M=(K,\\Sigma,\\delta,s,F)$ un AFD, $q\\in K$ y $x,w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{C=(q,x)\\in\\mathcal C_M}$$\n$$\\begin{aligned}C_{\\mathrm{ini}}(w)&=(s,w),\\\\\\mathcal C_{\\mathrm{term}}&=K\\times\\{\\varepsilon\\},\\\\\\mathcal C_{\\mathrm{acept}}&=F\\times\\{\\varepsilon\\},\\\\\\mathcal C_{\\mathrm{rech}}&=(K\\setminus F)\\times\\{\\varepsilon\\}.\\end{aligned}$$",
+        "mean": "La configuración contiene el estado actual y la entrada aún no consumida. Si la entrada original es w=ux, el prefijo u ya consumido no tiene que almacenarse: su información relevante está resumida en q. Dos configuraciones iguales de la misma máquina tienen el mismo comportamiento futuro. No toda configuración es necesariamente alcanzable desde una entrada inicial dada. La máquina es una estructura fija; la configuración es una descripción instantánea de su cómputo.",
+        "when": "Al formalizar ejecuciones y distinguir el estado de la información completa necesaria para continuar.",
         "cause": "Def. 2.5",
         "which": "Lenguajes regulares",
-        "where": "$M$ AFD, $q\\in K,x\\in\\Sigma^*$.",
-        "what": "Configuración de un AFD",
+        "where": "$\\mathcal C_M=K\\times\\Sigma^*$.",
+        "what": "Descripción completa del estado de control y de la entrada que queda por consumir en un AFD.",
         "for": "Separar estructura estática y situación dinámica.",
         "why": "Estado y entrada pendiente bastan para determinar el futuro."
       },
-      "recap": "$C_M=K\\times\\Sigma^*$, $C=(q,x)$, inicial $(s,w)$, terminal $(q,\\varepsilon)$."
+      "recap": "$C_M=K\\times\\Sigma^*$, $C=(q,x)$, inicial $(s,w)$, terminal $(q,\\varepsilon)$.",
+      "edition": "extended"
     },
     {
       "id": "61",
@@ -202,18 +205,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$q,p\\in K,a\\in\\Sigma,x\\in\\Sigma^*$.",
-        "how": "$(q,ax)\\vdash_M(p,x)\\iff\\delta(q,a)=p$.",
-        "mean": "Un sucesor si $x$ original no vacío, ninguno si vacío. La longitud pendiente disminuye en uno; relación irreflexiva, asimétrica y acíclica, no necesariamente transitiva.",
-        "when": "Si la entrada pendiente comienza con un símbolo.",
+        "who": "Sea M un AFD; $q,p\\in K$, $a\\in\\Sigma$, $x\\in\\Sigma^*$.",
+        "how": "$$\\boxed{(q,ax)\\vdash_M(p,x)\\iff\\delta(q,a)=p}$$\nPara cualquier configuración C=(q,w):\n$$|\\{D:C\\vdash_M D\\}|=\\begin{cases}1&w\\ne\\varepsilon,\\\\0&w=\\varepsilon.\\end{cases}$$",
+        "mean": "La factorización w=ax con primer símbolo y resto es única para una palabra no vacía; la transición total determina p. Por tanto el sucesor existe y es único, y el largo pendiente disminuye en uno. Una configuración con entrada vacía no tiene sucesor. La relación es el grafo de una función parcial y no admite ciclos, pues la longitud disminuye estrictamente. Determinismo no implica reversibilidad: distintas configuraciones pueden compartir sucesor.",
+        "when": "Al justificar exactamente un paso de ejecución de un AFD.",
         "cause": "Def. 2.6",
         "which": "Lenguajes regulares",
-        "where": "$q,p\\in K,a\\in\\Sigma,x\\in\\Sigma^*$.",
-        "what": "Lleva en un paso: AFD",
+        "where": "$\\vdash_M\\subseteq\\mathcal C_M\\times\\mathcal C_M$.",
+        "what": "Relación operacional que consume el primer símbolo pendiente y actualiza el estado de un AFD.",
         "for": "Simular un paso determinístico.",
         "why": "Cada transición consume exactamente uno y preserva el sufijo."
       },
-      "recap": "$(q,ax)\\vdash_M(p,x)\\iff\\delta(q,a)=p$."
+      "recap": "$(q,ax)\\vdash_M(p,x)\\iff\\delta(q,a)=p$.",
+      "edition": "extended"
     },
     {
       "id": "62",
@@ -225,18 +229,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$C,D\\in C_M$.",
-        "how": "$C\\vdash_M^*D\\iff\\exists n\\ge0:C=C_0\\vdash_M\\cdots\\vdash_MC_n=D$.",
-        "mean": "Exactamente $n$ pasos desde $(q,w)$ existen sii $n\\le|w|$ y el destino es único; longitud restante $|w|-n$. $\\vdash_M^*$ es orden parcial. $(q,u)\\vdash_M^*(p,\\varepsilon)\\iff(q,uv)\\vdash_M^*(p,v)$.",
-        "when": "Para caminos finitos de AFD.",
+        "who": "Sea M un AFD, $C,D\\in\\mathcal C_M$ y $n\\in\\mathbb N$.",
+        "how": "$$C\\vdash_M^0D\\iff C=D,$$\n$$C\\vdash_M^{n+1}D\\iff\\exists B:\\ C\\vdash_M^n B\\land B\\vdash_M D.$$\n$$\\boxed{\\vdash_M^*=\\bigcup_{n\\in\\mathbb N}\\vdash_M^n}$$\nPara $q,p\\in K$ y $x,y\\in\\Sigma^*$:\n$$(q,x)\\vdash_M^n(p,y)\\Rightarrow |x|=n+|y|.$$",
+        "mean": "La potencia n significa existencia de un camino de exactamente n pasos. La unión es la menor relación reflexiva y transitiva que contiene al paso individual. Si la entrada inicial tiene longitud m, existe un único sucesor a distancia n para cada $0\\le n\\le m$, por inducción usando unicidad del paso; para n>m no existe. El único terminal se alcanza tras m pasos. Cada paso elimina un prefijo de un símbolo, luego y es sufijo de x. La clausura no es una función: puede relacionar una configuración con muchos estados de su trayectoria.",
+        "when": "Al razonar sobre una ejecución completa sin escribir cada transición.",
         "cause": "Def. 2.7; complemento",
         "which": "Lenguajes regulares",
-        "where": "$C,D\\in C_M$.",
-        "what": "Lleva en cero o más pasos: AFD",
+        "where": "Cada $\\vdash_M^n$ y su unión son relaciones sobre configuraciones.",
+        "what": "Alcanzabilidad de configuraciones por una cantidad finita de pasos determinísticos.",
         "for": "Razonar sobre ejecuciones finitas y terminación.",
         "why": "La longitud pendiente decrece estrictamente, evitando ciclos."
       },
-      "recap": "$C\\vdash_M^*D\\iff\\exists n\\ge0:C=C_0\\vdash_M\\cdots\\vdash_MC_n=D$."
+      "recap": "$C\\vdash_M^*D\\iff\\exists n\\ge0:C=C_0\\vdash_M\\cdots\\vdash_MC_n=D$.",
+      "edition": "extended"
     },
     {
       "id": "63",
@@ -248,18 +253,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$M=(K,\\Sigma,\\delta,s,F)$.",
-        "how": "$\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F:(s,w)\\vdash_M^*(f,\\varepsilon)\\}$.",
-        "mean": "Se debe consumir toda la entrada. $\\varepsilon\\in\\mathcal L(M)\\iff s\\in F$. Si $R$ son estados alcanzables, vacío sii $R\\cap F=\\varnothing$, universal sii $R\\subseteq F$. Pertenencia decidible en $O(|w|+1)$ con tabla fija.",
-        "when": "Cuando se ha consumido completamente la entrada.",
+        "who": "Sea $M=(K,\\Sigma,\\delta,s,F)$ un AFD y $w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F,\\ (s,w)\\vdash_M^*(f,\\varepsilon)\\}}$$\n$$w\\notin\\mathcal L(M)\\iff\\exists q\\in K\\setminus F:\\ (s,w)\\vdash_M^*(q,\\varepsilon).$$",
+        "mean": "La segunda equivalencia usa que cada entrada de un AFD tiene una única configuración terminal. Visitar un estado final con entrada pendiente no basta. ε se acepta si y solo si s es final. Si F es vacío, el lenguaje es vacío; si F=K, es universal. Las recíprocas no necesariamente se cumplen, pues puede haber estados inalcanzables. La simulación decide pertenencia en un número de pasos igual a la longitud de la entrada.",
+        "when": "Al demostrar que un AFD reconoce un lenguaje mediante la condición de aceptación.",
         "cause": "Def. 2.8",
         "which": "Lenguajes regulares",
-        "where": "$M=(K,\\Sigma,\\delta,s,F)$.",
-        "what": "Lenguaje aceptado por un AFD",
+        "where": "$\\mathcal L(M)\\in\\mathcal P(\\Sigma^*)$.",
+        "what": "Conjunto de palabras que conducen desde el inicio a un final tras consumir toda la entrada.",
         "for": "Demostrar igualdad entre lenguaje objetivo y reconocido.",
         "why": "El estado único alcanzado determina la respuesta."
       },
-      "recap": "$\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F:(s,w)\\vdash_M^*(f,\\varepsilon)\\}$."
+      "recap": "$\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F:(s,w)\\vdash_M^*(f,\\varepsilon)\\}$.",
+      "edition": "extended"
     },
     {
       "id": "64",
@@ -271,18 +277,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$\\widehat\\delta:K\\times\\Sigma^*\\to K$.",
-        "how": "$\\widehat\\delta(q,\\varepsilon)=q$, $\\widehat\\delta(q,wa)=\\delta(\\widehat\\delta(q,w),a)$; $\\widehat\\delta(q,uv)=\\widehat\\delta(\\widehat\\delta(q,u),v)$.",
-        "mean": "Por inducción, $(q,uv)\\vdash_M^*(p,v)\\iff\\widehat\\delta(q,u)=p$. $\\mathcal L(M)=\\{w:\\widehat\\delta(s,w)\\in F\\}$. $T_w(q)=\\widehat\\delta(q,w)$ da $T_{uv}=T_v\\circ T_u$; a lo sumo $|K|^{|K|}$ transformaciones. Igual estado implica igual aceptación para toda continuación; recíproco no general.",
-        "when": "Al aplicar una secuencia de símbolos a un estado.",
+        "who": "Sea M un AFD con función $\\delta$, $q\\in K$, $a\\in\\Sigma$ y $u,v,w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{\\begin{aligned}\\widehat\\delta(q,\\varepsilon)&=q,\\\\\\widehat\\delta(q,wa)&=\\delta(\\widehat\\delta(q,w),a).\\end{aligned}}$$\n$$\\widehat\\delta(q,uv)=\\widehat\\delta(\\widehat\\delta(q,u),v),$$\n$$\\widehat\\delta(q,w)=p\\iff(q,w)\\vdash_M^*(p,\\varepsilon).$$",
+        "mean": "La recursión sobre longitud es total porque δ lo es. La composición se demuestra por inducción sobre |v|: la base es ε; para v=za se aplica la regla recursiva y la hipótesis inductiva a z. La equivalencia con configuraciones se demuestra por inducción sobre la cantidad de símbolos consumidos. Así, $\\mathcal L(M)=\\{w:\\widehat\\delta(s,w)\\in F\\}$. La extensión no agrega estados ni modifica δ; permite describir algebraicamente un bloque entero de pasos.",
+        "when": "Al componer recorridos, demostrar invariantes o formalizar bombeo.",
         "cause": "Complemento §2.2",
         "which": "Lenguajes regulares",
         "where": "$\\widehat\\delta:K\\times\\Sigma^*\\to K$.",
-        "what": "Transición extendida",
+        "what": "Extensión funcional de la transición por símbolo a la transición por una palabra completa.",
         "for": "Calcular efectos de bloques y comparar continuaciones.",
         "why": "La recursión extiende la función de transición a cadenas."
       },
-      "recap": "$\\widehat\\delta(q,\\varepsilon)=q$, $\\widehat\\delta(q,wa)=\\delta(\\widehat\\delta(q,w),a)$; $\\widehat\\delta(q,uv)=\\widehat\\delta(\\widehat\\delta(q,u),v)$."
+      "recap": "$\\widehat\\delta(q,\\varepsilon)=q$, $\\widehat\\delta(q,wa)=\\delta(\\widehat\\delta(q,w),a)$; $\\widehat\\delta(q,uv)=\\widehat\\delta(\\widehat\\delta(q,u),v)$.",
+      "edition": "extended"
     },
     {
       "id": "65",
@@ -294,18 +301,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$I:\\Sigma^*\\to K$, $L\\subseteq\\Sigma^*$.",
-        "how": "Si $I(\\varepsilon)=s$, $I(wa)=\\delta(I(w),a)$ y $I(w)\\in F\\iff w\\in L$, entonces $\\widehat\\delta(s,w)=I(w)$ y $\\mathcal L(M)=L$.",
-        "mean": "Inducción sobre longitud. Para diseñar desde $I$: exigir $I(u)=I(v)\\Rightarrow I(ua)=I(va)$ para todo $a$, y $\\chi_L(u)=\\chi_L(v)$. Definir $s=I(\\varepsilon)$, $\\delta(I(w),a)=I(wa)$, $F=I(L)$; completar estados fuera de imagen. Equivalentemente $A_q=I^{-1}(\\{q\\})$, $\\varepsilon\\in A_s$, $A_q\\{a\\}\\subseteq A_{\\delta(q,a)}$, $L=\\bigcup_{f\\in F}A_f$.",
-        "when": "Si una memoria finita permite actualización y aceptación.",
+        "who": "Sea $M=(K,\\Sigma,\\delta,s,F)$ un AFD, $I:\\Sigma^*\\to K$ una función y $L\\subseteq\\Sigma^*$.",
+        "how": "Si\n$$\\begin{aligned}I(\\varepsilon)&=s,\\\\\\forall w,a:\\ I(wa)&=\\delta(I(w),a),\\\\\\forall w:\\ I(w)\\in F&\\iff w\\in L,\\end{aligned}$$\ndonde $w\\in\\Sigma^*$ y $a\\in\\Sigma$, entonces\n$$\\boxed{\\forall w\\in\\Sigma^*:\\ \\widehat\\delta(s,w)=I(w)}$$\n$$\\boxed{\\mathcal L(M)=L.}$$",
+        "mean": "La igualdad se prueba por inducción sobre |w|. Base: ambas funciones valen s en ε. Paso: $\\widehat\\delta(s,wa)=\\delta(\\widehat\\delta(s,w),a)=\\delta(I(w),a)=I(wa)$. La condición final convierte igualdad de estados en igualdad de pertenencia.\n\nPara diseñar δ a partir de I, es necesario y suficiente que $I(u)=I(v)$ implique $I(ua)=I(va)$ para todo a; entonces la transición está bien definida sobre la imagen de I. Para que F pueda representar L, la pertenencia debe ser constante en las fibras de I. Los estados fuera de la imagen pueden completarse arbitrariamente.",
+        "when": "Al diseñar y demostrar correctitud de un AFD a partir de una interpretación de estados.",
         "cause": "Ejemplos §2.2; complemento",
         "which": "Lenguajes regulares",
-        "where": "$I:\\Sigma^*\\to K$, $L\\subseteq\\Sigma^*$.",
-        "what": "Correctitud por invariantes",
+        "where": "I representa la información que se desea mantener sobre cada prefijo.",
+        "what": "Criterio deductivo que identifica la información de un prefijo con el estado alcanzado y demuestra aceptación correcta.",
         "for": "Diseñar memoria antes que transiciones.",
         "why": "La inducción conecta la memoria propuesta con el estado real."
       },
-      "recap": "Si $I(\\varepsilon)=s$, $I(wa)=\\delta(I(w),a)$ y $I(w)\\in F\\iff w\\in L$, entonces $\\widehat\\delta(s,w)=I(w)$ y $\\mathcal L(M)=L$."
+      "recap": "Si $I(\\varepsilon)=s$, $I(wa)=\\delta(I(w),a)$ y $I(w)\\in F\\iff w\\in L$, entonces $\\widehat\\delta(s,w)=I(w)$ y $\\mathcal L(M)=L$.",
+      "edition": "extended"
     },
     {
       "id": "66",
@@ -317,18 +325,19 @@
       "chapter": "2",
       "section": "Autómatas determinísticos",
       "ontology": {
-        "who": "$a,c\\in\\Sigma$, $n\\ge0,k>0$, $0\\le r<k$.",
-        "how": "Conteo modular: $I=\\#_a(w)\\bmod k$, $\\delta(q,c)=(q+[c=a])\\bmod k$, $F=\\{r\\}$. Saturado: $I=\\min(\\#_a(w),h)$, $\\delta=\\min(q+[c=a],h)$; exacto $n$: $h=n+1,F=\\{n\\}$; $\\le n$: $h=n+1,F=\\{0,\\ldots,n\\}$; $\\ge n$: $h=n,F=\\{n\\}$. Longitud: incrementar siempre. Valor en base $B$: $\\delta(q,d)=(Bq+d)\\bmod k$.",
-        "mean": "Prefijo fijo: avanzar al coincidir, fallo a sumidero, coincidencia completa absorbente. Sufijo $u$: $p_j$ prefijo de $u$ de longitud $j$, $I(w)=\\max\\{j:p_j\\text{ sufijo de }w\\}$, $\\delta(q,c)=\\max\\{j:p_j\\text{ sufijo de }p_qc\\}$. Final $|u|$; hacerlo absorbente para contener; invertir finales para prohibir. Ventana $n$: $K=\\bigcup_{j=0}^n\\Sigma^j$, conservar últimos $n$ símbolos.",
-        "when": "Cuando la restricción depende de información acotada.",
+        "who": "Sean $a,c\\in\\Sigma$, $n\\in\\mathbb N$, $k>0$, $0\\le r<k$. Sea $\\#_a(w)$ el número de ocurrencias de a.",
+        "how": "Conteo modular:\n$$K=\\{0,\\ldots,k-1\\},\\quad s=0,\\quad F=\\{r\\},$$\n$$\\boxed{\\delta(q,c)=(q+[c=a])\\bmod k}$$\nConteo saturado, para $h\\in\\mathbb N$:\n$$K=\\{0,\\ldots,h\\},\\quad s=0,\\quad\\delta(q,c)=\\min(q+[c=a],h).$$\nExactamente n: h=n+1, F={n}. A lo sumo n: h=n+1, F={0,…,n}. Al menos n: h=n, F={n}.\nLongitud: reemplazar el incremento $[c=a]$ por 1.\nPara números en base entera $B\\ge2$ sobre dígitos $d\\in\\{0,\\ldots,B-1\\}$:\n$$\\boxed{\\delta(q,d)=(Bq+d)\\bmod k.}$$",
+        "mean": "Los invariantes respectivos son $I(w)=\\#_a(w)\\bmod k$, $I(w)=\\min(\\#_a(w),h)$ y $I(w)=\\mathrm{val}_B(w)\\bmod k$. Cada uno verifica la regla de actualización porque añadir c incrementa el conteo por [c=a] y añadir un dígito multiplica el valor por B y suma d. El valor de ε se toma como cero; si no se admiten entradas vacías o ceros iniciales, se añade control de sintaxis. La saturación evita almacenar cantidades que ya son indistinguibles respecto de la meta. Para buscar un patrón fijo, otro invariante útil es la longitud del mayor prefijo del patrón que es sufijo de lo leído.",
+        "when": "Al diseñar autómatas para restricciones de conteo, longitud, valor o posición.",
         "cause": "Ejemplos 2.7–2.11; complemento",
         "which": "Lenguajes regulares",
-        "where": "$a,c\\in\\Sigma$, $n\\ge0,k>0$, $0\\le r<k$.",
-        "what": "Patrones de AFD",
+        "where": "Cada patrón se materializa como AFD con conjunto finito de estados y una interpretación I.",
+        "what": "Diseños de estados y transiciones que resumen propiedades cuantitativas mediante memoria finita.",
         "for": "Aplicar criterio 65; vigilar $\\varepsilon$, ceros iniciales, solapamientos.",
         "why": "Los residuos, saturación y sufijos útiles comprimen prefijos arbitrarios."
       },
-      "recap": "Conteo modular: $I=\\#_a(w)\\bmod k$, $\\delta(q,c)=(q+[c=a])\\bmod k$, $F=\\{r\\}$. Saturado: $I=\\min(\\#_a(w),h)$, $\\delta=\\min(q+[c=a],h)$; exacto $n$: $h=n+1,F=\\{n\\}$; $\\le n$: $h=n+1,F=\\{0,\\ldots,n\\}$; $\\ge n$: $h=n,F=\\{n\\}$. Longitud: incrementar siempre. Valor en base $B$: $\\delta(q,d)=(Bq+d)\\bmod k$."
+      "recap": "Conteo modular: $I=\\#_a(w)\\bmod k$, $\\delta(q,c)=(q+[c=a])\\bmod k$, $F=\\{r\\}$. Saturado: $I=\\min(\\#_a(w),h)$, $\\delta=\\min(q+[c=a],h)$; exacto $n$: $h=n+1,F=\\{n\\}$; $\\le n$: $h=n+1,F=\\{0,\\ldots,n\\}$; $\\ge n$: $h=n,F=\\{n\\}$. Longitud: incrementar siempre. Valor en base $B$: $\\delta(q,d)=(Bq+d)\\bmod k$.",
+      "edition": "extended"
     },
     {
       "id": "67",
@@ -364,18 +373,19 @@
       "chapter": "2",
       "section": "Autómatas no determinísticos",
       "ontology": {
-        "who": "$C_M=K\\times\\Sigma^*$, $q,p\\in K,z,x\\in\\Sigma^*$.",
-        "how": "$(q,zx)\\vdash_M(p,x)\\iff(q,z,p)\\in\\Delta$.",
-        "mean": "Cero o varios sucesores; cada etiqueta aplicable es prefijo pendiente. Consumo $|z|\\ge0$. $\\varepsilon$ permite avanzar sin consumir; entrada agotada no implica bloqueo. Desde $(q,w)$ hay a lo sumo $|K|(|w|+1)$ configuraciones distintas alcanzables.",
-        "when": "Si la etiqueta es prefijo de la entrada restante.",
+        "who": "Sea M un AFND, $q,p\\in K$ y $z,x,w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{(q,zx)\\vdash_M(p,x)\\iff(q,z,p)\\in\\Delta}$$\nEn general:\n$$(q,w)\\vdash_M(p,x)\\iff\\exists z\\in\\Sigma^*:\\ w=zx\\land(q,z,p)\\in\\Delta.$$\n$$\\mathrm{Suc}_M(C)=\\{D:C\\vdash_M D\\},\\quad |\\mathrm{Suc}_M(C)|\\le|\\Delta|.$$",
+        "mean": "Cada arista aplicable consume exactamente su etiqueta. Distintas etiquetas pueden coincidir con prefijos distintos de la entrada pendiente. El conjunto de sucesores puede ser vacío, unitario o múltiple. La longitud no aumenta; si z=ε se conserva y se realiza un paso real, no cero pasos. Incluso con entrada vacía puede haber sucesores por aristas ε. Un bloqueo no equivale necesariamente a rechazo de toda la entrada, pues podrían existir otras ramas.",
+        "when": "Al enumerar alternativas de un paso y distinguir consumo de símbolos de cambios de estado vacíos.",
         "cause": "Def. 2.10; complemento",
         "which": "Lenguajes regulares",
-        "where": "$C_M=K\\times\\Sigma^*$, $q,p\\in K,z,x\\in\\Sigma^*$.",
-        "what": "Lleva en un paso: AFND",
+        "where": "$\\vdash_M\\subseteq(K\\times\\Sigma^*)^2$.",
+        "what": "Relación de paso que permite consumir etiquetas de distinta longitud y seguir cualquiera de las aristas aplicables.",
         "for": "Explorar todas las alternativas válidas.",
         "why": "Cada regla determina una configuración sucesora válida."
       },
-      "recap": "$(q,zx)\\vdash_M(p,x)\\iff(q,z,p)\\in\\Delta$."
+      "recap": "$(q,zx)\\vdash_M(p,x)\\iff(q,z,p)\\in\\Delta$.",
+      "edition": "extended"
     },
     {
       "id": "69",
@@ -387,18 +397,19 @@
       "chapter": "2",
       "section": "Autómatas no determinísticos",
       "ontology": {
-        "who": "$q,p\\in K,u,v\\in\\Sigma^*$.",
-        "how": "$(q,uv)\\vdash_M^n(p,v)$ sii existe camino $q=q_0\\xrightarrow{z_1}\\cdots\\xrightarrow{z_n}q_n=p$ con $u=z_1\\cdots z_n$. $\\vdash_M^*=\\bigcup_{n\\ge0}\\vdash_M^n$.",
-        "mean": "Se conserva invariancia del sufijo. Pasos no son símbolos; ciclos solo consumen $\\varepsilon$. Por eliminar configuraciones repetidas, toda alcanzabilidad admite testigo de longitud $\\le|K|(|w|+1)-1$ desde $(q,w)$. La clausura es preorden, no necesariamente orden.",
-        "when": "Al analizar alcanzabilidad, incluso con ciclos vacíos.",
+        "who": "Sea M un AFND, $q,p\\in K$, $u,v\\in\\Sigma^*$, $n\\in\\mathbb N$.",
+        "how": "Para $n\\in\\mathbb N$, $q,p\\in K$ y $u,v\\in\\Sigma^*$, se cumple:\n$$(q,uv)\\vdash_M^n(p,v)$$\nsi y solo si existen estados $q_0,\\ldots,q_n\\in K$ y etiquetas $z_1,\\ldots,z_n\\in\\Sigma^*$ que satisfacen todas estas condiciones:\n$$\\boxed{\\begin{aligned}q_0&=q,\\quad q_n=p,\\\\u&=z_1\\cdots z_n,\\\\(q_{i-1},z_i,q_i)&\\in\\Delta\\quad(1\\le i\\le n).\\end{aligned}}$$\nPara n=0 se usa el producto vacío.\n$$\\vdash_M^*=\\bigcup_{n\\ge0}\\vdash_M^n.$$\n$$(q,u)\\vdash_M^*(p,\\varepsilon)\\iff(q,uv)\\vdash_M^*(p,v).$$",
+        "mean": "La equivalencia se prueba por inducción sobre el número de pasos: cada paso consume un prefijo z, y concatenar las etiquetas recupera exactamente u. Esto demuestra invariancia del sufijo restante. Para entrada fija w, las configuraciones alcanzables están en $K\\times\\mathrm{Suf}(w)$, un conjunto con $|K|(|w|+1)$ elementos. Puede haber caminos infinitos por ciclos ε, pero todo camino finito que repite una configuración puede acortarse eliminando ese ciclo. Por eso cualquier alcanzabilidad posee un testigo simple con a lo sumo $|K|(|w|+1)-1$ pasos.",
+        "when": "Al demostrar alcanzabilidad, construir pruebas de aceptación o acotar búsquedas sobre configuraciones.",
         "cause": "Def. 2.10; complemento",
         "which": "Lenguajes regulares",
-        "where": "$q,p\\in K,u,v\\in\\Sigma^*$.",
-        "what": "Ejecución finita de AFND",
+        "where": "Las potencias de la relación de paso son relaciones sobre $\\mathcal C_M$.",
+        "what": "Caracterización de caminos finitos de AFND por sus etiquetas concatenadas y configuraciones alcanzables.",
         "for": "BFS/DFS de configuraciones con visitadas; no cortar una etiqueta larga por la mitad.",
         "why": "Eliminar ciclos preserva extremos y acota un testigo."
       },
-      "recap": "$(q,uv)\\vdash_M^n(p,v)$ sii existe camino $q=q_0\\xrightarrow{z_1}\\cdots\\xrightarrow{z_n}q_n=p$ con $u=z_1\\cdots z_n$. $\\vdash_M^*=\\bigcup_{n\\ge0}\\vdash_M^n$."
+      "recap": "$(q,uv)\\vdash_M^n(p,v)$ sii existe camino $q=q_0\\xrightarrow{z_1}\\cdots\\xrightarrow{z_n}q_n=p$ con $u=z_1\\cdots z_n$. $\\vdash_M^*=\\bigcup_{n\\ge0}\\vdash_M^n$.",
+      "edition": "extended"
     },
     {
       "id": "70",
@@ -410,18 +421,19 @@
       "chapter": "2",
       "section": "Autómatas no determinísticos",
       "ontology": {
-        "who": "$M$ AFND.",
-        "how": "$\\mathcal L(M)=\\{w:\\exists f\\in F:(s,w)\\vdash_M^*(f,\\varepsilon)\\}$. $R_M(q,w)=\\{p:(q,w)\\vdash_M^*(p,\\varepsilon)\\}$; aceptación sii $R_M(s,w)\\cap F\\ne\\varnothing$.",
-        "mean": "Rechazo es ausencia de todo camino aceptante, no bloqueo de una rama. Con $F=K$ puede rechazarse; $s\\notin F$ no excluye aceptar $\\varepsilon$. Invertir finales no complementa en general: puede haber simultáneamente destinos finales y no finales, o ninguno. Pertenencia decidible por cota de 69.",
-        "when": "Si existe al menos una ejecución aceptante.",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND, $q\\in K$, $w\\in\\Sigma^*$.",
+        "how": "$$\\boxed{\\mathcal L(M)=\\{w\\in\\Sigma^*:\\exists f\\in F,\\ (s,w)\\vdash_M^*(f,\\varepsilon)\\}}$$\n$$R_M(q,w)=\\{p\\in K:(q,w)\\vdash_M^*(p,\\varepsilon)\\},$$\n$$w\\in\\mathcal L(M)\\iff R_M(s,w)\\cap F\\ne\\varnothing.$$\n$$w\\notin\\mathcal L(M)\\iff R_M(s,w)\\cap F=\\varnothing.$$",
+        "mean": "Aceptar es una propiedad existencial de caminos finitos que consumen toda la palabra. Una rama que se bloquea, entra en ciclo o termina en un estado no final no invalida otra rama aceptante. No se requiere que la configuración aceptante sea terminal respecto de aristas ε. En particular, ε se acepta si existe un camino vacío hacia un final. Cambiar F por su complemento no garantiza complementar el lenguaje: puede haber estados finales y no finales alcanzables con la misma entrada, o no haber ningún camino completo. La búsqueda finita de configuraciones decide pertenencia incluso con ciclos vacíos.",
+        "when": "Al analizar si una entrada pertenece al lenguaje de un AFND o demostrar equivalencia con una ER.",
         "cause": "Def. 2.11; Obs. 2.3",
         "which": "Lenguajes regulares",
-        "where": "$M$ AFND.",
-        "what": "Lenguaje aceptado por AFND",
+        "where": "$\\mathcal L(M)\\subseteq\\Sigma^*$ y $R_M:K\\times\\Sigma^*\\to\\mathcal P(K)$.",
+        "what": "Semántica existencial de aceptación de palabras mediante caminos completos de un AFND.",
         "for": "Exhibir testigo para aceptar; descartar todos para rechazar.",
         "why": "La semántica existencial no depende de una rama elegida."
       },
-      "recap": "$\\mathcal L(M)=\\{w:\\exists f\\in F:(s,w)\\vdash_M^*(f,\\varepsilon)\\}$. $R_M(q,w)=\\{p:(q,w)\\vdash_M^*(p,\\varepsilon)\\}$; aceptación sii $R_M(s,w)\\cap F\\ne\\varnothing$."
+      "recap": "$\\mathcal L(M)=\\{w:\\exists f\\in F:(s,w)\\vdash_M^*(f,\\varepsilon)\\}$. $R_M(q,w)=\\{p:(q,w)\\vdash_M^*(p,\\varepsilon)\\}$; aceptación sii $R_M(s,w)\\cap F\\ne\\varnothing$.",
+      "edition": "extended"
     },
     {
       "id": "71",
@@ -433,18 +445,19 @@
       "chapter": "2",
       "section": "Autómatas no determinísticos",
       "ontology": {
-        "who": "$M$ AFND general.",
-        "how": "Cada $(q,a_1\\cdots a_n,p)$, $n\\ge2$, se reemplaza por $n$ aristas individuales con $n-1$ estados nuevos exclusivos no finales. Conservar aristas cortas, $s,F,\\Sigma$.",
-        "mean": "Expansión y contracción de caminos entre estados originales preserva $\\mathcal L$. Con $H=\\sum_{(q,z,p)\\in\\Delta}\\max(0,|z|-1)$, $|K'|=|K|+H$, $|\\Delta'|=|\\Delta|+H$. Tras normalizar, se puede cortar cualquier camino en una frontera de símbolos.",
-        "when": "Cuando alguna etiqueta consume más de un símbolo.",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Para cada arista t=(q,z,p) de etiqueta $z=a_1\\cdots a_m$ y $m\\ge2$, elegimos estados nuevos $r_{t,1},\\ldots,r_{t,m-1}$, distintos entre aristas y ajenos a K.",
+        "how": "Sea $K'=K\\cup\\{r_{t,i}\\}$ para los índices anteriores. Se conservan las aristas cortas y se reemplaza cada arista larga por\n$$q\\xrightarrow{a_1}r_{t,1}\\xrightarrow{a_2}\\cdots\\xrightarrow{a_m}p.$$\n$$\\boxed{\\Delta'\\subseteq K'\\times(\\Sigma\\cup\\{\\varepsilon\\})\\times K'}$$\n$$\\boxed{\\forall q,p\\in K,\\ x,y\\in\\Sigma^*:\\ (q,x)\\vdash_M^*(p,y)\\iff(q,x)\\vdash_{M'}^*(p,y)}$$\nEn particular, $\\mathcal L(M')=\\mathcal L(M)$.",
+        "mean": "Cada paso original se simula por su cadena de aristas nuevas o por el mismo paso corto. Recíprocamente, todo camino entre estados originales puede descomponerse en aristas cortas y cadenas privadas completas: al entrar en un estado nuevo, sus únicas aristas conducen por la misma cadena hasta el estado original de salida. Contraer esas cadenas recupera un camino original con idéntico consumo. Los estados nuevos no son finales y no se convierten en iniciales, por lo que se conserva aceptación. La construcción añade $\\sum_{t\\in\\Delta}\\max(0,|z_t|-1)$ estados. Normalizar no elimina el no determinismo ni las aristas vacías.",
+        "when": "Antes de aplicar métodos que presuponen consumo de a lo sumo un símbolo por arista.",
         "cause": "§2.5; complemento",
         "which": "Lenguajes regulares",
-        "where": "$M$ AFND general.",
-        "what": "Normalización de AFND",
+        "where": "La transformación produce un AFND $M'=(K',\\Sigma,\\Delta',s,F)$ con etiquetas de longitud cero o uno.",
+        "what": "Transformación que sustituye etiquetas largas por cadenas privadas de transiciones elementales.",
         "for": "Preparar determinización sin etiquetas largas.",
         "why": "Expandir aristas conserva concatenaciones entre estados originales."
       },
-      "recap": "Cada $(q,a_1\\cdots a_n,p)$, $n\\ge2$, se reemplaza por $n$ aristas individuales con $n-1$ estados nuevos exclusivos no finales. Conservar aristas cortas, $s,F,\\Sigma$."
+      "recap": "Cada $(q,a_1\\cdots a_n,p)$, $n\\ge2$, se reemplaza por $n$ aristas individuales con $n-1$ estados nuevos exclusivos no finales. Conservar aristas cortas, $s,F,\\Sigma$.",
+      "edition": "extended"
     },
     {
       "id": "72",
@@ -456,18 +469,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$E\\in\\mathrm{ER}(\\Sigma)$; módulos $M_i$ con entrada $s_i$, salida $f_i$, estados disjuntos.",
-        "how": "$Th(a)$: $s\\xrightarrow{a}f$; $Th(\\Phi)$: $s,f$ desconectados. Unión: nuevos $s,f$, aristas $\\varepsilon$ de $s$ a $s_i$ y $f_i$ a $f$. Concatenación: identificar $f_1=s_2$, inicio $s_1$, final $f_2$. Kleene: nuevos $s,f$; $\\varepsilon$-aristas $s\\to s_1,f_1\\to s_1,f_1\\to f,s\\to f$. Paréntesis: identidad.",
-        "mean": "Único final global, entrada sin aristas entrantes, salida sin salientes, distintos. Incrementos (estados,aristas) respecto a submódulos: unión $(2,4)$, concat $(-1,0)$, estrella $(2,4)$. Para longitud $e$, $|K|\\le2e,|\\Delta|\\le4e$, grados $\\le2$.",
-        "when": "Para una ER bien formada.",
+        "who": "Sea E una ER. Para cada subexpresión $E_i$, sea $M_i=(K_i,\\Sigma,\\Delta_i,s_i,\\{f_i\\})$ su AFND de Thompson, con copias disjuntas.",
+        "how": "Bases: para a, dos estados s,f y arista $(s,a,f)$; para Φ, dos estados desconectados.\n$$Th(a):\\ s\\xrightarrow{a}f,\\qquad Th(\\Phi):\\ \\Delta=\\varnothing.$$\nUnión: añadir s,f frescos a $K_1\\cup K_2$ y las aristas\n$$\\{(s,\\varepsilon,s_1),(s,\\varepsilon,s_2),(f_1,\\varepsilon,f),(f_2,\\varepsilon,f)\\}.$$\nConcatenación: identificar $f_1$ con $s_2$, conservando aristas y tomando $s=s_1,f=f_2$.\nEstrella: añadir s,f frescos y\n$$\\{(s,\\varepsilon,s_1),(f_1,\\varepsilon,s_1),(f_1,\\varepsilon,f),(s,\\varepsilon,f)\\}.$$\nParéntesis: $Th((E))=Th(E)$.\n$$\\boxed{Th(E)\\text{ tiene un único estado final y etiquetas cortas.}}$$",
+        "mean": "La construcción recursiva conserva un estado inicial sin aristas entrantes y un estado final sin salientes en cada módulo completo. Esto es esencial para componer módulos sin admitir salidas prematuras. En unión, los nuevos extremos permiten escoger cualquiera de las dos ramas. En concatenación se atraviesan ambos módulos. En estrella, la arista directa acepta ε y la de retorno permite repetir el módulo completo. Se usan copias disjuntas incluso cuando las subexpresiones son iguales. La igualdad de lenguajes se establece por inducción estructural en el teorema siguiente.",
+        "when": "Al convertir una expresión regular en un AFND de manera mecánica.",
         "cause": "Def. 2.12; Obs. 2.4",
         "which": "Lenguajes regulares",
-        "where": "$E\\in\\mathrm{ER}(\\Sigma)$; módulos $M_i$ con entrada $s_i$, salida $f_i$, estados disjuntos.",
-        "what": "Construcción de Thompson",
+        "where": "$Th:\\mathrm{ER}(\\Sigma)\\to\\mathrm{AFND}_\\varepsilon(\\Sigma)$, escogiendo nombres frescos de estados.",
+        "what": "Construcción recursiva de un AFND modular a partir de la sintaxis de una expresión regular.",
         "for": "Compilar ER desde hojas a raíz; renombrar estados.",
         "why": "La conexión modular reproduce unión, producto y repetición."
       },
-      "recap": "$Th(a)$: $s\\xrightarrow{a}f$; $Th(\\Phi)$: $s,f$ desconectados. Unión: nuevos $s,f$, aristas $\\varepsilon$ de $s$ a $s_i$ y $f_i$ a $f$. Concatenación: identificar $f_1=s_2$, inicio $s_1$, final $f_2$. Kleene: nuevos $s,f$; $\\varepsilon$-aristas $s\\to s_1,f_1\\to s_1,f_1\\to f,s\\to f$. Paréntesis: identidad."
+      "recap": "$Th(a)$: $s\\xrightarrow{a}f$; $Th(\\Phi)$: $s,f$ desconectados. Unión: nuevos $s,f$, aristas $\\varepsilon$ de $s$ a $s_i$ y $f_i$ a $f$. Concatenación: identificar $f_1=s_2$, inicio $s_1$, final $f_2$. Kleene: nuevos $s,f$; $\\varepsilon$-aristas $s\\to s_1,f_1\\to s_1,f_1\\to f,s\\to f$. Paréntesis: identidad.",
+      "edition": "extended"
     },
     {
       "id": "73",
@@ -479,18 +493,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$E\\in\\mathrm{ER}(\\Sigma)$.",
-        "how": "$\\mathcal L(Th(E))=\\mathcal L(E)$.",
-        "mean": "Inducción estructural: bases símbolo y vacío; unión elige un módulo; concat recorre ambos secuencialmente; Kleene recorre $k\\ge0$ módulos completos, consumiendo $w_1\\cdots w_k$, $w_i\\in\\mathcal L(E_1)$; paréntesis no cambia. Ambas direcciones por composición/descomposición de caminos.",
-        "when": "Para todo módulo construido según Thompson.",
+        "who": "Sea $E\\in\\mathrm{ER}(\\Sigma)$ y $Th(E)$ el AFND construido recursivamente.",
+        "how": "$$\\boxed{\\forall E\\in\\mathrm{ER}(\\Sigma):\\ \\mathcal L(Th(E))=\\mathcal L(E)}$$",
+        "mean": "Demostración por inducción estructural. Las bases aceptan exactamente {a} y ∅. Para unión, todo camino aceptante entra en uno de los módulos y sale por su final; recíprocamente cualquier camino aceptante de un módulo se extiende con dos aristas ε. Para concatenación, un camino aceptante se divide en dos recorridos completos en el estado identificado, y cualquier pareja de recorridos completos se concatena. Para estrella, el camino directo denota ε y todo otro camino se divide en una cantidad positiva y finita de recorridos completos del módulo. Recíprocamente cada concatenación de esos recorridos se realiza usando las aristas ε de retorno y salida. Los extremos privados y la ausencia de aristas extra garantizan esas descomposiciones. Los paréntesis conservan el módulo. En cada caso, la semántica coincide con la regla de ER correspondiente.",
+        "when": "Al justificar la conversión ER → AFND y probar que todo regular tiene un reconocedor finito.",
         "cause": "Teo. 2.1",
         "which": "Lenguajes regulares",
-        "where": "$E\\in\\mathrm{ER}(\\Sigma)$.",
-        "what": "Correctitud de Thompson",
+        "where": "Ambas semánticas toman valores en $\\mathcal P(\\Sigma^*)$.",
+        "what": "Teorema que identifica el lenguaje del AFND de Thompson con el significado de la expresión que lo origina.",
         "for": "REG $\\subseteq$ lenguajes de AFND. Todo regular es decidible.",
         "why": "La inducción prueba que los constructores preservan significado."
       },
-      "recap": "$\\mathcal L(Th(E))=\\mathcal L(E)$."
+      "recap": "$\\mathcal L(Th(E))=\\mathcal L(E)$.",
+      "edition": "extended"
     },
     {
       "id": "74",
@@ -502,13 +517,13 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Sean $q,p\\in K$, $P,Q\\subseteq K$ y $x\\in\\Sigma^*$.",
+        "who": "Sea $M=(K,\\Sigma,\\Delta,s,F)$ un AFND. Sean $q,p\\in K$, $P,Q,A,B\\subseteq K$ y $x\\in\\Sigma^*$.",
         "how": "$$\\boxed{E(q)=\\{p\\in K:(q,\\varepsilon)\\vdash_M^*(p,\\varepsilon)\\}}$$\nExtensión a conjuntos:\n$$\\boxed{E(Q)=\\bigcup_{q\\in Q}E(q)}$$\nPara toda entrada pendiente x:\n$$p\\in E(q)\\iff(q,x)\\vdash_M^*(p,x).$$\nLa extensión es extensiva, monótona e idempotente:\n$$Q\\subseteq E(Q),\\quad Q\\subseteq P\\Rightarrow E(Q)\\subseteq E(P),\\quad E(E(Q))=E(Q).$$",
         "mean": "La clausura considera exactamente los caminos de cero o más transiciones vacías. Cero pasos explica $q\\in E(q)$. Como ninguna transición aumenta la entrada restante, un camino que conserva x debe consumir exclusivamente etiquetas vacías.\n\nIdempotencia: si $p\\in E(E(Q))$, existen $r\\in E(Q)$ y $q\\in Q$ tales que $qR_\\varepsilon^*r$ y $rR_\\varepsilon^*p$. Por transitividad $p\\in E(Q)$. La inclusión inversa es extensividad.\n\nTambién $E(\\varnothing)=\\varnothing$, $E(K)=K$ y $E(A\\cup B)=E(A)\\cup E(B)$. Solo se garantiza $E(A\\cap B)\\subseteq E(A)\\cap E(B)$.\n\nLa clausura es el menor superconjunto de Q cerrado bajo aristas ε. Se calcula mediante recorrido del grafo de aristas vacías registrando estados visitados, incluso ante ciclos. En particular,\n$$\\varepsilon\\in\\mathcal L(M)\\iff E(s)\\cap F\\ne\\varnothing.$$",
         "when": "Al considerar todas las alternativas del autómata que no consumen símbolos; especialmente durante una determinización.",
         "cause": "Navarro, Def. 2.13. Extensión a conjuntos, propiedades y cálculo complementarios.",
         "which": "Lenguajes regulares",
-        "where": "$E:K\\to\\mathcal P(K)$ y su extensión $E:\\mathcal P(K)\\to\\mathcal P(K)$. La relación de aristas vacías es $R_\\varepsilon=\\{(q,p):(q,\\varepsilon,p)\\in\\Delta\\}\\subseteq K\\times K$.",
+        "where": "$E:K\\to\\mathcal P(K)$ y su extensión homónima $E:\\mathcal P(K)\\to\\mathcal P(K)$. La relación de aristas vacías es $R_\\varepsilon=\\{(q,p)\\in K^2:(q,\\varepsilon,p)\\in\\Delta\\}$.",
         "what": "Conjunto de estados alcanzables sin consumir entrada.",
         "for": "Calcular estados activos y construir transiciones entre subconjuntos.",
         "why": "Las transiciones vacías modifican el estado sin cambiar la cadena pendiente."
@@ -585,7 +600,7 @@
         "for": "Demostrar equivalencia entre AFD y AFND y componer conversiones.",
         "why": "El invariante establece una correspondencia exacta entre la memoria del nuevo autómata y las posibilidades originales."
       },
-      "recap": "$\\mathcal L(M')=\\mathcal L(M)$. Invariante fuerte $\\widehat\\delta(s',w)=I_M(w)$.",
+      "recap": "AFND normalizado, $M'=\\det(M)$: invariante $\\widehat\\delta'(s',w)=I_M(w)$ por inducción. Base $s'=E(s)$. Paso $I_M(wa)=E(\\mathrm{Move}(I_M(w),a))$. Aceptación por intersección con F. $\\mathcal L(M')=\\mathcal L(M)$.",
       "edition": "extended"
     },
     {
@@ -598,18 +613,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$M$ AFD, $K=\\{0,\\ldots,n-1\\}$, $0\\le i,j<n,0\\le k\\le n$.",
-        "how": "$P_{ijk}$ contiene las etiquetas de caminos de $i$ a $j$ cuyos estados internos son $<k$ (extremos libres). $R(i,j,0)$ alterna los símbolos $a$ con $\\delta(i,a)=j$, incluye $\\varepsilon$ si $i=j$; si no hay alternativas usa $\\Phi$.",
-        "mean": "$P_{ij0}$ contiene caminos de cero o una arista. Limitar estados internos no limita el número de pasos.",
-        "when": "Al restringir estados internos de un camino.",
+        "who": "Sea $M=(K,\\Sigma,\\delta,s,F)$ un AFD con $K=\\{0,\\ldots,n-1\\}$, $i,j\\in K$ y $0\\le k\\le n$.",
+        "how": "Para $w=a_1\\cdots a_m$, definimos $w\\in P_{ijk}$ si y solo si existen estados $q_0,\\ldots,q_m\\in K$ que satisfacen:\n$$\\boxed{\\begin{aligned}q_0&=i,\\quad q_m=j,\\\\\\delta(q_{t-1},a_t)&=q_t\\quad(1\\le t\\le m),\\\\q_t&<k\\quad(1\\le t<m).\\end{aligned}}$$\nCaso base:\n$$P_{ij0}=\\{a\\in\\Sigma:\\delta(i,a)=j\\}\\cup\\begin{cases}\\{\\varepsilon\\}&i=j,\\\\\\varnothing&i\\ne j.\\end{cases}$$\n$R(i,j,0)$ alterna las palabras anteriores; si no hay alternativas, es Φ.",
+        "mean": "La restricción se aplica solo a estados internos, no a los extremos i,j. Para k=0 no se permiten estados internos, de modo que un camino tiene cero o un paso. Los caminos de cero pasos existen exactamente si i=j. Con k=n se admiten todos los estados internos y $P_{ijn}=\\{w:\\widehat\\delta(i,w)=j\\}$. El lenguaje intermedio depende del orden escogido de los estados, pero el lenguaje final de la máquina no.",
+        "when": "Al preparar la conversión de un AFD a ER mediante una recurrencia sobre estados permitidos.",
         "cause": "Def. 2.15; Lema 2.1",
         "which": "Lenguajes regulares",
-        "where": "$M$ AFD, $K=\\{0,\\ldots,n-1\\}$, $0\\le i,j<n,0\\le k\\le n$.",
-        "what": "Lenguajes de caminos restringidos",
+        "where": "$P_{ijk}\\subseteq\\Sigma^*$ es un lenguaje de etiquetas; $R(i,j,k)$ será una ER que lo representa.",
+        "what": "Lenguajes de etiquetas de caminos cuyos vértices internos pertenecen a un conjunto restringido.",
         "for": "Fijar significado semántico de la recurrencia.",
         "why": "El caso sin nodos intermedios permite cero o una arista."
       },
-      "recap": "$P_{ijk}$ contiene las etiquetas de caminos de $i$ a $j$ cuyos estados internos son $<k$ (extremos libres). $R(i,j,0)$ alterna los símbolos $a$ con $\\delta(i,a)=j$, incluye $\\varepsilon$ si $i=j$; si no hay alternativas usa $\\Phi$."
+      "recap": "$P_{ijk}$ contiene las etiquetas de caminos de $i$ a $j$ cuyos estados internos son $<k$ (extremos libres). $R(i,j,0)$ alterna los símbolos $a$ con $\\delta(i,a)=j$, incluye $\\varepsilon$ si $i=j$; si no hay alternativas usa $\\Phi$.",
+      "edition": "extended"
     },
     {
       "id": "79",
@@ -621,18 +637,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$0\\le k<n$.",
-        "how": "$R(i,j,k+1)=R(i,j,k)\\mid R(i,k,k)R(k,k,k)^\\star R(k,j,k)$.",
-        "mean": "Inducción sobre $k$: camino sin $k$ interno pertenece al primer término; si lo usa, separar primera llegada, vueltas entre apariciones consecutivas y última salida. Recíprocamente concatenar esos caminos. Así $\\mathcal L(R(i,j,k))=P_{ijk}$.",
-        "when": "Al incorporar un estado intermedio permitido.",
+        "who": "Sea M un AFD con n estados numerados. Para $i,j\\in K$ y $0\\le k<n$, sean los lenguajes restringidos $P_{ijk}$.",
+        "how": "$$\\boxed{P_{ij,k+1}=P_{ijk}\\cup P_{ikk}(P_{kkk})^*P_{kjk}}$$\nSi $\\mathcal L(R(i,j,k))=P_{ijk}$ para todos i,j, definimos\n$$\\boxed{\\begin{aligned}R(i,j,k+1)={}&R(i,j,k)\\\\&\\mid R(i,k,k)R(k,k,k)^\\star R(k,j,k).\\end{aligned}}$$",
+        "mean": "Un camino cuyos estados internos son menores que k+1 o bien no usa k internamente, o bien lo usa al menos una vez. En el segundo caso se separa el tramo hasta la primera visita interna a k, los tramos entre visitas consecutivas y el tramo desde la última visita hasta j. Ningún tramo usa k como estado interno y todos pertenecen a los lenguajes del nivel k. En sentido inverso, concatenar esos caminos produce uno con internos menores que k+1. Si un extremo es k, pueden aparecer tramos vacíos; no se rompe la inclusión. La semántica de ER y la base del nivel cero demuestran por inducción que R representa cada P.",
+        "when": "Al calcular ER equivalentes a un AFD o demostrar la corrección de la eliminación de estados.",
         "cause": "Def. 2.15; Lema 2.1",
         "which": "Lenguajes regulares",
-        "where": "$0\\le k<n$.",
-        "what": "Recurrencia de eliminación de estados",
+        "where": "La recurrencia usa operaciones cerradas sobre lenguajes y sus ER representativas.",
+        "what": "Identidad recursiva que incorpora un nuevo estado intermedio permitido al lenguaje de caminos.",
         "for": "Construir tabla de ER por niveles, preservar paréntesis.",
         "why": "La primera llegada y última salida aíslan las vueltas repetibles."
       },
-      "recap": "$R(i,j,k+1)=R(i,j,k)\\mid R(i,k,k)R(k,k,k)^\\star R(k,j,k)$."
+      "recap": "$R(i,j,k+1)=R(i,j,k)\\mid R(i,k,k)R(k,k,k)^\\star R(k,j,k)$.",
+      "edition": "extended"
     },
     {
       "id": "80",
@@ -644,18 +661,19 @@
       "chapter": "2",
       "section": "Conversiones y equivalencias",
       "ontology": {
-        "who": "$M$ AFD de $n$ estados.",
-        "how": "$er(M)=\\bigmid_{f\\in F}R(s,f,n)$ (alternación vacía $\\Phi$). $\\mathcal L(er(M))=\\mathcal L(M)$.",
-        "mean": "Con $k=n$ se permiten todos los estados internos; unión sobre destinos finales. Thompson, determinización y esta conversión cierran el ciclo: $\\mathrm{REG}=\\mathcal C_{AFD}=\\mathcal C_{AFND}$.",
-        "when": "Para todo AFD finito.",
+        "who": "Sea $M=(K,\\Sigma,\\delta,s,F)$ un AFD con n estados numerados. Sean las ER R(i,j,k) de caminos restringidos.",
+        "how": "$$er(M)=\\mathop{\\bigmid}_{f\\in F}R(s,f,n).$$\n$$\\boxed{\\mathcal L(er(M))=\\mathcal L(M)}$$\nEn consecuencia, para todo lenguaje $L\\subseteq\\Sigma^*$:\n$$\\boxed{\\begin{gathered}L\\in\\mathrm{REG}(\\Sigma)\\\\\\iff\\exists M\\text{ AFND}:\\mathcal L(M)=L\\\\\\iff\\exists M'\\text{ AFD}:\\mathcal L(M')=L.\\end{gathered}}$$",
+        "mean": "Por correctitud de la recurrencia, $\\mathcal L(R(s,f,n))$ contiene precisamente las palabras que llevan desde s hasta f sin restricciones de estados internos. La unión sobre f∈F es la definición de aceptación del AFD. Si F es vacío, la unión vacía da el lenguaje vacío. La equivalencia de las tres clases resulta del ciclo de transformaciones Thompson, determinización (normalizando si hace falta) y er. Son equivalencias semánticas y no igualdades entre las descripciones; las conversiones pueden aumentar considerablemente su tamaño.",
+        "when": "Al escoger libremente entre ER, AFND y AFD para demostrar una propiedad de un regular.",
         "cause": "Def. 2.16; Teos. 2.3–2.4",
         "which": "Lenguajes regulares",
-        "where": "$M$ AFD de $n$ estados.",
-        "what": "Conversión AFD a ER y equivalencia",
+        "where": "$er:\\mathrm{AFD}(\\Sigma)\\to\\mathrm{ER}(\\Sigma)$; la alternación vacía se representa por Φ.",
+        "what": "Conversión semánticamente correcta de autómatas determinísticos a expresiones regulares.",
         "for": "Elegir el mecanismo más cómodo para demostrar regularidad.",
         "why": "Con todos los estados permitidos se recuperan los caminos aceptantes."
       },
-      "recap": "$er(M)=\\bigmid_{f\\in F}R(s,f,n)$ (alternación vacía $\\Phi$). $\\mathcal L(er(M))=\\mathcal L(M)$."
+      "recap": "$er(M)=\\bigmid_{f\\in F}R(s,f,n)$ (alternación vacía $\\Phi$). $\\mathcal L(er(M))=\\mathcal L(M)$.",
+      "edition": "extended"
     },
     {
       "id": "81",
@@ -667,18 +685,19 @@
       "chapter": "2",
       "section": "Clausuras, bombeo y decisión",
       "ontology": {
-        "who": "$L,L_1,L_2\\in\\mathrm{REG}(\\Sigma)$.",
-        "how": "$L^c,L_1\\cap L_2,L_1\\setminus L_2\\in\\mathrm{REG}$. Complemento AFD: $F\\mapsto K\\setminus F$. Producto: $K=K_1\\times K_2$, $s=(s_1,s_2)$, $\\delta((q,p),a)=(\\delta_1(q,a),\\delta_2(p,a))$.",
-        "mean": "Invariante par de estados; elegir finales por AND, OR, XOR o AND NOT. De Morgan deriva intersección y diferencia. AFD completo imprescindible para invertir finales.",
-        "when": "Para lenguajes regulares sobre el mismo alfabeto.",
+        "who": "Sean $A,B\\in\\mathrm{REG}(\\Sigma)$, sobre el mismo alfabeto. Sean $M_A,M_B$ AFD que los reconocen.",
+        "how": "$$\\boxed{A^c,\\ A\\cap B,\\ A\\setminus B\\in\\mathrm{REG}(\\Sigma)}$$\nPara complemento de $M=(K,\\Sigma,\\delta,s,F)$:\n$$M^c=(K,\\Sigma,\\delta,s,K\\setminus F).$$\nProducto de AFD:\n$$K'=K_A\\times K_B,\\qquad s'=(s_A,s_B),$$\n$$\\delta'((q,p),a)=(\\delta_A(q,a),\\delta_B(p,a)).$$\nPara intersección, $F'=F_A\\times F_B$; para diferencia, $F'=F_A\\times(K_B\\setminus F_B)$.",
+        "mean": "Complemento: la totalidad y determinismo garantizan un único estado terminal para cada palabra. Invertir su pertenencia a F invierte exactamente el valor de aceptación. Para producto, por inducción sobre w, el estado alcanzado es la pareja de los estados alcanzados en ambas máquinas. La condición final selecciona la operación booleana correspondiente. Alternativamente, intersección se deduce de unión y complemento mediante De Morgan, y diferencia mediante intersección con complemento. No aplicar inversión de finales directamente a un AFND; primero determinizar.",
+        "when": "Al combinar condiciones de pertenencia o reducir inclusión a vaciedad.",
         "cause": "Lemas 2.2–2.3; Obs. 2.7",
         "which": "Lenguajes regulares",
-        "where": "$L,L_1,L_2\\in\\mathrm{REG}(\\Sigma)$.",
-        "what": "Clausuras booleanas de REG",
+        "where": "Las operaciones booleanas actúan en $\\mathcal P(\\Sigma^*)$ y preservan REG.",
+        "what": "Preservación de regularidad al complementar, intersectar o restar lenguajes regulares.",
         "for": "Combinar restricciones y reducir propiedades a vaciedad.",
         "why": "El producto sincroniza dos ejecuciones; la totalidad permite negar aceptación."
       },
-      "recap": "$L^c,L_1\\cap L_2,L_1\\setminus L_2\\in\\mathrm{REG}$. Complemento AFD: $F\\mapsto K\\setminus F$. Producto: $K=K_1\\times K_2$, $s=(s_1,s_2)$, $\\delta((q,p),a)=(\\delta_1(q,a),\\delta_2(p,a))$."
+      "recap": "$L^c,L_1\\cap L_2,L_1\\setminus L_2\\in\\mathrm{REG}$. Complemento AFD: $F\\mapsto K\\setminus F$. Producto: $K=K_1\\times K_2$, $s=(s_1,s_2)$, $\\delta((q,p),a)=(\\delta_1(q,a),\\delta_2(p,a))$.",
+      "edition": "extended"
     },
     {
       "id": "82",
@@ -738,18 +757,19 @@
       "chapter": "2",
       "section": "Clausuras, bombeo y decisión",
       "ontology": {
-        "who": "$L,L_1,L_2$ dados por ER o autómatas.",
-        "how": "Pertenencia: simular AFD. Vaciedad: ningún final alcanzable. Universalidad: $L^c=\\varnothing$. Inclusión: $L_1\\setminus L_2=\\varnothing$. Igualdad: ambas inclusiones (o diferencia simétrica vacía).",
-        "mean": "Los grafos son finitos y todas las transformaciones son efectivas. Complemento: finitud sii no existe ciclo de consumo alcanzable desde inicial y desde el cual se alcanza final.",
-        "when": "Con lenguajes regulares descritos efectivamente.",
+        "who": "Sean A,B lenguajes regulares dados por ER, AFD o AFND efectivos; sea w una palabra.",
+        "how": "$$\\begin{aligned}\\mathrm{Mem}(A,w)&\\iff w\\in A,\\\\\\mathrm{Empty}(A)&\\iff A=\\varnothing,\\\\\\mathrm{Univ}(A)&\\iff A^c=\\varnothing,\\\\\\mathrm{Incl}(A,B)&\\iff A\\setminus B=\\varnothing,\\\\\\mathrm{Eq}(A,B)&\\iff (A\\setminus B)\\cup(B\\setminus A)=\\varnothing.\\end{aligned}$$\n$$\\boxed{\\mathcal L(M)=\\varnothing\\iff \\text{ningún estado final es alcanzable desde }s}$$\npara un AFD M.",
+        "mean": "Pertenencia: convertir a AFD y ejecutar sobre w, lo que termina en |w| pasos. Vaciedad: recorrer el grafo finito de transiciones desde s y comprobar si se alcanza un estado final. Cualquier camino hacia un final tiene una palabra de etiquetas testigo, y viceversa. Las demás pruebas se reducen a vaciedad construyendo los autómatas por clausuras booleanas. Los algoritmos terminan, pero la conversión previa puede ser exponencial. Esta decidibilidad depende de la representación efectiva: una descripción arbitraria por predicado no ofrece necesariamente algoritmos equivalentes.",
+        "when": "Al decidir propiedades globales de lenguajes regulares mediante operaciones y recorridos finitos.",
         "cause": "Lema 2.4; Obs. 2.9; complemento",
         "which": "Lenguajes regulares",
-        "where": "$L,L_1,L_2$ dados por ER o autómatas.",
-        "what": "Decisiones algorítmicas para REG",
+        "where": "Los problemas siguientes son predicados decidibles sobre descripciones finitas de lenguajes regulares.",
+        "what": "Conjunto de problemas decidibles sobre representaciones efectivas de lenguajes regulares.",
         "for": "Reducir preguntas a recorrido de grafos.",
         "why": "Clausuras efectivas reducen preguntas a alcanzabilidad finita."
       },
-      "recap": "Pertenencia: simular AFD. Vaciedad: ningún final alcanzable. Universalidad: $L^c=\\varnothing$. Inclusión: $L_1\\setminus L_2=\\varnothing$. Igualdad: ambas inclusiones (o diferencia simétrica vacía)."
+      "recap": "Pertenencia: simular AFD. Vaciedad: ningún final alcanzable. Universalidad: $L^c=\\varnothing$. Inclusión: $L_1\\setminus L_2=\\varnothing$. Igualdad: ambas inclusiones (o diferencia simétrica vacía).",
+      "edition": "extended"
     }
   ]
 }
