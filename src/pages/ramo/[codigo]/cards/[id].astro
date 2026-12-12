@@ -1,0 +1,9 @@
+---
+import Sitio from "../../../../layouts/Sitio.astro";
+import KnowledgeExplorer from "../../../../components/cards/KnowledgeExplorer.astro";
+import {ramos,type Ramo} from "../../../../data/catalogo";
+import {chaptersFor,type Chapter,type KnowledgeCard} from "../../../../data/ramos/cards";
+export function getStaticPaths(){return ramos.filter(r=>r.cards).flatMap(ramo=>{const chapters=chaptersFor(ramo.codigo);return chapters.flatMap(ch=>ch.cards.map(card=>({params:{codigo:ramo.codigo,id:card.slug},props:{ramo,chapters,card}})));});}
+const {ramo,chapters,card}=Astro.props as {ramo:Ramo;chapters:Chapter[];card:KnowledgeCard};
+---
+<Sitio title={card.number+" · "+card.title+" | "+ramo.codigo}><KnowledgeExplorer codigo={ramo.codigo} nombre={ramo.nombre} chapters={chapters} card={card}/></Sitio>

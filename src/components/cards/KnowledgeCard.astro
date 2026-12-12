@@ -1,0 +1,39 @@
+---
+import type {KnowledgeCard} from "../../data/ramos/cards";
+import MathContent from "./MathContent.astro";
+import CardLab from "./CardLab.astro";
+import "katex/dist/katex.min.css";
+interface Props {card:KnowledgeCard;source:string}
+const {card,source}=Astro.props;
+const ont=card.ontology;
+const left=["when","cause","which","where"] as const;
+const right=["what","for","why"] as const;
+---
+<article class="kc-card" aria-labelledby="kc-card-title">
+ <div class="kc-card-top"><span class:list={["kc-kind","kc-kind-"+card.color]}>{card.type}</span><span class="kc-number"><span aria-hidden="true" class="kc-band"><i></i><i></i><i></i><i></i><i></i></span><span>{card.number}</span></span></div>
+ <h1 id="kc-card-title">{card.title}</h1><p class="kc-subtitle">{card.section} · {source}</p>
+ <div class="kc-main">
+  <section><h2 class="kc-label kc-who">■ WHO</h2><div class="kc-prose"><MathContent source={ont.who}/></div></section>
+  <section><h2 class="kc-label kc-how">□ HOW</h2><div class="kc-formula kc-prose"><MathContent source={ont.how}/></div></section>
+  <section class="kc-mean-section"><h2 class="kc-label kc-mean">■ MEAN</h2><div class="kc-prose"><MathContent source={ont.mean}/></div></section>
+  <CardLab id={card.id}/>
+ </div>
+ <div class="kc-metadata">
+  {left.map(key=><div class="kc-meta-row"><h2 class:list={["kc-label","kc-"+key]}>☑ {key.toUpperCase()}</h2><div class="kc-prose"><MathContent source={ont[key]}/></div></div>)}
+  {right.map(key=><div class="kc-meta-row kc-meta-right"><div class="kc-prose"><MathContent source={ont[key]}/></div><h2 class:list={["kc-tag","kc-"+key]}>{key.toUpperCase()}</h2></div>)}
+ </div>
+ <footer class="kc-source"><b>FUENTE BASE</b> · Gonzalo Navarro, Teoría de la Computación (2021). <MathContent source={ont.cause}/> · Apunte independiente.</footer>
+</article>
+<section class="kc-recap" aria-label="Recap matemático">
+ <div class="kc-recap-head"><h2>Recap · Resumen del examen</h2><button type="button" data-kc-copy data-recap={card.recap}>Copiar LaTeX</button></div>
+ <div class="kc-prose"><MathContent source={card.recap}/></div><span data-kc-copy-status role="status" class="kc-copy-status"></span>
+</section>
+<script>
+ for(const button of document.querySelectorAll<HTMLButtonElement>("[data-kc-copy]")){
+  button.addEventListener("click",async()=>{
+   const status=button.closest(".kc-recap")?.querySelector<HTMLElement>("[data-kc-copy-status]");
+   try{await navigator.clipboard.writeText(button.dataset.recap??"");if(status)status.textContent="Recap copiado.";}
+   catch{if(status)status.textContent="No se pudo copiar automáticamente. Selecciona el texto y cópialo manualmente.";}
+  });
+ }
+</script>

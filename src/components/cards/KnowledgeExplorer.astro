@@ -1,0 +1,21 @@
+---
+import type {Chapter,KnowledgeCard} from "../../data/ramos/cards";
+import KnowledgeTree from "./KnowledgeTree.astro";
+import KnowledgeCardView from "./KnowledgeCard.astro";
+import {ramoUrl,cardsUrl,inicio} from "../../lib/rutas";
+import "../../styles/pokedex.css";
+interface Props{codigo:string;nombre:string;chapters:Chapter[];card?:KnowledgeCard}
+const {codigo,nombre,chapters,card}=Astro.props;
+const count=chapters.reduce((n,c)=>n+c.cards.length,0);
+const source=chapters.find(ch=>ch.id===card?.chapter)?.source??"Navarro";
+---
+<div class="kc-explorer">
+ <nav class="breadcrumbs kc-breadcrumbs" aria-label="Ruta"><a href={inicio()}>Inicio</a><span>/</span><a href={ramoUrl(codigo)}>{codigo}</a><span>/</span>{card?<><a href={cardsUrl(codigo)}>Cards</a><span>/</span><span aria-current="page">{card.number}</span></>:<span aria-current="page">Cards</span>}</nav>
+ <header class="kc-hero"><p class="kc-kicker">INFOMETARUTA · {codigo}</p><div class="kc-hero-row"><div><h2>Pokédex Turing</h2><p>{nombre} · matemática formal</p></div><span class="kc-hero-count">{count} tarjetas</span></div></header>
+ <div class="kc-layout">
+  <aside class="kc-sidebar"><details class="kc-nav-disclosure" open><summary>Árbol conceptual · {count} tarjetas</summary><KnowledgeTree codigo={codigo} chapters={chapters} selected={card?.slug}/></details></aside>
+  <div class="kc-detail" aria-label="Contenido de tarjeta">
+   {card?<KnowledgeCardView card={card} source={source}/>:<section class="kc-welcome"><p class="kc-kicker">EDICIÓN INTEGRAL</p><h1>Explora la matemática del ramo</h1><p>Abre un capítulo y selecciona una tarjeta. Conservamos la numeración china, los tipos de conocimiento, las fórmulas en LaTeX y los diez tags ontológicos.</p><p>Contenido inicial: apunte integral independiente basado en Navarro (2021). Las pruebas extensas se condensan; los laboratorios son complementarios.</p><div class="kc-guide"><b>WHO</b> Tipos y variables · <b>HOW</b> Núcleo formal · <b>MEAN</b> Justificación y sutilezas</div><p>Utiliza el buscador del árbol para localizar conceptos, fórmulas o referencias.</p></section>}
+  </div>
+ </div>
+</div>

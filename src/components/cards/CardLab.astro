@@ -1,0 +1,48 @@
+---
+interface Props{id:string}
+const {id}=Astro.props;
+const lab=["5","11","13","14","20","22","24","26","28"].includes(id)?"strings":["45","47","48"].includes(id)?"kleene":["59","60","61","62","63","64","65","66"].includes(id)?"dfa":["67","68","69","70","74","75","76","77"].includes(id)?"nfa":null;
+---
+{lab&&<section class="kc-lab" data-kc-lab={lab} aria-label="Ejemplo interactivo">
+ <p class="kc-kicker">EXPERIMENTA · EJEMPLO COMPLEMENTARIO</p>
+ {lab==="strings"&&<><h2>Laboratorio de cadenas</h2><p>Alfabeto: a, b. Vacío = ε.</p><div class="kc-lab-inputs"><label>u <input data-u value="ab" maxlength="24"/></label><label>v <input data-v value="aba" maxlength="24"/></label></div></>}
+ {lab==="kleene"&&<><h2>Potencias y clausura de Kleene</h2><p>Lenguaje L = {"{ab,b}"}. Calcula potencias finitas; L* es la unión de todas ellas.</p><label>Exponente n: <output data-n>2</output><input data-power type="range" min="0" max="4" value="2" step="1"/></label></>}
+ {lab==="dfa"&&<><h2>AFD: cantidad impar de b</h2><p>Inicial 0 (par); final 1 (impar). a conserva el estado; b lo alterna.</p><div class="kc-lab-inputs"><label>Entrada <input data-w value="abba" maxlength="32"/></label></div></>}
+ {lab==="nfa"&&<><h2>AFND: movimiento y clausura-ε</h2><p>Inicial 0, final 3. Transiciones: 0 —ε→ 1; 1 —a→ 1 y 2; 2 —ε→ 3; 2 —b→ 2; 3 —b→ 0.</p><div class="kc-lab-inputs"><label>Entrada <input data-w value="aba" maxlength="24"/></label></div></>}
+ <div class="kc-lab-output" data-output aria-live="polite"></div>
+</section>}
+<script>
+ const fmt=(xs:Iterable<string|number>)=>{const a=[...xs];return a.length?"{"+a.map(x=>x===""?"ε":x).join(", ")+"}":"∅"};
+ const str=(s:string)=>s||"ε";
+ const close=(Q:Set<number>)=>{const S=new Set(Q);for(const q of S){if(q===0)S.add(1);if(q===2)S.add(3)}return S};
+ const edges:[number,string,number][]=[[1,"a",1],[1,"a",2],[2,"b",2],[3,"b",0]];
+ for(const lab of document.querySelectorAll<HTMLElement>("[data-kc-lab]")){
+  const output=lab.querySelector<HTMLElement>("[data-output]");if(!output)continue;
+  const word=(attr:string)=>lab.querySelector<HTMLInputElement>("["+attr+"]")?.value??"";
+  const valid=(...words:string[])=>words.every(w=>/^[ab]*$/.test(w));
+  const line=(label:string,value:string)=>{const row=document.createElement("div");row.className="kc-lab-row";const term=document.createElement("strong");term.textContent=label;const val=document.createElement("span");val.textContent=value;row.append(term,val);output.append(row)};
+  function update(){
+   if(!output)return;output.replaceChildren();
+   if(lab.dataset.kcLab==="strings"){
+    const u=word("data-u"),v=word("data-v");if(!valid(u,v)){line("Entrada inválida","Utiliza solamente a y b.");return;}
+    let j=0;for(const a of v)if(a===u[j])j++;
+    line("|u|, |v|",u.length+", "+v.length);line("u · v",str(u+v));line("uᴿ",str([...u].reverse().join("")));
+    line("u es prefijo de v",v.startsWith(u)?"Sí":"No");line("u es sufijo de v",v.endsWith(u)?"Sí":"No");line("u es subcadena de v",v.includes(u)?"Sí":"No");line("u es subsecuencia de v",j===u.length?"Sí":"No");
+   }else if(lab.dataset.kcLab==="kleene"){
+    const n=Number(word("data-power"));const badge=lab.querySelector<HTMLElement>("[data-n]");if(badge)badge.textContent=String(n);
+    let power=new Set([""]);const union=new Set(power);
+    for(let i=0;i<n;i++){power=new Set([...power].flatMap(w=>["ab","b"].map(z=>w+z)));for(const w of power)union.add(w);}
+    line("L^"+n,fmt(power));line("⋃ (0 ≤ k ≤ "+n+") Lᵏ",fmt(union));line("|L^"+n+"|",String(power.size));
+   }else{
+    const w=word("data-w");if(!valid(w)){line("Entrada inválida","Utiliza solamente a y b.");return;}
+    if(lab.dataset.kcLab==="dfa"){
+     let q=0;line("ε","0 (par)");for(let i=0;i<w.length;i++){if(w[i]==="b")q=1-q;line(w.slice(0,i+1),q+" ("+(q?"impar":"par")+")");}line("Resultado",q?"ACEPTADA":"RECHAZADA");
+    }else{
+     let Q=close(new Set([0]));line("ε · clausura",fmt([...Q].sort()));
+     for(let i=0;i<w.length;i++){const a=w[i];const D=new Set(edges.filter(([q,c])=>Q.has(q)&&c===a).map(e=>e[2]));Q=close(D);line(w.slice(0,i+1),fmt([...D].sort())+" → "+fmt([...Q].sort()));}line("Resultado",Q.has(3)?"ACEPTADA":"RECHAZADA");
+    }
+   }
+  }
+  lab.addEventListener("input",update);update();
+ }
+</script>
