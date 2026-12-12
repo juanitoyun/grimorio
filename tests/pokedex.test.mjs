@@ -41,5 +41,7 @@ test("Capas, paletas y fórmulas de bloque",()=>{
   const view=readFileSync(new URL("../src/components/cards/KnowledgeCard.astro",import.meta.url),"utf8");
   for(const seq of ['"who","where","how","mean"','"cause","which","when"','"what","for","why"'])assert.ok(view.includes(seq));
   assert.ok(view.includes("data-kc-tag")&&view.includes("data-kc-layer"));
+  for(const c of cards)assert.ok(c.edition===undefined||c.edition==="extended",c.id);
+  assert.ok(cards.filter(c=>c.edition==="extended").length>=19);
   for(const c of cards.filter(c=>c.edition==="extended"))assert.ok(mathParts(c.ontology.how).some(p=>p.math&&p.display),c.id);
 });
