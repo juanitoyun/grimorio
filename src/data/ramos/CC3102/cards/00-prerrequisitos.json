@@ -20,7 +20,7 @@
         "cause": "Defs. 1.1–1.6",
         "which": "Prerrequisitos de rigor",
         "where": "Los conjuntos A,B viven en $\\mathcal P(U)$; las parejas ordenadas en $U\\times U$.",
-        "what": "Conjuntos y operaciones",
+        "what": "Infraestructura de pertenencia, igualdad extensional e interacción entre colecciones dentro de un universo.",
         "for": "Probar igualdad por bicondicional o doble inclusión.",
         "why": "La pertenencia determina un conjunto por extensionalidad."
       },
@@ -44,7 +44,7 @@
         "cause": "Defs. 1.7–1.10; Lema 1.1",
         "which": "Prerrequisitos de rigor",
         "where": "Las relaciones binarias sobre A pertenecen a $\\mathcal P(A\\times A)$.",
-        "what": "Relaciones, equivalencias y clausuras",
+        "what": "Conjuntos de pares que expresan vínculos entre objetos y sus composiciones, incluyendo alcanzabilidad.",
         "for": "Traducir alcanzabilidad a existencia de camino finito.",
         "why": "La clausura enumera caminos finitos, incluidos los de longitud cero."
       },
@@ -68,7 +68,7 @@
         "cause": "Defs. 1.11–1.15; Teos. 1.1–1.2; Lema 1.2",
         "which": "Prerrequisitos de rigor",
         "where": "Las funciones totales de A en B forman $B^A$.",
-        "what": "Funciones, inversas y cardinales",
+        "what": "Correspondencias funcionales totales y criterios de recuperación de entradas y comparación de tamaños.",
         "for": "Comparar objetos describibles y objetos semánticos; diagonalizar.",
         "why": "Las inyecciones y biyecciones distinguen cardinalidad de inclusión."
       },
@@ -92,7 +92,7 @@
         "cause": "§1.1; complemento formal",
         "which": "Prerrequisitos de rigor",
         "where": "Los predicados viven sobre naturales o estructuras finitamente generadas.",
-        "what": "Inducción natural y estructural",
+        "what": "Principio deductivo que extiende una propiedad desde los casos base a todos los objetos generados.",
         "for": "Diseñar invariantes y justificar traducciones recursivas.",
         "why": "Toda estructura se obtiene aplicando un número finito de constructores."
       },

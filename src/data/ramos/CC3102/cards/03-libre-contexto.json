@@ -20,7 +20,7 @@
         "cause": "Def. 3.1",
         "which": "Lenguajes libres del contexto",
         "where": "Las formas sentenciales pertenecen a $(V\\cup\\Sigma)^*$. Las palabras terminales pertenecen a $\\Sigma^*$.",
-        "what": "Gramática libre del contexto (GLC)",
+        "what": "Sistema finito de producciones que sustituye no terminales individuales de forma independiente de su contexto.",
         "for": "Diseñar reglas recursivas de generación.",
         "why": "La aplicación no depende del contexto adyacente."
       },
@@ -44,7 +44,7 @@
         "cause": "Defs. 3.2–3.3",
         "which": "Lenguajes libres del contexto",
         "where": "$\\Rightarrow_G$ y $\\Rightarrow_G^*$ son relaciones sobre $(V\\cup\\Sigma)^*$.",
-        "what": "Derivación en uno y varios pasos",
+        "what": "Relaciones de reescritura que describen una o varias aplicaciones de producciones de una GLC.",
         "for": "Construir o refutar derivaciones.",
         "why": "La reescritura conserva los contextos no afectados."
       },
@@ -68,7 +68,7 @@
         "cause": "Defs. 3.4–3.5",
         "which": "Lenguajes libres del contexto",
         "where": "$\\mathcal L$ asigna a cada GLC un elemento de $\\mathcal P(\\Sigma^*)$; $\\mathrm{LC}(\\Sigma)\\subseteq\\mathcal P(\\Sigma^*)$.",
-        "what": "Lenguaje generado y clase LC",
+        "what": "Semántica generativa de una GLC y clase de lenguajes que poseen una descripción de ese tipo.",
         "for": "Demostrar que un lenguaje es LC.",
         "why": "La existencia de derivación define pertenencia."
       },
@@ -92,7 +92,7 @@
         "cause": "Def. 3.6; Lema 3.1",
         "which": "Lenguajes libres del contexto",
         "where": "Cada árbol completo tiene raíz A y rendimiento en $\\Sigma^*$. Para el lenguaje de G se toma A=S.",
-        "what": "Árbol de derivación",
+        "what": "Representación arbórea ordenada de la estructura de una derivación terminal.",
         "for": "Usar inducción estructural y localizar subderivaciones.",
         "why": "Cada nodo interno representa una aplicación de regla."
       },
@@ -116,7 +116,7 @@
         "cause": "Def. 3.7; §3.1",
         "which": "Lenguajes libres del contexto",
         "where": "$\\mathcal T_G(w)$ es un conjunto de objetos sintácticos distintos; $w\\in\\Sigma^*$.",
-        "what": "Ambigüedad y derivaciones canónicas",
+        "what": "Propiedad de una gramática que admite más de un árbol sintáctico para una misma palabra.",
         "for": "Separar sintaxis de la gramática y propiedad del lenguaje.",
         "why": "El árbol distingue estructura, no solo orden de expansión."
       },
@@ -140,7 +140,7 @@
         "cause": "Teo. 3.1; construcción alternativa por AFD",
         "which": "Lenguajes libres del contexto",
         "where": "La construcción produce una GLC sobre el mismo alfabeto terminal.",
-        "what": "REG está incluida en LC",
+        "what": "Inclusión de la clase regular en la libre del contexto mediante una construcción de gramática equivalente.",
         "for": "Transformar memoria finita en gramática lineal derecha.",
         "why": "Un no terminal puede almacenar el estado de un AFD."
       },
@@ -164,7 +164,7 @@
         "cause": "Def. 3.8; Obs. 3.1",
         "which": "Lenguajes libres del contexto",
         "where": "La entrada vive en $\\Sigma^*$, la pila en $\\Gamma^*$; el tope se escribe a la izquierda.",
-        "what": "Autómata de pila (AP)",
+        "what": "Modelo de control finito con memoria de pila no acotada y reglas de sustitución de su tope.",
         "for": "Modelar memoria LIFO de tamaño no acotado.",
         "why": "La disciplina LIFO permite anidamiento y recursión."
       },
@@ -188,7 +188,7 @@
         "cause": "Defs. 3.9–3.11",
         "which": "Lenguajes libres del contexto",
         "where": "$\\mathcal C_M=K\\times\\Sigma^*\\times\\Gamma^*$; $\\vdash_M\\subseteq\\mathcal C_M^2$.",
-        "what": "Configuración y ejecución de AP",
+        "what": "Semántica de configuraciones y pasos de un AP que conserva el resto de entrada y pila.",
         "for": "Especificar precondición y efecto de cada transición.",
         "why": "El fondo de pila queda intacto en cada paso."
       },
@@ -212,7 +212,7 @@
         "cause": "Def. 3.12",
         "which": "Lenguajes libres del contexto",
         "where": "$\\mathcal L(M)\\in\\mathcal P(\\Sigma^*)$.",
-        "what": "Lenguaje aceptado por AP",
+        "what": "Conjunto de palabras con una ejecución finita que agota entrada y pila en un estado final.",
         "for": "Probar aceptación y diseñar invariantes sobre pila.",
         "why": "Las tres condiciones caracterizan una rama aceptante."
       },
@@ -236,7 +236,7 @@
         "cause": "Def. 3.13",
         "which": "Lenguajes libres del contexto",
         "where": "La pila usa alfabeto $V\\cup\\Sigma$. La transformación $ap$ produce un AP sobre Σ.",
-        "what": "Conversión GLC a AP",
+        "what": "Traducción de una GLC a un AP cuya pila contiene los símbolos pendientes por reconocer.",
         "for": "Construir AP de dos estados para cualquier GLC.",
         "why": "La pila conserva la parte de la derivación aún pendiente."
       },
@@ -260,7 +260,7 @@
         "cause": "Teo. 3.2",
         "which": "Lenguajes libres del contexto",
         "where": "Comparamos derivaciones izquierdas y configuraciones del AP durante el estado f.",
-        "what": "Correctitud GLC a AP",
+        "what": "Teorema de igualdad semántica entre una gramática y el autómata de pila construido a partir de ella.",
         "for": "Usar invariante de forma sentencial pendiente.",
         "why": "Expandir y consumir reproduce una derivación más a la izquierda."
       },
@@ -284,7 +284,7 @@
         "cause": "Def. 3.14",
         "which": "Lenguajes libres del contexto",
         "where": "Se introducen estados intermedios exclusivos no finales y se conserva el alfabeto de pila.",
-        "what": "Simplificación de AP",
+        "what": "Transformación que reduce cada extracción de una transición a cero o un símbolo de pila.",
         "for": "Preparar conversión AP a GLC.",
         "why": "Estados exclusivos impiden abandonar la extracción a medias."
       },
@@ -308,7 +308,7 @@
         "cause": "Def. 3.15",
         "which": "Lenguajes libres del contexto",
         "where": "$V=\\{S\\}\\cup\\{[p,A,r]:p,r\\in K,A\\in\\Gamma\\cup\\{\\varepsilon\\}\\}$, con símbolos variables frescos. La meta de $[p,A,r]$ es reconocer una palabra que transforma pila A en pila vacía, de p a r.",
-        "what": "Conversión AP a GLC: objetivos de pila",
+        "what": "Traducción de un AP a una gramática mediante variables que representan objetivos de vaciado de pila.",
         "for": "Enumerar todas las secuencias de estados intermedios finitas.",
         "why": "Los objetivos de pila se componen según el orden LIFO."
       },
@@ -332,7 +332,7 @@
         "cause": "Teos. 3.3–3.4",
         "which": "Lenguajes libres del contexto",
         "where": "Cada variable objetivo denota un subconjunto de $\\Sigma^*$.",
-        "what": "Correctitud AP a GLC y equivalencia LC",
+        "what": "Teorema de equivalencia entre los mecanismos generativo y de reconocimiento de los lenguajes LC.",
         "for": "Elegir entre gramática generativa y reconocedor de pila.",
         "why": "Las primeras visitas a profundidades de pila separan subobjetivos."
       },
@@ -356,7 +356,7 @@
         "cause": "Teo. 3.5; cota conservadora complementaria",
         "which": "Lenguajes libres del contexto",
         "where": "El teorema cuantifica sobre palabras de L y factorizaciones en cinco bloques.",
-        "what": "Bombeo de lenguajes LC",
+        "what": "Condición necesaria de repetitividad anidada que deben satisfacer las palabras suficientemente largas de un LC.",
         "for": "Bombear dos factores simultáneamente con mismo exponente.",
         "why": "Una variable repetida en una rama permite iterar una subderivación."
       },
@@ -380,7 +380,7 @@
         "cause": "§3.6–3.7",
         "which": "Lenguajes libres del contexto",
         "where": "Se niega una propiedad cuantificada de lenguajes LC.",
-        "what": "Ruta de no pertenencia a LC",
+        "what": "Criterio suficiente de no pertenencia a LC obtenido al negar la condición de bombeo.",
         "for": "Refutar LC y demostrar REG $\\subsetneq$ LC con $\\{a^nb^n\\}$.",
         "why": "Hay que romper toda factorización de la ventana bombeable."
       },
@@ -404,7 +404,7 @@
         "cause": "Lemas 3.2–3.4; Obs. 3.2–3.3",
         "which": "Lenguajes libres del contexto",
         "where": "Las operaciones sobre lenguajes viven en $\\mathcal P(\\Sigma^*)$.",
-        "what": "Clausuras y no clausuras de LC",
+        "what": "Clasificación de las operaciones que preservan LC y de aquellas que pueden sacar un lenguaje de la clase.",
         "for": "Usar regular como filtro; no invertir finales de AP.",
         "why": "La pila puede sincronizarse con memoria finita, no con otra pila arbitraria."
       },
@@ -428,7 +428,7 @@
         "cause": "Lema 3.5; complemento riguroso",
         "which": "Lenguajes libres del contexto",
         "where": "Los conjuntos de variables anulables y de pares unitarios son finitos.",
-        "what": "Variables anulables y reglas unitarias",
+        "what": "Transformaciones de gramáticas que eliminan producciones vacías y cadenas de reglas unitarias preservando lenguaje.",
         "for": "Preparar decisión de pertenencia y formas normales.",
         "why": "Anticipar anulaciones y cadenas unitarias elimina pasos improductivos."
       },
@@ -452,7 +452,7 @@
         "cause": "Lemas 3.5–3.6",
         "which": "Lenguajes libres del contexto",
         "where": "Pertenencia y vaciedad son problemas decidibles sobre descripciones finitas de GLC.",
-        "what": "Decidibilidad de pertenencia y vaciedad LC",
+        "what": "Resultados algorítmicos que garantizan decidir pertenencia y vaciedad a partir de una GLC finita.",
         "for": "Decidir pertenencia y existencia de palabra.",
         "why": "Productividad y derivaciones acotadas hacen finita la búsqueda."
       },
@@ -476,7 +476,7 @@
         "cause": "Def. 3.16",
         "which": "Lenguajes libres del contexto",
         "where": "Una forma normal restringe la forma de las producciones, sin cambiar el espacio semántico.",
-        "what": "Forma normal de Chomsky (FNC)",
+        "what": "Forma gramatical equivalente que restringe las producciones a expansión binaria o terminalización.",
         "for": "Simplificar árboles y habilitar programación dinámica.",
         "why": "Los auxiliares descomponen producciones sin cambiar su rendimiento."
       },
@@ -500,7 +500,7 @@
         "cause": "Obs. 3.4",
         "which": "Lenguajes libres del contexto",
         "where": "La tabla $D[i,j]\\subseteq V$ está definida para $1\\le i\\le j\\le n$.",
-        "what": "Algoritmo CYK",
+        "what": "Algoritmo de programación dinámica que registra las variables capaces de derivar intervalos de la entrada.",
         "for": "Resolver parsing por subproblemas de intervalos.",
         "why": "Todo árbol binario divide su rendimiento en dos intervalos."
       },
@@ -524,7 +524,7 @@
         "cause": "Defs. 3.17–3.18",
         "which": "Lenguajes libres del contexto",
         "where": "La determinación se estudia sobre la relación de sucesores de configuraciones.",
-        "what": "AP determinístico y colisiones",
+        "what": "Criterio de incompatibilidad entre reglas de un AP que determina ausencia de colisiones.",
         "for": "Verificar unicidad operacional, no solo igualdad de etiquetas.",
         "why": "Dos prefijos compatibles pueden habilitar dos reglas a la vez."
       },
@@ -548,7 +548,7 @@
         "cause": "Def. 3.19; complemento estándar",
         "which": "Lenguajes libres del contexto",
         "where": "La decisión del parser usa el no terminal esperado y un prefijo de longitud a lo sumo k de la entrada restante.",
-        "what": "Parsing LL(k): top-down",
+        "what": "Familia de métodos de análisis descendente que escoge producciones por anticipación de entrada.",
         "for": "Diseñar parser determinístico descendente.",
         "why": "La información FIRST/FOLLOW permite construir el árbol desde su raíz."
       },
@@ -572,7 +572,7 @@
         "cause": "Defs. 3.20–3.21",
         "which": "Lenguajes libres del contexto",
         "where": "El APLR usa pila sobre $V\\cup\\Sigma$, con tope a la izquierda.",
-        "what": "APLR y parsing LR(k)",
+        "what": "Reconocedor ascendente que consume terminales y contrae lados derechos de producciones sobre una pila.",
         "for": "Distinguir parsing ascendente de LL descendente.",
         "why": "Las reducciones reconstruyen el árbol a partir de los terminales."
       },

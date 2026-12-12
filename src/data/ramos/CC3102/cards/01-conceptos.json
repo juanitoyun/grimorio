@@ -44,7 +44,7 @@
         "cause": "Def. 1.16",
         "which": "Conceptos básicos",
         "where": "Los símbolos son elementos de $\\Sigma$; las cadenas unitarias pertenecen a $\\Sigma^1$.",
-        "what": "Símbolo",
+        "what": "Unidad elemental de un alfabeto, independiente del modo en que se escriba.",
         "for": "Distinguir elemento y secuencia.",
         "why": "La pertenencia al alfabeto fija la unidad de lectura."
       },
@@ -68,7 +68,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "El renombramiento extendido tiene dominio $\\Sigma^*$ y codominio $\\Gamma^*$.",
-        "what": "Nombres de símbolos",
+        "what": "Convención de identidad de símbolos que permite cambiar sus etiquetas conservando la estructura de palabras.",
         "for": "Cambiar representaciones sin cambiar estructura.",
         "why": "La biyección preserva estructura sin imponer significado."
       },
@@ -92,7 +92,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Los símbolos de $\\Sigma$ y sus representaciones en $\\Gamma^*$ pertenecen a niveles distintos.",
-        "what": "Símbolos y escritura",
+        "what": "Distinción entre un símbolo abstracto y la secuencia tipográfica utilizada para representarlo.",
         "for": "Evitar ambigüedad entre etiquetas y cadenas.",
         "why": "La codificación externa no cambia el tipo del objeto."
       },
@@ -140,7 +140,7 @@
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
         "where": "$\\varepsilon\\in\\Sigma^0\\subseteq\\Sigma^*$.",
-        "what": "Cadena vacía",
+        "what": "Única secuencia finita sin posiciones ni símbolos.",
         "for": "Tratar casos base, cero consumo y neutralidad.",
         "why": "La ausencia de posiciones no equivale a ausencia de cadenas."
       },
@@ -164,7 +164,7 @@
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
         "where": "$\\Sigma^m$ es el conjunto de funciones $[m]\\to\\Sigma$; $\\Sigma^m\\subseteq\\Sigma^*$.",
-        "what": "Potencia de un alfabeto",
+        "what": "Conjunto de todas las secuencias de una longitud natural determinada.",
         "for": "Contar cadenas de longitud fija.",
         "why": "El principio multiplicativo cuenta elecciones independientes."
       },
@@ -188,7 +188,7 @@
         "cause": "Def. 1.18",
         "which": "Conceptos básicos",
         "where": "La notación representa un elemento de $\\Sigma^n$.",
-        "what": "Yuxtaposición",
+        "what": "Convención que representa una tupla ordenada de símbolos mediante su escritura consecutiva.",
         "for": "Abreviar las cadenas.",
         "why": "La convención elimina notación redundante."
       },
@@ -212,7 +212,7 @@
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
         "where": "$\\Sigma^*$ es la unión disjunta de todas las capas finitas; $\\Sigma^n\\subseteq\\Sigma^*$.",
-        "what": "Estrella de un alfabeto",
+        "what": "Universo de todas las secuencias finitas sobre un alfabeto fijo.",
         "for": "Fijar el universo de lenguajes.",
         "why": "La unión por longitudes agota las cadenas."
       },
@@ -236,7 +236,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\Sigma^+\\subsetneq\\Sigma^*$.",
-        "what": "Cadenas no vacías",
+        "what": "Subuniverso de palabras con longitud estrictamente positiva.",
         "for": "Excluir el caso vacío.",
         "why": "La cadena vacía es la única de longitud cero."
       },
@@ -260,7 +260,7 @@
         "cause": "Def. 1.17",
         "which": "Conceptos básicos",
         "where": "$|-|:\\Sigma^*\\to\\mathbb N$.",
-        "what": "Longitud",
+        "what": "Función que asigna a cada cadena el número de posiciones que contiene.",
         "for": "Medir consumo, inducción y complejidad.",
         "why": "La medida es independiente de la representación gráfica."
       },
@@ -284,7 +284,7 @@
         "cause": "Obs. 1.5",
         "which": "Conceptos básicos",
         "where": "$a\\in\\Sigma$ y $(a)\\in\\Sigma^1$.",
-        "what": "Símbolo frente a cadena unitaria",
+        "what": "Identificación convencional de un símbolo con la secuencia que tiene exactamente ese elemento.",
         "for": "Usar símbolos en operaciones sobre cadenas.",
         "why": "Una identificación biyectiva justifica la abreviación."
       },
@@ -332,7 +332,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "La longitud es una función hacia $(\\mathbb N,+,0)$.",
-        "what": "Aditividad de longitud",
+        "what": "Ley que convierte concatenación de palabras en suma de sus longitudes.",
         "for": "Acotar consumos y tamaños.",
         "why": "Los dos intervalos de posiciones son disjuntos."
       },
@@ -356,7 +356,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "La concatenación es una operación binaria total sobre $\\Sigma^*$.",
-        "what": "Asociatividad de concatenación",
+        "what": "Ley que garantiza independencia respecto del agrupamiento de concatenaciones, sin alterar el orden.",
         "for": "Omitir paréntesis en productos.",
         "why": "La secuencia resultante no depende de la agrupación."
       },
@@ -380,7 +380,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\varepsilon\\in\\Sigma^*$ es el neutro de la concatenación.",
-        "what": "Elemento neutro",
+        "what": "Identidad bilateral de la concatenación de cadenas, única en su monoide.",
         "for": "Interpretar caminos de cero pasos.",
         "why": "No se incorporan posiciones nuevas."
       },
@@ -428,7 +428,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Para cada x, la función potencia tiene tipo $\\mathbb N\\to\\Sigma^*$.",
-        "what": "Potencia de una cadena",
+        "what": "Iteración finita de un mismo factor en el monoide de palabras.",
         "for": "Describir repeticiones.",
         "why": "El caso cero exige el neutro de concatenación."
       },
@@ -452,7 +452,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Potencias y productos se calculan en el monoide $(\\Sigma^*,\\circ,\\varepsilon)$.",
-        "what": "Leyes de potencias",
+        "what": "Identidades que gobiernan la composición, repetición y longitud de las potencias de una palabra.",
         "for": "Manipular repeticiones en bombeo.",
         "why": "La asociatividad permite contar las copias."
       },
@@ -476,7 +476,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$(-)^R:\\Sigma^*\\to\\Sigma^*$ conserva cada capa $\\Sigma^n$.",
-        "what": "Reversa de cadena",
+        "what": "Transformación que invierte el orden de las posiciones de una secuencia.",
         "for": "Invertir orden de lectura.",
         "why": "Invertir dos veces recupera el orden inicial."
       },
@@ -500,7 +500,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "La reversa es una biyección de $\\Sigma^*$ que invierte el orden de los productos.",
-        "what": "Leyes de reversa",
+        "what": "Identidades que caracterizan la reversa como transformación involutiva que invierte productos.",
         "for": "Transformar prefijos en sufijos.",
         "why": "El último factor pasa a ser el primero."
       },
@@ -524,7 +524,7 @@
         "cause": "Def. 1.19",
         "which": "Conceptos básicos",
         "where": "$\\preceq_p\\subseteq\\Sigma^*\\times\\Sigma^*$ es una relación binaria.",
-        "what": "Prefijo",
+        "what": "Relación de orden que compara una palabra con los bloques iniciales de otra.",
         "for": "Verificar transiciones aplicables.",
         "why": "La cancelación fija el resto pendiente."
       },
@@ -548,7 +548,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\prec_p$ es la parte estricta del orden de prefijos.",
-        "what": "Prefijo propio",
+        "what": "Relación de prefijo que excluye la igualdad de las palabras.",
         "for": "Distinguir avances estrictos.",
         "why": "El resto no vacío garantiza progreso."
       },
@@ -572,7 +572,7 @@
         "cause": "Def. 1.19",
         "which": "Conceptos básicos",
         "where": "$\\preceq_s\\subseteq\\Sigma^*\\times\\Sigma^*$ es la relación de sufijo.",
-        "what": "Sufijo",
+        "what": "Relación de orden que compara una palabra con los bloques finales de otra.",
         "for": "Representar entrada pendiente.",
         "why": "Cada longitud fija una única frontera de lectura."
       },
@@ -596,7 +596,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\prec_s$ es la parte estricta de dicho orden parcial.",
-        "what": "Sufijo propio",
+        "what": "Relación de sufijo que exige eliminar una parte inicial no vacía.",
         "for": "Controlar terminación por consumo.",
         "why": "La longitud disminuye estrictamente."
       },
@@ -620,7 +620,7 @@
         "cause": "Def. 1.19",
         "which": "Conceptos básicos",
         "where": "La relación de subcadena es un subconjunto de $\\Sigma^*\\times\\Sigma^*$.",
-        "what": "Subcadena",
+        "what": "Relación de aparición contigua de una palabra dentro de otra.",
         "for": "Detectar ocurrencias de patrones.",
         "why": "La factorización separa contexto izquierdo y derecho."
       },
@@ -644,7 +644,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Parte estricta del orden parcial de subcadenas.",
-        "what": "Subcadena propia",
+        "what": "Aparición contigua que no ocupa la totalidad de la palabra que la contiene.",
         "for": "Razonar sobre factores más cortos.",
         "why": "Alguno de los contextos debe ser no vacío."
       },
@@ -668,7 +668,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Una subsecuencia viene dada por una inyección estrictamente creciente $[m]\\to[n]$.",
-        "what": "Subsecuencia",
+        "what": "Relación de aparición mediante selección ordenada, sin exigir contigüidad.",
         "for": "Eliminar símbolos preservando orden.",
         "why": "Los índices crecientes preservan orden, no contigüidad."
       },
@@ -716,7 +716,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\mathcal P(\\Sigma^*)$ contiene lenguajes; $\\mathcal P(\\mathcal P(\\Sigma^*))$ contiene clases de lenguajes.",
-        "what": "Universo de lenguajes",
+        "what": "Espacio conjuntista de todos los lenguajes posibles sobre un mismo alfabeto.",
         "for": "Comparar capacidades expresivas.",
         "why": "El conjunto potencia eleva un nivel de abstracción."
       },
@@ -740,7 +740,7 @@
         "cause": "Obs. 1.6",
         "which": "Conceptos básicos",
         "where": "$\\Sigma^*=\\bigcup_{n\\in\\mathbb N}\\Sigma^n$.",
-        "what": "Numerabilidad de cadenas",
+        "what": "Resultado cardinal que permite enumerar sin repeticiones todas las palabras finitas.",
         "for": "Enumerar entradas y descripciones.",
         "why": "El orden por longitud da una enumeración exhaustiva."
       },
@@ -764,7 +764,7 @@
         "cause": "Obs. 1.6; Teo. 1.2",
         "which": "Conceptos básicos",
         "where": "Los lenguajes pertenecen a $\\mathcal P(\\Sigma^*)$.",
-        "what": "No numerabilidad de lenguajes",
+        "what": "Separación cardinal entre el universo de palabras y el de sus posibles subconjuntos.",
         "for": "Demostrar límites de la descripción finita.",
         "why": "La diagonal contradice cualquier enumeración completa."
       },
@@ -812,7 +812,7 @@
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
         "where": "$AB\\in\\mathcal P(\\Sigma^*)$.",
-        "what": "Yuxtaposición de lenguajes",
+        "what": "Abreviatura del producto de lenguajes inducido por concatenación de palabras.",
         "for": "Abreviar fórmulas de concatenación.",
         "why": "El resultado sigue siendo conjunto de cadenas."
       },
@@ -836,7 +836,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "La concatenación es una operación binaria en $\\mathcal P(\\Sigma^*)$.",
-        "what": "Asociatividad de lenguajes",
+        "what": "Independencia del agrupamiento de productos de lenguajes, heredada de las cadenas.",
         "for": "Agrupar factores libremente.",
         "why": "La asociatividad de cadenas se eleva a conjuntos."
       },
@@ -860,7 +860,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "El neutro en $\\mathcal P(\\Sigma^*)$ es un lenguaje unitario.",
-        "what": "Neutro de concatenación de lenguajes",
+        "what": "Identidad bilateral de la concatenación al nivel de conjuntos de palabras.",
         "for": "Tratar potencia cero.",
         "why": "La neutralidad vale para cada elemento."
       },
@@ -884,7 +884,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\varnothing\\in\\mathcal P(\\Sigma^*)$ es absorbente del producto.",
-        "what": "Absorbente de concatenación",
+        "what": "Ley que convierte en vacío todo producto con un factor sin elementos.",
         "for": "Detectar productos vacíos.",
         "why": "No existe testigo de concatenación."
       },
@@ -908,7 +908,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "La pregunta es si el monoide de lenguajes es conmutativo.",
-        "what": "No conmutatividad",
+        "what": "Caracterización de los alfabetos sobre los cuales es posible permutar cualquier par de factores de lenguajes.",
         "for": "No permutar factores sin justificación.",
         "why": "Con dos símbolos el orden puede cambiar la palabra."
       },
@@ -932,7 +932,7 @@
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
         "where": "$\\cup:\\mathcal P(\\Sigma^*)^2\\to\\mathcal P(\\Sigma^*)$.",
-        "what": "Clausura bajo unión",
+        "what": "Clausura conjuntista que reúne palabras admitidas por al menos una condición.",
         "for": "Combinar alternativas.",
         "why": "La unión no requiere satisfacer todas las condiciones."
       },
@@ -956,7 +956,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\cap:\\mathcal P(\\Sigma^*)^2\\to\\mathcal P(\\Sigma^*)$.",
-        "what": "Clausura bajo intersección",
+        "what": "Clausura conjuntista que conserva exactamente las palabras compartidas por las condiciones.",
         "for": "Combinar restricciones simultáneas.",
         "why": "La intersección exige todas las condiciones."
       },
@@ -980,7 +980,7 @@
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
         "where": "$(-)^c:\\mathcal P(\\Sigma^*)\\to\\mathcal P(\\Sigma^*)$.",
-        "what": "Complemento de lenguaje",
+        "what": "Operación que selecciona las palabras excluidas de un lenguaje dentro de un universo fijo.",
         "for": "Negar pertenencia.",
         "why": "La negación necesita un universo ambiente."
       },
@@ -1004,7 +1004,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$\\setminus:\\mathcal P(\\Sigma^*)^2\\to\\mathcal P(\\Sigma^*)$.",
-        "what": "Diferencia de lenguajes",
+        "what": "Operación asimétrica de exclusión de elementos de un lenguaje respecto de otro.",
         "for": "Reducir inclusión y equivalencia a vaciedad.",
         "why": "La diferencia equivale a conjunción con negación."
       },
@@ -1028,7 +1028,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Los productos y operaciones de conjunto actúan en $\\mathcal P(\\Sigma^*)$.",
-        "what": "Distributividad de concatenación",
+        "what": "Leyes que relacionan concatenación con uniones e intersecciones, distinguiendo igualdades de inclusiones.",
         "for": "Distribuir uniones; justificar intersección con cautela.",
         "why": "La existencia distribuye sobre disyunción; para conjunción se requiere un testigo común."
       },
@@ -1052,7 +1052,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "El orden de inclusión vive en $\\mathcal P(\\Sigma^*)$.",
-        "what": "Monotonía y cancelación de lenguajes",
+        "what": "Preservación del orden de inclusión por concatenación y condiciones suficientes para reflejarlo.",
         "for": "Probar inclusiones sin asumir cancelación arbitraria.",
         "why": "Una factorización única permite recuperar el factor variable."
       },
@@ -1076,7 +1076,7 @@
         "cause": "Def. 1.21",
         "which": "Conceptos básicos",
         "where": "La potencia es una función $\\mathbb N\\to\\mathcal P(\\Sigma^*)$ para cada L.",
-        "what": "Potencia de un lenguaje",
+        "what": "Producto finito de un lenguaje consigo mismo, con la identidad como potencia cero.",
         "for": "Expresar número de bloques.",
         "why": "La potencia cero representa la concatenación sin factores."
       },
@@ -1100,7 +1100,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Las potencias se calculan en el monoide de lenguajes.",
-        "what": "Leyes de potencias de lenguajes",
+        "what": "Leyes algebraicas de las potencias de conjuntos de palabras, incluida su monotonía condicionada.",
         "for": "Agrupar y acotar bloques.",
         "why": "La cantidad de bloques se combina por suma o producto."
       },
@@ -1148,7 +1148,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "$(-)^+:\\mathcal P(\\Sigma^*)\\to\\mathcal P(\\Sigma^*)$.",
-        "what": "Clausura positiva",
+        "what": "Cierre de un lenguaje por concatenaciones de uno o más factores.",
         "for": "Describir una o más repeticiones.",
         "why": "Un bloque puede ser vacío aunque su cantidad sea positiva."
       },
@@ -1172,7 +1172,7 @@
         "cause": "Complemento §1.4",
         "which": "Conceptos básicos",
         "where": "Los operadores estrella y positiva son operadores de clausura sobre el orden de inclusión.",
-        "what": "Operadores de clausura",
+        "what": "Caracterización de la estrella y la positiva como operadores extensivos, monótonos e idempotentes.",
         "for": "Probar igualdades mediante generadores.",
         "why": "Los generadores y el cierre determinan el menor conjunto cerrado."
       },
@@ -1196,7 +1196,7 @@
         "cause": "§1.5",
         "which": "Conceptos básicos",
         "where": "$\\mathrm{sem}:D\\to\\mathcal P(\\Sigma^*)$ es una función semántica total.",
-        "what": "Especificación finita de lenguajes",
+        "what": "Modelo abstracto de descripción finita de lenguajes mediante una asignación semántica fijada.",
         "for": "Distinguir sintaxis, semántica y computabilidad.",
         "why": "Hay más lenguajes que descripciones posibles."
       },
@@ -1220,7 +1220,7 @@
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
         "where": "Los predicados pertenecen a $\\mathbb B^X$; sus extensiones pertenecen a $\\mathcal P(X)$.",
-        "what": "Predicado semántico",
+        "what": "Función booleana total cuyo conjunto de casos verdaderos determina una extensión conjuntista.",
         "for": "Formalizar condiciones como conjuntos.",
         "why": "La preimagen del uno convierte verdad en pertenencia."
       },
@@ -1244,7 +1244,7 @@
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
         "where": "Las descripciones viven en D y los significados en X.",
-        "what": "Sistema sintáctico y semántico",
+        "what": "Sistema que separa descripciones válidas de los objetos que estas denotan.",
         "for": "Definir modelos descriptivos sin información oculta.",
         "why": "El significado no se deduce de la sintaxis sin semántica."
       },
@@ -1268,7 +1268,7 @@
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
         "where": "$\\mathcal C_i=\\mathrm{sem}_i(D_i)\\subseteq X$.",
-        "what": "Definibilidad y capacidad expresiva",
+        "what": "Comparación de sistemas de descripción mediante inclusión de sus imágenes semánticas.",
         "for": "Probar equivalencia expresiva.",
         "why": "La traducción preserva valores, no necesariamente costo ni efectividad."
       },
@@ -1292,7 +1292,7 @@
         "cause": "§1.5; complemento",
         "which": "Conceptos básicos",
         "where": "$V=e(X)\\subseteq\\Sigma^*$ son los códigos válidos; $L_P\\subseteq V$.",
-        "what": "Problema de decisión como lenguaje",
+        "what": "Representación de una pregunta binaria sobre instancias como pertenencia a un lenguaje de códigos.",
         "for": "Convertir problemas en pertenencia.",
         "why": "El código transporta el predicado a pertenencia."
       },
@@ -1316,7 +1316,7 @@
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
         "where": "La decodificación tiene tipo $d:V\\to X$.",
-        "what": "Codificación y decodificación",
+        "what": "Representación inyectiva de objetos mediante cadenas y recuperación unívoca desde códigos válidos.",
         "for": "Transportar instancias y operaciones.",
         "why": "Una inversa izquierda existe exactamente si no se pierde identidad."
       },
@@ -1340,7 +1340,7 @@
         "cause": "Complemento §1.5",
         "which": "Conceptos básicos",
         "where": "Las fibras de e son conjuntos de instancias con el mismo código.",
-        "what": "Transporte de predicados",
+        "what": "Caracterización de cuándo una representación preserva un predicado aun identificando instancias.",
         "for": "Preparar reducciones $A=f^{-1}(B)$.",
         "why": "La respuesta debe ser constante en cada fibra."
       },
@@ -1364,7 +1364,7 @@
         "cause": "Teos. 1.3–1.4",
         "which": "Conceptos básicos",
         "where": "Cada programa de $D_d$ determina un lenguaje $L_p\\subseteq\\Sigma^*$; la clase decidida es la imagen de esta asignación.",
-        "what": "Existencia de problemas no decidibles",
+        "what": "Resultado cardinal de existencia de lenguajes que no pueden decidirse mediante descripciones finitas de programas.",
         "for": "Establecer existencia de límites algorítmicos.",
         "why": "La numerabilidad impide cubrir todos los predicados sobre cadenas."
       },

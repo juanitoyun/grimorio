@@ -20,7 +20,7 @@
         "cause": "Defs. 6.1–6.3; Lema 6.1; Obs. 6.1",
         "which": "Complejidad computacional",
         "where": "$t_M:\\Sigma_0^*\\to\\mathbb N$ mide pasos por entrada y $T_M:\\mathbb N\\to\\mathbb N$ mide el peor caso.",
-        "what": "Tiempo de cómputo y peor caso",
+        "what": "Medida discreta del costo temporal de un algoritmo, por entrada y en el peor caso por longitud.",
         "for": "Medir recursos respecto de longitud del código, no valor numérico.",
         "why": "El máximo por longitud representa el peor caso."
       },
@@ -44,7 +44,7 @@
         "cause": "Def. 6.4; complemento",
         "which": "Complejidad computacional",
         "where": "Las notaciones asintóticas son clases de funciones no negativas.",
-        "what": "Notación asintótica",
+        "what": "Relaciones de crecimiento eventual que clasifican funciones mediante cotas superiores e inferiores.",
         "for": "Comparar costos y justificar reducciones eficientes.",
         "why": "Las constantes no cambian las clases asintóticas."
       },
@@ -68,7 +68,7 @@
         "cause": "Lemas 6.2–6.3; §6.2; el comentario de costo por bits es complementario.",
         "which": "Complejidad computacional",
         "where": "Se comparan simulaciones que preservan la función o decisión, no el número exacto de pasos.",
-        "what": "Simulación y robustez polinomial",
+        "what": "Resultados de simulación que justifican la estabilidad de las clases de tiempo polinomial entre modelos razonables.",
         "for": "Abstraer diferencias polinomiales entre modelos determinísticos.",
         "why": "La representación ocupada crece a lo sumo con el trabajo realizado."
       },
@@ -92,7 +92,7 @@
         "cause": "Def. 6.5; Lema 6.4",
         "which": "Complejidad computacional",
         "where": "El árbol de cómputo se restringe a niveles de profundidad a lo sumo T(|w|).",
-        "what": "Tiempo no determinístico",
+        "what": "Medida temporal basada en la existencia de una ejecución aceptante de longitud acotada.",
         "for": "Distinguir tiempo de rama aceptante y costo determinístico de buscarla.",
         "why": "La profundidad acotada hace finito el árbol de elecciones."
       },
@@ -116,7 +116,7 @@
         "cause": "Def. 6.6; complemento",
         "which": "Complejidad computacional",
         "where": "P y NP son clases de lenguajes, no conjuntos de algoritmos.",
-        "what": "Clases P y NP",
+        "what": "Clases de problemas decidibles por procedimientos polinomiales determinísticos o no determinísticos.",
         "for": "Probar pertenencia a NP mediante certificado de tamaño polinomial.",
         "why": "Una rama corta equivale a un certificado corto verificable."
       },
@@ -140,7 +140,7 @@
         "cause": "Def. 6.7; Lemas 6.5–6.6",
         "which": "Complejidad computacional",
         "where": "Una reducción polinomial es una función total entre universos de entradas.",
-        "what": "Reducción polinomial",
+        "what": "Transformación que preserva respuestas de decisión y tiene costo de cálculo polinomial.",
         "for": "Construir instancia equivalente con tamaño y tiempo polinomiales.",
         "why": "La composición y la longitud de salida siguen acotadas polinomialmente."
       },
@@ -164,7 +164,7 @@
         "cause": "Def. 6.8; Lemas 6.7–6.8; §6.6",
         "which": "Complejidad computacional",
         "where": "La dureza y completitud se refieren a $\\le_p$ y a clases de lenguajes.",
-        "what": "NP-hard y NP-completo",
+        "what": "Conceptos de dificultad universal para NP y de pertenencia simultánea a esa clase.",
         "for": "Prueba en dos partes: certificado + reducción desde NP-completo.",
         "why": "La transitividad transfiere dureza desde toda NP."
       },
@@ -188,7 +188,7 @@
         "cause": "Def. 6.9; Obs. 6.6",
         "which": "Complejidad computacional",
         "where": "Las fórmulas son cadenas de una sintaxis codificada; sus valuaciones son funciones booleanas finitas.",
-        "what": "SAT y fórmulas proposicionales",
+        "what": "Problema de existencia de una asignación booleana que hace verdadera una fórmula proposicional.",
         "for": "Codificar restricciones combinatorias como fórmula.",
         "why": "Una asignación fija permite evaluar toda fórmula."
       },
@@ -212,7 +212,7 @@
         "cause": "Teo. 6.1",
         "which": "Complejidad computacional",
         "where": "La fórmula codifica un tableau de T+1 configuraciones, con un número polinomial de celdas representadas.",
-        "what": "Cook–Levin: SAT es NP-completo",
+        "what": "Teorema que representa cómputos aceptantes polinomiales mediante fórmulas satisfacibles de tamaño polinomial.",
         "for": "Establecer primer NP-completo por reducción universal desde NP.",
         "why": "Un historial de cómputo de tamaño polinomial puede describirse por restricciones locales."
       },
@@ -236,7 +236,7 @@
         "cause": "Defs. 6.10–6.11; Lema 6.9; complemento",
         "which": "Complejidad computacional",
         "where": "SAT-FNC y 3-SAT son restricciones sintácticas de SAT, sobre codificaciones de fórmulas.",
-        "what": "FNC proposicional y 3-SAT",
+        "what": "Restricciones sintácticas de satisfacibilidad mediante conjunciones de cláusulas y cláusulas de tamaño acotado.",
         "for": "Mantener tamaño polinomial, distinguir equivalencia de equisatisfacibilidad.",
         "why": "Variables auxiliares representan valores de subfórmulas."
       },
@@ -260,7 +260,7 @@
         "cause": "Teo. 6.2",
         "which": "Complejidad computacional",
         "where": "La transformación agrega variables y preserva existencia de una asignación satisfactoria.",
-        "what": "3-SAT es NP-completo",
+        "what": "Teorema de completitud de satisfacibilidad restringida a cláusulas de hasta tres literales.",
         "for": "Reducir SAT-FNC a cláusulas cortas.",
         "why": "La cadena de variables auxiliares transmite la obligación de satisfacer algún literal."
       },
@@ -284,7 +284,7 @@
         "cause": "Def. 6.12; Teo. 6.3",
         "which": "Complejidad computacional",
         "where": "CLIQUE es un lenguaje de pares codificados (grafo, umbral).",
-        "what": "CLIQUE es NP-completo",
+        "what": "Problema NP-completo de existencia de un subconjunto de vértices mutuamente adyacentes.",
         "for": "Traducir consistencia lógica a compatibilidad de vértices.",
         "why": "Las aristas garantizan compatibilidad entre elecciones de cláusulas distintas."
       },
@@ -308,7 +308,7 @@
         "cause": "Def. 6.13; Teo. 6.4",
         "which": "Complejidad computacional",
         "where": "VC y CLIQUE son problemas de decisión sobre grafos con umbral.",
-        "what": "Vertex cover (VC) es NP-completo",
+        "what": "Problema NP-completo de existencia de un conjunto pequeño de vértices que toca todas las aristas.",
         "for": "Usar complemento de grafo y complemento de conjunto.",
         "why": "Cubrir aristas equivale a que los vértices restantes sean independientes."
       },
@@ -332,7 +332,7 @@
         "cause": "Def. 6.14; Teo. 6.5",
         "which": "Complejidad computacional",
         "where": "SC pide seleccionar una subfamilia por índices.",
-        "what": "Set cover (SC) es NP-completo",
+        "what": "Problema NP-completo de cubrir un universo finito mediante una subfamilia de tamaño acotado.",
         "for": "Transformar cobertura de aristas en cobertura de elementos.",
         "why": "Incidencia entre vértices y aristas se traduce a pertenencia a conjuntos."
       },
@@ -356,7 +356,7 @@
         "cause": "Def. 6.15; Teo. 6.6; esquema de prueba, dispositivo detallado en p. 156.",
         "which": "Complejidad computacional",
         "where": "HC es un lenguaje de grafos dirigidos codificados.",
-        "what": "Circuito hamiltoniano (HC)",
+        "what": "Problema NP-completo de existencia de un ciclo dirigido que visita exactamente una vez cada vértice.",
         "for": "Transferir cobertura de vértices a recorrido de todos los nodos.",
         "why": "Los gadgets de incidencia fuerzan cubrir cada arista desde una lista seleccionada."
       },
@@ -380,7 +380,7 @@
         "cause": "Def. 6.16; Teo. 6.7",
         "which": "Complejidad computacional",
         "where": "Un coloreo es una función de V a un conjunto finito de colores.",
-        "what": "Coloreo de grafos (COLOR)",
+        "what": "Problema NP-completo de asignar colores a vértices sin coincidencias entre adyacentes, con umbral en la entrada.",
         "for": "Modelar incompatibilidades; distinguir color fijo de color general.",
         "why": "El color gris representa falso y las cláusulas exigen alguna alternativa no gris."
       },
@@ -404,7 +404,7 @@
         "cause": "Def. 6.17; Teo. 6.8 (reducción equivalente)",
         "which": "Complejidad computacional",
         "where": "EC selecciona conjuntos por índices y exige multiplicidad de cobertura exactamente uno.",
-        "what": "Exact cover (EC) es NP-completo",
+        "what": "Problema NP-completo de seleccionar conjuntos que cubran cada elemento exactamente una vez.",
         "for": "Transformar restricciones de incompatibilidad en disjunción exacta.",
         "why": "La disjunción de conjuntos impide elegir colores incompatibles."
       },
@@ -428,7 +428,7 @@
         "cause": "Def. 6.18; Teo. 6.9; complemento",
         "which": "Complejidad computacional",
         "where": "La mochila exacta estudiada aquí es el problema de suma de subconjuntos, no la versión de optimización con pesos y beneficios.",
-        "what": "Mochila exacta (KNAPSACK)",
+        "what": "Problema NP-completo de seleccionar índices de números cuya suma coincide con una meta binaria.",
         "for": "Codificar restricciones independientes en dígitos sin acarreo.",
         "why": "Una base suficientemente grande evita acarreos entre restricciones."
       },
@@ -452,7 +452,7 @@
         "cause": "Def. 6.19; §6.6",
         "which": "Complejidad computacional",
         "where": "coNP es la clase de complementos de lenguajes NP sobre el universo fijado.",
-        "what": "coNP y clases complementarias",
+        "what": "Clase de lenguajes cuyos complementos admiten certificados positivos de longitud polinomial.",
         "for": "Distinguir certificado de sí y certificado de no.",
         "why": "El complemento intercambia instancias positivas y negativas."
       },
@@ -476,7 +476,7 @@
         "cause": "Defs. 6.20–6.21; §6.6",
         "which": "Complejidad computacional",
         "where": "DSPACE y PSPACE clasifican lenguajes por memoria de trabajo; se fija una convención de contabilidad compatible con Navarro.",
-        "what": "PSPACE y completitud espacial",
+        "what": "Clase de decisión con memoria polinomial y noción de máxima dificultad dentro de dicha clase.",
         "for": "Separar tiempo y espacio; no asumir inclusiones propias no demostradas.",
         "why": "La reutilización de espacio permite búsquedas de duración exponencial."
       },
@@ -500,7 +500,7 @@
         "cause": "Teo. 6.10",
         "which": "Complejidad computacional",
         "where": "El problema de universalidad tiene como instancias descripciones, no las palabras del lenguaje denotado.",
-        "what": "Complejidad de universalidad de ER",
+        "what": "Resultado de complejidad de universalidad que depende de la potencia descriptiva de la sintaxis de las ER.",
         "for": "Distinguir decidibilidad, expresividad y complejidad de representación.",
         "why": "La representación más sucinta puede encarecer exponencialmente la decisión."
       },
@@ -524,7 +524,7 @@
         "cause": "Teos. 6.11–6.12; precisión complementaria",
         "which": "Complejidad computacional",
         "where": "Se comparan clases de lenguajes decidibles por MTD con distintas cotas asintóticas.",
-        "what": "Jerarquías de tiempo y espacio",
+        "what": "Teoremas de separación que muestran incremento de capacidad al ampliar suficientemente los recursos disponibles.",
         "for": "Usar jerarquías solo con hipótesis correctas de recurso.",
         "why": "La diagonalización acotada simula y contradice máquinas de menor recurso."
       },
@@ -548,7 +548,7 @@
         "cause": "§2–6; síntesis complementaria",
         "which": "Complejidad computacional",
         "where": "Todas las clases se interpretan como subconjuntos de $\\mathcal P(\\Sigma^*)$.",
-        "what": "Panorama final de clases y rutas",
+        "what": "Mapa de inclusiones, equivalencias y separaciones entre clases descriptivas y clases de recursos.",
         "for": "Navegar el ramo mediante InfoMetaRuta.",
         "why": "Las inclusiones y equivalencias distinguen capacidad de descripción, cálculo y recursos."
       },

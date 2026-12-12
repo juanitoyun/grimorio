@@ -116,7 +116,7 @@
         "cause": "Complemento §2.1",
         "which": "Lenguajes regulares",
         "where": "$\\sim$ es una equivalencia sobre las ER y su cociente se identifica con $\\mathrm{REG}(\\Sigma)$.",
-        "what": "Equivalencias algebraicas de ER",
+        "what": "Equivalencia semántica de expresiones regulares y leyes de sustitución que la preservan.",
         "for": "Simplificar expresiones preservando semántica.",
         "why": "La igualdad semántica es congruencia composicional."
       },
@@ -140,7 +140,7 @@
         "cause": "Ejemplos §2.1; complemento",
         "which": "Lenguajes regulares",
         "where": "Las expresiones construidas están en $\\mathrm{ER}(\\Sigma)$; sus lenguajes en REG.",
-        "what": "Patrones de ER",
+        "what": "Familia de construcciones regulares para restricciones básicas de posición, longitud y conteo.",
         "for": "Traducir restricciones a bloques, controlar fronteras y solapamiento.",
         "why": "Factorizar una palabra convierte restricciones en operaciones regulares."
       },
@@ -188,7 +188,7 @@
         "cause": "Def. 2.5",
         "which": "Lenguajes regulares",
         "where": "$\\mathcal C_M=K\\times\\Sigma^*$.",
-        "what": "Configuración de un AFD",
+        "what": "Descripción completa del estado de control y de la entrada que queda por consumir en un AFD.",
         "for": "Separar estructura estática y situación dinámica.",
         "why": "Estado y entrada pendiente bastan para determinar el futuro."
       },
@@ -212,7 +212,7 @@
         "cause": "Def. 2.6",
         "which": "Lenguajes regulares",
         "where": "$\\vdash_M\\subseteq\\mathcal C_M\\times\\mathcal C_M$.",
-        "what": "Lleva en un paso: AFD",
+        "what": "Relación operacional que consume el primer símbolo pendiente y actualiza el estado de un AFD.",
         "for": "Simular un paso determinístico.",
         "why": "Cada transición consume exactamente uno y preserva el sufijo."
       },
@@ -236,7 +236,7 @@
         "cause": "Def. 2.7; complemento",
         "which": "Lenguajes regulares",
         "where": "Cada $\\vdash_M^n$ y su unión son relaciones sobre configuraciones.",
-        "what": "Lleva en cero o más pasos: AFD",
+        "what": "Alcanzabilidad de configuraciones por una cantidad finita de pasos determinísticos.",
         "for": "Razonar sobre ejecuciones finitas y terminación.",
         "why": "La longitud pendiente decrece estrictamente, evitando ciclos."
       },
@@ -260,7 +260,7 @@
         "cause": "Def. 2.8",
         "which": "Lenguajes regulares",
         "where": "$\\mathcal L(M)\\in\\mathcal P(\\Sigma^*)$.",
-        "what": "Lenguaje aceptado por un AFD",
+        "what": "Conjunto de palabras que conducen desde el inicio a un final tras consumir toda la entrada.",
         "for": "Demostrar igualdad entre lenguaje objetivo y reconocido.",
         "why": "El estado único alcanzado determina la respuesta."
       },
@@ -284,7 +284,7 @@
         "cause": "Complemento §2.2",
         "which": "Lenguajes regulares",
         "where": "$\\widehat\\delta:K\\times\\Sigma^*\\to K$.",
-        "what": "Transición extendida",
+        "what": "Extensión funcional de la transición por símbolo a la transición por una palabra completa.",
         "for": "Calcular efectos de bloques y comparar continuaciones.",
         "why": "La recursión extiende la función de transición a cadenas."
       },
@@ -308,7 +308,7 @@
         "cause": "Ejemplos §2.2; complemento",
         "which": "Lenguajes regulares",
         "where": "I representa la información que se desea mantener sobre cada prefijo.",
-        "what": "Correctitud por invariantes",
+        "what": "Criterio deductivo que identifica la información de un prefijo con el estado alcanzado y demuestra aceptación correcta.",
         "for": "Diseñar memoria antes que transiciones.",
         "why": "La inducción conecta la memoria propuesta con el estado real."
       },
@@ -332,7 +332,7 @@
         "cause": "Ejemplos 2.7–2.11; complemento",
         "which": "Lenguajes regulares",
         "where": "Cada patrón se materializa como AFD con conjunto finito de estados y una interpretación I.",
-        "what": "Patrones de AFD",
+        "what": "Diseños de estados y transiciones que resumen propiedades cuantitativas mediante memoria finita.",
         "for": "Aplicar criterio 65; vigilar $\\varepsilon$, ceros iniciales, solapamientos.",
         "why": "Los residuos, saturación y sufijos útiles comprimen prefijos arbitrarios."
       },
@@ -380,7 +380,7 @@
         "cause": "Def. 2.10; complemento",
         "which": "Lenguajes regulares",
         "where": "$\\vdash_M\\subseteq(K\\times\\Sigma^*)^2$.",
-        "what": "Lleva en un paso: AFND",
+        "what": "Relación de paso que permite consumir etiquetas de distinta longitud y seguir cualquiera de las aristas aplicables.",
         "for": "Explorar todas las alternativas válidas.",
         "why": "Cada regla determina una configuración sucesora válida."
       },
@@ -404,7 +404,7 @@
         "cause": "Def. 2.10; complemento",
         "which": "Lenguajes regulares",
         "where": "Las potencias de la relación de paso son relaciones sobre $\\mathcal C_M$.",
-        "what": "Ejecución finita de AFND",
+        "what": "Caracterización de caminos finitos de AFND por sus etiquetas concatenadas y configuraciones alcanzables.",
         "for": "BFS/DFS de configuraciones con visitadas; no cortar una etiqueta larga por la mitad.",
         "why": "Eliminar ciclos preserva extremos y acota un testigo."
       },
@@ -428,7 +428,7 @@
         "cause": "Def. 2.11; Obs. 2.3",
         "which": "Lenguajes regulares",
         "where": "$\\mathcal L(M)\\subseteq\\Sigma^*$ y $R_M:K\\times\\Sigma^*\\to\\mathcal P(K)$.",
-        "what": "Lenguaje aceptado por AFND",
+        "what": "Semántica existencial de aceptación de palabras mediante caminos completos de un AFND.",
         "for": "Exhibir testigo para aceptar; descartar todos para rechazar.",
         "why": "La semántica existencial no depende de una rama elegida."
       },
@@ -452,7 +452,7 @@
         "cause": "§2.5; complemento",
         "which": "Lenguajes regulares",
         "where": "La transformación produce un AFND $M'=(K',\\Sigma,\\Delta',s,F)$ con etiquetas de longitud cero o uno.",
-        "what": "Normalización de AFND",
+        "what": "Transformación que sustituye etiquetas largas por cadenas privadas de transiciones elementales.",
         "for": "Preparar determinización sin etiquetas largas.",
         "why": "Expandir aristas conserva concatenaciones entre estados originales."
       },
@@ -476,7 +476,7 @@
         "cause": "Def. 2.12; Obs. 2.4",
         "which": "Lenguajes regulares",
         "where": "$Th:\\mathrm{ER}(\\Sigma)\\to\\mathrm{AFND}_\\varepsilon(\\Sigma)$, escogiendo nombres frescos de estados.",
-        "what": "Construcción de Thompson",
+        "what": "Construcción recursiva de un AFND modular a partir de la sintaxis de una expresión regular.",
         "for": "Compilar ER desde hojas a raíz; renombrar estados.",
         "why": "La conexión modular reproduce unión, producto y repetición."
       },
@@ -500,7 +500,7 @@
         "cause": "Teo. 2.1",
         "which": "Lenguajes regulares",
         "where": "Ambas semánticas toman valores en $\\mathcal P(\\Sigma^*)$.",
-        "what": "Correctitud de Thompson",
+        "what": "Teorema que identifica el lenguaje del AFND de Thompson con el significado de la expresión que lo origina.",
         "for": "REG $\\subseteq$ lenguajes de AFND. Todo regular es decidible.",
         "why": "La inducción prueba que los constructores preservan significado."
       },
@@ -620,7 +620,7 @@
         "cause": "Def. 2.15; Lema 2.1",
         "which": "Lenguajes regulares",
         "where": "$P_{ijk}\\subseteq\\Sigma^*$ es un lenguaje de etiquetas; $R(i,j,k)$ será una ER que lo representa.",
-        "what": "Lenguajes de caminos restringidos",
+        "what": "Lenguajes de etiquetas de caminos cuyos vértices internos pertenecen a un conjunto restringido.",
         "for": "Fijar significado semántico de la recurrencia.",
         "why": "El caso sin nodos intermedios permite cero o una arista."
       },
@@ -644,7 +644,7 @@
         "cause": "Def. 2.15; Lema 2.1",
         "which": "Lenguajes regulares",
         "where": "La recurrencia usa operaciones cerradas sobre lenguajes y sus ER representativas.",
-        "what": "Recurrencia de eliminación de estados",
+        "what": "Identidad recursiva que incorpora un nuevo estado intermedio permitido al lenguaje de caminos.",
         "for": "Construir tabla de ER por niveles, preservar paréntesis.",
         "why": "La primera llegada y última salida aíslan las vueltas repetibles."
       },
@@ -668,7 +668,7 @@
         "cause": "Def. 2.16; Teos. 2.3–2.4",
         "which": "Lenguajes regulares",
         "where": "$er:\\mathrm{AFD}(\\Sigma)\\to\\mathrm{ER}(\\Sigma)$; la alternación vacía se representa por Φ.",
-        "what": "Conversión AFD a ER y equivalencia",
+        "what": "Conversión semánticamente correcta de autómatas determinísticos a expresiones regulares.",
         "for": "Elegir el mecanismo más cómodo para demostrar regularidad.",
         "why": "Con todos los estados permitidos se recuperan los caminos aceptantes."
       },
@@ -692,7 +692,7 @@
         "cause": "Lemas 2.2–2.3; Obs. 2.7",
         "which": "Lenguajes regulares",
         "where": "Las operaciones booleanas actúan en $\\mathcal P(\\Sigma^*)$ y preservan REG.",
-        "what": "Clausuras booleanas de REG",
+        "what": "Preservación de regularidad al complementar, intersectar o restar lenguajes regulares.",
         "for": "Combinar restricciones y reducir propiedades a vaciedad.",
         "why": "El producto sincroniza dos ejecuciones; la totalidad permite negar aceptación."
       },
@@ -764,7 +764,7 @@
         "cause": "Lema 2.4; Obs. 2.9; complemento",
         "which": "Lenguajes regulares",
         "where": "Los problemas siguientes son predicados decidibles sobre descripciones finitas de lenguajes regulares.",
-        "what": "Decisiones algorítmicas para REG",
+        "what": "Conjunto de problemas decidibles sobre representaciones efectivas de lenguajes regulares.",
         "for": "Reducir preguntas a recorrido de grafos.",
         "why": "Clausuras efectivas reducen preguntas a alcanzabilidad finita."
       },

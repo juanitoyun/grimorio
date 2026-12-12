@@ -20,7 +20,7 @@
         "cause": "Lemas 5.1–5.3; complemento",
         "which": "Computabilidad",
         "where": "$\\mathrm{DEC}(\\Sigma),\\mathrm{RE}(\\Sigma),\\mathrm{coRE}(\\Sigma)\\subseteq\\mathcal P(\\Sigma^*)$.",
-        "what": "Clausuras básicas de decidibilidad",
+        "what": "Leyes de complemento e intersección de clases de aceptabilidad que caracterizan decidibilidad.",
         "for": "Combinar semidecisores, no esperar secuencialmente a una rama que puede no parar.",
         "why": "La ejecución intercalada garantiza que alguna respuesta aparece."
       },
@@ -44,7 +44,7 @@
         "cause": "Defs. 5.1–5.2; Lemas 5.4–5.5",
         "which": "Computabilidad",
         "where": "$K_0\\subseteq\\{I,c\\}^*$. Los códigos inválidos no pertenecen a K₀.",
-        "what": "Problema de la detención y K0",
+        "what": "Lenguaje de códigos de máquinas y entradas para las cuales se alcanza el estado de detención.",
         "for": "Usar problema universal como fuente de reducciones.",
         "why": "La simulación universal reconoce exactamente las detenciones."
       },
@@ -68,7 +68,7 @@
         "cause": "Def. 5.3; Lema 5.6; Obs. 5.2",
         "which": "Computabilidad",
         "where": "$K_1\\subseteq\\{I,c\\}^*$; el complemento se toma respecto de $\\{I,c\\}^*$.",
-        "what": "Autodetención y K1",
+        "what": "Restricción del problema de detención a máquinas ejecutadas sobre su propia descripción.",
         "for": "Formalizar autoaplicación sin confundir máquina y código.",
         "why": "La autoaplicación transforma detención general en diagonal."
       },
@@ -92,7 +92,7 @@
         "cause": "Def. 5.4; Lema 5.7; Teo. 5.1",
         "which": "Computabilidad",
         "where": "La palabra $\\rho(D)$ es un código válido y pertenece al universo sobre el que D opera.",
-        "what": "Diagonalización de detención",
+        "what": "Prueba de imposibilidad que construye una contradicción al autoaplicar un supuesto aceptador del complemento.",
         "for": "Demostrar indecidibilidad por contradicción diagonal.",
         "why": "La aplicación del aceptador a su propio código invierte su respuesta."
       },
@@ -116,7 +116,7 @@
         "cause": "Teo. 5.2",
         "which": "Computabilidad",
         "where": "$F(n,x)=\\mathrm{eval}(d_n,x)$ es una función computable total de dos argumentos.",
-        "what": "Límite de sistemas efectivamente totales",
+        "what": "Argumento diagonal contra la posibilidad de enumerar efectivamente y evaluar uniformemente todas las funciones totales computables.",
         "for": "Distinguir enumerabilidad de programas y de funciones totales efectivas.",
         "why": "La función diagonal computable difiere de cada función enumerada."
       },
@@ -140,7 +140,7 @@
         "cause": "Defs. 5.5–5.6",
         "which": "Computabilidad",
         "where": "$\\mathrm{Out}(M)\\subseteq\\Sigma_1^*$. Un enumerador tiene un protocolo para emitir palabras finitas mientras conserva memoria de trabajo.",
-        "what": "Lenguaje de salida y enumerabilidad",
+        "what": "Dos mecanismos de descripción efectiva de lenguajes mediante resultados válidos o emisiones sucesivas.",
         "for": "Caracterizar lenguajes aceptables desde generación.",
         "why": "La generación efectiva certifica pertenencias positivas."
       },
@@ -164,7 +164,7 @@
         "cause": "Lemas 5.8–5.9; Teo. 5.3",
         "which": "Computabilidad",
         "where": "Las clases de lenguajes aceptables, enumerables, de salida y generados por GDC se comparan como subconjuntos de $\\mathcal P(\\Sigma^*)$.",
-        "what": "Equivalencias de lenguajes aceptables",
+        "what": "Caracterización de los lenguajes aceptables mediante enumeración, salidas y gramáticas irrestrictas.",
         "for": "Elegir certificación efectiva de pertenencia positiva.",
         "why": "Enumerar pruebas finitas, simular y comparar preserva aceptación."
       },
@@ -188,7 +188,7 @@
         "cause": "Fundamento de §5.3; formalización complementaria",
         "which": "Computabilidad",
         "where": "La reducción es una función total computable $f:\\Sigma_0^*\\to\\Sigma_1^*$.",
-        "what": "Reducción computable many-one",
+        "what": "Transformación total computable que preserva pertenencia y no pertenencia entre problemas de decisión.",
         "for": "Fuente difícil conocida $\\to$ objetivo nuevo; probar iff, efectividad y validez del código.",
         "why": "La composición transfiere algoritmos y sus límites."
       },
@@ -212,7 +212,7 @@
         "cause": "Lema 5.10",
         "which": "Computabilidad",
         "where": "Los problemas de destino viven en lenguajes de códigos de máquinas o parejas de máquinas.",
-        "what": "Reducciones sobre máquinas de Turing",
+        "what": "Familia de construcciones que convierte detención en propiedades indecidibles de otras máquinas o funciones.",
         "for": "Construir máquina dependiente de instancia, sin ejecutar la simulación durante la reducción.",
         "why": "La máquina producida puede depender sintácticamente de la instancia sin resolverla."
       },
@@ -236,7 +236,7 @@
         "cause": "Lemas 5.10–5.11; Rice como complemento",
         "which": "Computabilidad",
         "where": "La propiedad de códigos depende solo del lenguaje aceptado, no del número de estados o de la sintaxis de la máquina.",
-        "what": "Indecidibilidad de propiedades semánticas",
+        "what": "Teorema que impide decidir propiedades semánticas no triviales de los lenguajes aceptados por MT.",
         "for": "Probar indecidibilidad por cambio condicional de semántica.",
         "why": "Una simulación condicional conmuta entre dos lenguajes de respuestas opuestas."
       },
@@ -260,7 +260,7 @@
         "cause": "Defs. 5.7–5.8",
         "which": "Computabilidad",
         "where": "Una solución es una secuencia de índices de longitud positiva en $\\{1,\\ldots,n\\}^+$.",
-        "what": "Correspondencia de Post (PCP)",
+        "what": "Problema de existencia de una secuencia no vacía de pares cuyas dos concatenaciones coinciden.",
         "for": "Modelar sincronización de dos concatenaciones.",
         "why": "La secuencia de índices común sincroniza las dos filas."
       },
@@ -284,7 +284,7 @@
         "cause": "Lema 5.12; Teo. 5.4; esquema de prueba de la correspondencia.",
         "which": "Computabilidad",
         "where": "La derivabilidad se reduce a PCP modificado y este a PCP ordinario, sobre alfabetos ampliados finitos.",
-        "what": "Indecidibilidad de PCP",
+        "what": "Prueba de indecidibilidad que codifica derivaciones de reescritura mediante sistemas de Post.",
         "for": "Transferir indecidibilidad a sistemas de concatenación.",
         "why": "El desfase entre filas representa configuraciones sucesivas."
       },
@@ -308,7 +308,7 @@
         "cause": "Teos. 5.5–5.6",
         "which": "Computabilidad",
         "where": "Se construyen dos lenguajes LC sobre un alfabeto común ampliado y una GLC con dos ramas.",
-        "what": "Indecidibilidad de problemas sobre GLC",
+        "what": "Resultados que impiden decidir en general intersección no vacía y ambigüedad de gramáticas libres del contexto.",
         "for": "Distinguir vaciedad de una GLC (decidible) de intersección de dos (indecidible).",
         "why": "Los índices compartidos fuerzan una misma secuencia de fichas."
       },
@@ -332,7 +332,7 @@
         "cause": "Def. 5.9; Teo. 5.7",
         "which": "Computabilidad",
         "where": "Un embaldosado es una función total de $\\mathbb N^2$ a D. H y V especifican adyacencias horizontales y verticales.",
-        "what": "Sistema de baldosas y embaldosado",
+        "what": "Problema de existencia de una asignación infinita de baldosas que satisface restricciones locales y origen fijado.",
         "for": "Modelar computación como consistencia local infinita.",
         "why": "La consistencia de bordes impone evolución temporal de la cinta."
       },

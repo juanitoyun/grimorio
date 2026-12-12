@@ -18,6 +18,7 @@ test("172 tarjetas, siete capítulos, identificadores estables y diez tags",()=>
     assert.equal(c.chapter,ch.id);assert.ok(c.title&&c.section&&c.recap);
     assert.deepEqual(Object.keys(c.ontology).sort(),[...tags].sort());
     for(const tag of tags)assert.ok(c.ontology[tag].trim(),c.id+" "+tag);
+    assert.notEqual(c.ontology.what,c.title,c.id+" WHAT no debe repetir el título");
   }
 });
 test("Todas las fórmulas del apunte compilan con KaTeX",()=>{

@@ -20,7 +20,7 @@
         "cause": "Def. 4.1",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "El control pertenece a $K\\cup\\{h\\}$. La cinta es semiinfinita hacia la derecha, con contenido finitamente no blanco.",
-        "what": "Máquina de Turing determinística (MTD)",
+        "what": "Modelo de computación de control finito con una cinta modificable y una función de transición local.",
         "for": "Modelar algoritmos de memoria no acotada y acceso modificable.",
         "why": "El cabezal y la cinta permiten simular operaciones de algoritmos."
       },
@@ -44,7 +44,7 @@
         "cause": "Def. 4.2",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "El universo de configuraciones es un producto de estados, secuencias finitas y el símbolo leído.",
-        "what": "Configuración de MT",
+        "what": "Representación finita y canónica del contenido relevante de la cinta, cabezal y estado de una MT.",
         "for": "Capturar estado, contenido y posición.",
         "why": "Los blancos finales son implícitos, pero la posición del cabezal es información."
       },
@@ -68,7 +68,7 @@
         "cause": "Defs. 4.3–4.4; Obs. 4.1",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "$\\vdash_M\\subseteq\\mathcal C_M^2$ es la relación de un paso. Definimos trim como eliminación de blancos finales de una cadena.",
-        "what": "Lleva en un paso y computación MT",
+        "what": "Relación operacional que actualiza una configuración según la escritura o el movimiento seleccionado.",
         "for": "Simular con precisión el cabezal y los blancos.",
         "why": "La transición modifica localmente la cinta o desplaza el cabezal."
       },
@@ -92,7 +92,7 @@
         "cause": "Def. 4.5; Obs. 4.2",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "La entrada y salida se representan delimitadas por blancos, con el cabezal sobre el blanco posterior.",
-        "what": "Protocolo para computar funciones",
+        "what": "Contrato que define cuándo una máquina calcula una función total de palabras en palabras.",
         "for": "Fijar dominio y contrato de salida de subrutinas.",
         "why": "Un protocolo fijo convierte contenido de cinta en valor de función."
       },
@@ -116,7 +116,7 @@
         "cause": "Def. 4.6",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "$\\eta:\\mathbb N\\to\\{I\\}^*$ es una biyección; $\\eta(0)=\\varepsilon$.",
-        "what": "Computar funciones numéricas",
+        "what": "Transporte de la computabilidad de funciones de naturales a funciones sobre representaciones unarias.",
         "for": "Traducir cálculo numérico a cálculo de cadenas.",
         "why": "La codificación separa valor matemático de longitud de representación."
       },
@@ -140,7 +140,7 @@
         "cause": "Defs. 4.7–4.8; Obs. 4.3",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "$\\mathrm{DEC}(\\Sigma_0)$ y $\\mathrm{RE}(\\Sigma_0)$ son clases de lenguajes.",
-        "what": "Decidibilidad y aceptabilidad",
+        "what": "Distinción formal entre reconocer los casos positivos y decidir correctamente todos los casos.",
         "for": "Identificar qué debe demostrarse sobre entradas positivas y negativas.",
         "why": "La detención certifica pertenencia, no necesariamente la ausencia de ella."
       },
@@ -164,7 +164,7 @@
         "cause": "Defs. 4.9–4.12; Obs. 4.4–4.5",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "Los módulos son abreviaciones de MT finitas, no operaciones primitivas nuevas.",
-        "what": "Notación modular de MT",
+        "what": "Abstracción de construcción de máquinas mediante composición de módulos con contratos de cinta.",
         "for": "Diseñar MT a alto nivel sin listar todas las celdas de $\\delta$.",
         "why": "El renombramiento y las conexiones conservan el comportamiento modular."
       },
@@ -188,7 +188,7 @@
         "cause": "Defs. 4.13–4.16",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "Cada cinta posee su cabezal y contenido finito representado por $(u_i,a_i,v_i)$.",
-        "what": "MT de k cintas",
+        "what": "Variante de MT con un número fijo de cintas, cada una con cabezal independiente.",
         "for": "Separar memoria de entrada, trabajo y salida.",
         "why": "La función de transición observa un número fijo de cabezales."
       },
@@ -212,7 +212,7 @@
         "cause": "Lema 4.1; §4.4",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "La simulación codifica sus configuraciones sobre una sola cinta con símbolos auxiliares finitos.",
-        "what": "Equivalencia de una y varias cintas",
+        "what": "Teorema de simulación que conserva capacidad de cómputo al reemplazar varias cintas por una.",
         "for": "Usar la variante más cómoda sin alterar computabilidad.",
         "why": "Una sola cinta puede codificar y actualizar todas las cintas simuladas."
       },
@@ -236,7 +236,7 @@
         "cause": "Def. 4.17; Obs. 4.6",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "$\\Delta$ es una relación finita de pares estado/símbolo y destino/acción. Las configuraciones son las de la MTD.",
-        "what": "MT no determinística (MTND)",
+        "what": "Variante de MT cuya relación de transición admite alternativas y aceptación por existencia de rama.",
         "for": "Modelar búsqueda y elecciones existenciales.",
         "why": "La relación genera un árbol de elecciones computacionales."
       },
@@ -260,7 +260,7 @@
         "cause": "Lema 4.2; §4.5",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "El árbol de cómputos contiene caminos finitos de configuraciones; cada nivel es finito y efectivamente generable.",
-        "what": "Simulación determinística de MTND",
+        "what": "Teorema de simulación que elimina el no determinismo para aceptabilidad mediante exploración justa.",
         "for": "Conservar aceptabilidad; analizar costo aparte.",
         "why": "La enumeración por profundidad alcanza toda rama aceptante finita."
       },
@@ -284,7 +284,7 @@
         "cause": "Defs. 4.18–4.22",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "$\\rho(M),\\rho(w)\\in\\{I,c\\}^*$. Los códigos unarios se interpretan según la posición del campo.",
-        "what": "Codificación de MT de Navarro",
+        "what": "Codificación efectiva de tablas de MT y palabras en un alfabeto común de dos símbolos.",
         "for": "Representar programas y datos como cadenas del mismo alfabeto.",
         "why": "Los delimitadores y posiciones de campos permiten decodificar la tabla."
       },
@@ -308,7 +308,7 @@
         "cause": "Def. 4.23; §4.6",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "La máquina universal U trabaja sobre un alfabeto que contiene I,c y símbolos auxiliares, con un protocolo de representación de la configuración simulada.",
-        "what": "Máquina universal de Turing (MUT)",
+        "what": "Máquina que interpreta descripciones de otras MT y simula sus cómputos sobre datos codificados.",
         "for": "Fundamentar programas como datos y problema de detención.",
         "why": "Un intérprete de tabla puede reproducir cada transición."
       },
@@ -332,7 +332,7 @@
         "cause": "Def. 4.24",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "La computabilidad por MT sí tiene una definición formal; la efectividad intuitiva pertenece al plano metamatemático.",
-        "what": "Tesis de Church–Turing",
+        "what": "Tesis metamatemática que identifica procedimiento efectivo con computabilidad por máquina de Turing.",
         "for": "Justificar pseudocódigo algorítmico en pruebas de computabilidad.",
         "why": "La tesis conecta la intuición de efectividad con computación de MT."
       },
@@ -356,7 +356,7 @@
         "cause": "Def. 4.25; Lema 4.3",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "Una configuración RAM incluye el contador, registros y contenido de memoria con soporte finito.",
-        "what": "Modelo RAM y equivalencia",
+        "what": "Modelo de memoria indexada y resultado de equivalencia de funciones computables con las MT.",
         "for": "Abstraer del modelo al diseñar algoritmos.",
         "why": "Las representaciones finitas permiten simulación mutua."
       },
@@ -380,7 +380,7 @@
         "cause": "Defs. 4.26–4.30",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "Las formas sentenciales pertenecen a $D^*$ y el lenguaje generado a $\\mathcal P(\\Sigma^*)$.",
-        "what": "Gramática dependiente del contexto (GDC)",
+        "what": "Sistema de reescritura irrestricta con producciones que pueden sustituir bloques que contienen variables.",
         "for": "Modelar reescritura general, con contexto.",
         "why": "El contexto permite simular modificaciones locales arbitrarias."
       },
@@ -404,7 +404,7 @@
         "cause": "Def. 4.31; Lema 4.4; Teo. 4.1",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "Se usan formas sentenciales delimitadas con cursores o símbolos auxiliares que distinguen los estados de procesamiento.",
-        "what": "Funciones por gramáticas y simulación de MT",
+        "what": "Caracterización equivalente de funciones computables por máquinas de Turing o sistemas de reescritura.",
         "for": "Preservar cálculo de funciones por reescritura.",
         "why": "Las configuraciones y transiciones de MT admiten codificación por palabras y reglas."
       },
@@ -428,7 +428,7 @@
         "cause": "Teo. 4.2",
         "which": "Máquinas de Turing y tesis de Church",
         "where": "Las formas alcanzables pueden ser infinitas, pero cada forma tiene un número finito y efectivamente calculable de sucesores.",
-        "what": "GDC a MTND",
+        "what": "Construcción de un reconocedor de las palabras generadas por una gramática irrestricta.",
         "for": "Relacionar generación ilimitada con aceptabilidad.",
         "why": "Una rama de MTND puede reproducir cualquier derivación finita."
       },
